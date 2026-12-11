@@ -1,0 +1,41 @@
+{
+  "menuVoices": [
+    {
+      "len": 51.29598639455782,
+      "loop": true,
+      "offset": 0,
+      "stopped": true
+    },
+    {
+      "len": 51.29598639455782,
+      "loop": true,
+      "offset": 0.03482993197278916,
+      "stopped": true
+    },
+    {
+      "len": 51.29598639455782,
+      "loop": true,
+      "offset": 0.08126984126984138,
+      "stopped": true
+    },
+    {
+      "len": 51.29598639455782,
+      "loop": true,
+      "offset": 0.35990929705215446,
+      "stopped": true
+    }
+  ],
+  "masterMuteResume": true,
+  "independentMusicFader": true,
+  "mapsArmoryGallery": true,
+  "silenceDuringFlight": true,
+  "stationaryResult": [
+    "failed",
+    45.53333333333203
+  ],
+  "pageErrors": [],
+  "missing": [],
+  "distinctDefeatSourceObserved": true,
+  "defeatDecodedSecondsExpected": 2.609,
+  "observedAfterStationaryEngineFailure": true
+}

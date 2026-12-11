@@ -1,0 +1,16 @@
+{
+  "scope": "Desktop WebKitGTK using the shipping local-scheme game resources. The JS for all five artwork probes comes from the current Swift XCTest source; iOS ImageIO and native XCTest require Xcode.",
+  "groups": [
+    "presentation",
+    "scenery",
+    "spirits",
+    "guardians-first",
+    "guardians-last"
+  ],
+  "requests": 620,
+  "missing": [],
+  "external": [],
+  "jsFaults": [],
+  "swiftSHA256": "14aaad45931783744fbf7dde7080690d9c17043bf983c855f8bd9acf2a78c8eb",
+  "probeSHA256": "a3d4cfbc06a7aad70b748c7df4fce4ddce7311eda5dcab6d67f4cdbca99ec86c"
+}

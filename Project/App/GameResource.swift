@@ -55,6 +55,7 @@ enum GameResource {
         case "webp": return "image/webp"
         case "wav": return "audio/wav"
         case "flac": return "audio/flac"
+        case "m4a": return "audio/mp4"
         case "ogg": return "audio/ogg"
         case "wasm": return "application/wasm"
         default: return UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"

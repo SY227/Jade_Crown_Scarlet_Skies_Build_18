@@ -13,8 +13,8 @@
     const id = stageId || 'S' + String((region - 1) * 6 + 1).padStart(2, '0');
     const route = global.SkiesRouteAtlas?.[id];
     return {
-      course: 'assets/overhead11/' + id + '.jpg',
-      ground: route?.surface || 'assets/campaign10/floor-' + id.slice(1) + '.jpg'
+      course: 'assets/overhead11/' + id + '.webp',
+      ground: route?.surface || 'assets/campaign10/floor-' + id.slice(1) + '.webp'
     };
   }
 

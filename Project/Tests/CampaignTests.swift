@@ -54,11 +54,11 @@ final class CampaignTests: XCTestCase {
         let r = GameResource.response(url: GameResource.entry, method: "GET", rangeHeader: "bytes=0-1", root: folder)
         XCTAssertEqual(r.status, 206)
         XCTAssertEqual(r.body.count, 2)
-        let recordingURL = GameResource.entry.deletingLastPathComponent().appendingPathComponent("assets/score/R01_south_gate.flac")
-        let recording = GameResource.response(url: recordingURL, method: "GET", rangeHeader: "bytes=0-3", root: folder)
+        let recordingURL = GameResource.entry.deletingLastPathComponent().appendingPathComponent("assets/score/R01_south_gate.m4a")
+        let recording = GameResource.response(url: recordingURL, method: "GET", rangeHeader: "bytes=4-7", root: folder)
         XCTAssertEqual(recording.status, 206)
-        XCTAssertEqual(recording.headers["Content-Type"], "audio/flac")
-        XCTAssertEqual(recording.body, Data("fLaC".utf8))
+        XCTAssertEqual(recording.headers["Content-Type"], "audio/mp4")
+        XCTAssertEqual(recording.body, Data("ftyp".utf8))
         let head = GameResource.response(url: GameResource.entry, method: "HEAD", rangeHeader: nil, root: folder)
         XCTAssertEqual(head.status, 200)
         XCTAssertTrue(head.body.isEmpty)
@@ -177,11 +177,30 @@ final class CampaignTests: XCTestCase {
         action('start-stage').click();
         const active = () => window.SkiesFlight?.active;
         const snapshot = () => active()?.getSnapshot();
+        // Complete the steering lesson before asking the HUD to show an optional route sign.
+        // An uncollected ticket intentionally keeps the primary objective visible.
+        await waitFor(()=>active()?.root.dataset.ready==='true' && snapshot()?.hero,20000);
+        const field = document.querySelector('.sf-frame');
+        const bounds = field.getBoundingClientRect();
+        const hero = {...snapshot().hero};
+        const origin = {x:bounds.x+bounds.width*.5,y:bounds.y+bounds.height*.7};
+        const pointer = (type,x,y) => field.dispatchEvent(new PointerEvent(type,{
+          bubbles:true,pointerId:29,pointerType:'touch',isPrimary:true,button:0,
+          buttons:type==='pointerup'?0:1,clientX:x,clientY:y
+        }));
+        pointer('pointerdown',origin.x,origin.y);
+        await waitFor(()=>{
+          const s=snapshot(),ticket=s.markers.find(m=>m.active&&m.kind==='fare');
+          if(ticket)pointer('pointermove',origin.x+(ticket.x-hero.x)*bounds.width/390,
+                           origin.y+(ticket.y-hero.y)*bounds.height/720);
+          return s.objective.done>0;
+        },18000);
+        pointer('pointerup',origin.x,origin.y);
         const sign = await waitFor(()=>{
           const activeSign=snapshot()?.routeAction;
           const hint=document.querySelector('.sf-objective[data-route-action] .sf-goaltext')?.textContent || '';
           return activeSign && hint.includes(activeSign.cue.zhHant) && activeSign;
-        },25000);
+        },38000);
         action('flight-pause').click();
         const paused = snapshot();
         await new Promise(resolve=>setTimeout(resolve,140));
@@ -230,18 +249,20 @@ final class CampaignTests: XCTestCase {
         XCTAssertEqual(privacyPage as? String, "true/true/settings")
     }
 
-    func testNativeSavePrehydratesProgressAndSettingsOnly() throws {
+    func testNativeSavePrehydratesCampaignSettingsAndReplayRecords() throws {
         let suite = "ScarletSaveTests." + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let save = GameSave(defaults: defaults)
         XCTAssertTrue(save.save(#"{"version":1,"wins":{"S01":{"clear":true}}}"#, for: "skies.progress.v1"))
         XCTAssertTrue(save.save(#"{"version":1,"locale":"zh-Hant"}"#, for: "skies.settings.v1"))
+        XCTAssertTrue(save.save(#"{"version":1,"days":{}}"#, for: "skies.replay.v1"))
         XCTAssertFalse(save.save("{}", for: "skies.webPreview.v1"))
         XCTAssertFalse(save.save("invalid", for: "skies.progress.v1"))
         let fresh = GameSave(defaults: defaults)
         let snapshot = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(fresh.initialJSON.utf8)) as? [String: String])
-        XCTAssertEqual(snapshot.count, 2)
+        XCTAssertEqual(snapshot.count, 3)
+        XCTAssertEqual(snapshot["skies.replay.v1"], save.load("skies.replay.v1"))
         XCTAssertEqual(snapshot["skies.progress.v1"], save.load("skies.progress.v1"))
         XCTAssertEqual(snapshot["skies.settings.v1"], #"{"version":1,"locale":"zh-Hant"}"#)
     }
@@ -418,20 +439,20 @@ final class CampaignTests: XCTestCase {
         tap('confirm-restart');
         return document.querySelector('#app').dataset.screen;
         """, in: host)
-        XCTAssertEqual(transition as? String, "intro")
+        XCTAssertEqual(transition as? String, "flight")
         // The JavaScript bridge acknowledges the UI change before UserDefaults is written.
-        let deadline = Date().addingTimeInterval(5)
+        let deadline = Date().addingTimeInterval(25)
         var native: [String: Any] = [:]
         repeat {
             if let raw = save.load(progressKey) {
                 native = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
             }
-            if (native["runEpoch"] as? Int ?? 0) > 0 { break }
+            if (native["runEpoch"] as? Int ?? 0) > 0, native["introSeen"] as? Bool == true { break }
             try await Task.sleep(nanoseconds: 50_000_000)
         } while Date() < deadline
         XCTAssertGreaterThan(native["runEpoch"] as? Int ?? 0, 0)
         XCTAssertEqual(native["lastStage"] as? Int, 1)
-        XCTAssertEqual(native["introSeen"] as? Bool, false)
+        XCTAssertEqual(native["introSeen"] as? Bool, true)
         XCTAssertEqual(native["runClears"] as? [String], [])
         let wins = try XCTUnwrap(native["wins"] as? [String: [String: Any]])
         XCTAssertEqual(wins["S01"]?["score"] as? Int, 3140)
@@ -449,7 +470,7 @@ final class CampaignTests: XCTestCase {
         return [p.lastStage, p.wins.S01.score, prefs.locale, prefs.haptics, prefs.scrollTerrain,
                 document.querySelector('#app').dataset.screen].join('/');
         """, in: reopened)
-        XCTAssertEqual(readback as? String, "1/3140/zh-Hant/false/false/intro")
+        XCTAssertEqual(readback as? String, "1/3140/zh-Hant/false/false/brief")
     }
 
     @MainActor
@@ -514,7 +535,7 @@ final class CampaignTests: XCTestCase {
             try {
                 await wait('visible title',()=>screen()==='home' && !document.hidden && innerWidth>0 && innerHeight>0);
                 const plates=[];
-                tap('continue');await wait('open illustrated story',()=>screen()==='intro');
+                tap('watch-opening');await wait('open optional illustrated story',()=>screen()==='intro');
                 for(let n=1;n<=3;n++){
                     phase='decode opening panel '+n;
                     const frame=document.querySelector('.prologue10');
@@ -525,7 +546,9 @@ final class CampaignTests: XCTestCase {
                     plates.push(im.currentSrc || im.src);
                     tap('advance');
                 }
-                if(screen()==='brief')tap('start-stage');
+                if(screen()!=='home')throw Error('Prologue failed to return to the title');
+                tap('continue');
+                if(screen()!=='flight')throw Error('The first sortie requires an extra tap');
                 await wait('mount stage S01',()=>screen()==='flight' && !!window.SkiesFlight?.active?.getSnapshot()?.hero);
                 const flight=window.SkiesFlight.active;
                 await wait('decode stage artwork',()=>flight.root.dataset.ready==='true',25000);
@@ -621,21 +644,20 @@ final class CampaignTests: XCTestCase {
         }
     }
 
-    func testBundledPNGArtworkDecodesEveryFrameWithImageIO() throws {
+    func testBundledArtworkDecodesEveryFrameWithImageIO() throws {
         let root = try webRoot().appendingPathComponent("assets", isDirectory: true)
         let enumerator = try XCTUnwrap(FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil))
         let files = enumerator.compactMap { $0 as? URL }
         let motionFolders: Set<String> = ["spirit-motion", "guardian-motion"]
         let motion = files.filter { motionFolders.contains($0.deletingLastPathComponent().lastPathComponent) }
-        XCTAssertTrue(files.allSatisfy { $0.pathExtension.lowercased() != "webp" }, "Legacy motion sheets remain in the bundle")
-        let motionIDs = (1...24).map { String(format: "spirit-motion/E%02d.png", $0) }
-            + (1...48).map { String(format: "spirit-motion/L%02d.png", $0) }
-            + (1...48).map { String(format: "guardian-motion/B%02d.png", $0) }
+        let motionIDs = (1...24).map { String(format: "spirit-motion/E%02d.webp", $0) }
+            + (1...48).map { String(format: "spirit-motion/L%02d.webp", $0) }
+            + (1...48).map { String(format: "guardian-motion/B%02d.webp", $0) }
         XCTAssertEqual(Set(motion.map { $0.path }), Set(motionIDs.map { root.appendingPathComponent($0).path }))
-        let images = files.filter { $0.pathExtension.lowercased() == "png" }
+        let images = files.filter { ["png", "webp"].contains($0.pathExtension.lowercased()) }
         XCTAssertGreaterThanOrEqual(images.count, 335)
         let gearImages = images.filter { $0.deletingLastPathComponent().lastPathComponent == "gear" }
-        let expectedGear = (1...40).map { String(format: "G%02d.png", $0) }
+        let expectedGear = (1...40).map { String(format: "G%02d.webp", $0) }
         XCTAssertEqual(Set(gearImages.map(\.lastPathComponent)), Set(expectedGear))
         XCTAssertEqual(images.filter { $0.lastPathComponent.hasSuffix("_turntable.png") }.count, 7)
         for url in images {
@@ -736,7 +758,7 @@ final class CampaignTests: XCTestCase {
           ...Object.values(art.regions), ...Object.values(art.modelRenders), ...Object.values(art.cockpit),
           ...['title','prologue-1','prologue-2','prologue-3','epilogue'].map(name=>'assets/story10/'+name+'.jpg'), ...Object.values(window.SkiesCast10).flatMap(c=>[c.boss.art,c.minion.art])];
         const scenery = Array.from({length:48},(_,i)=>String(i+1).padStart(2,'0')).flatMap(n=>
-            ['assets/campaign10/stage-'+n+'.jpg','assets/campaign10/floor-'+n+'.jpg','assets/campaign10/edge-'+n+'.png','assets/overhead11/S'+n+'.jpg','assets/story10/bridge-'+n+'.jpg','assets/quest10/S'+n+'.png']);
+            ['assets/campaign10/stage-'+n+'.webp','assets/campaign10/floor-'+n+'.webp','assets/campaign10/edge-'+n+'.webp','assets/overhead11/S'+n+'.webp','assets/story10/bridge-'+n+'.jpg','assets/quest10/S'+n+'.png']);
         const guardians = Object.entries(window.SkiesGuardianAtlases).sort(([a],[b]) => a.localeCompare(b))
           .map(([,entry]) => entry.url);
         const groups = {

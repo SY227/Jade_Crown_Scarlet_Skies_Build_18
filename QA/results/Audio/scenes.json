@@ -1,0 +1,604 @@
+{
+  "part": "scenes",
+  "elapsed_s": 1.757,
+  "requests": 59,
+  "missing": [],
+  "result": {
+    "decoded": [
+      {
+        "id": "R01",
+        "url": "assets/score/X01_dye_bead.flac",
+        "duration": 1.14,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -20.6
+      },
+      {
+        "id": "R02",
+        "url": "assets/score/X02_salt_notches.flac",
+        "duration": 1.22,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -18.66
+      },
+      {
+        "id": "R03",
+        "url": "assets/score/X03_freezing_cord.flac",
+        "duration": 1.3,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -15.49
+      },
+      {
+        "id": "R04",
+        "url": "assets/score/X04_unequal_shoes.flac",
+        "duration": 0.97,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -20.72
+      },
+      {
+        "id": "R05",
+        "url": "assets/score/X05_wet_statement.flac",
+        "duration": 1.2,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -21.84
+      },
+      {
+        "id": "R06",
+        "url": "assets/score/X06_map_to_gorge.flac",
+        "duration": 1.42,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -15.35
+      },
+      {
+        "id": "R07",
+        "url": "assets/score/X07_duty_pens.flac",
+        "duration": 1.29,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -27.04
+      },
+      {
+        "id": "R08",
+        "url": "assets/score/X08_first_ferry_dawn.flac",
+        "duration": 1.48,
+        "channels": 2,
+        "pcmPeakDB": -4.44,
+        "pcmRMSDB": -17.27
+      },
+      {
+        "id": "cue_petal_release",
+        "url": "assets/sound/cue_petal_release.wav",
+        "duration": 0.9,
+        "channels": 2,
+        "pcmPeakDB": -6.38,
+        "pcmRMSDB": -19.63
+      },
+      {
+        "id": "cue_fare_tokens",
+        "url": "assets/sound/cue_fare_tokens.wav",
+        "duration": 1.15,
+        "channels": 2,
+        "pcmPeakDB": -6.38,
+        "pcmRMSDB": -27.74
+      },
+      {
+        "id": "cue_resume",
+        "url": "assets/sound/cue_resume.wav",
+        "duration": 0.48,
+        "channels": 2,
+        "pcmPeakDB": -6.38,
+        "pcmRMSDB": -18.15
+      },
+      {
+        "id": "cue_chapter_clear",
+        "url": "assets/sound/cue_chapter_clear.wav",
+        "duration": 1.9,
+        "channels": 2,
+        "pcmPeakDB": -6.38,
+        "pcmRMSDB": -21.47
+      },
+      {
+        "id": "cue_sword_launch",
+        "url": "assets/sound/cue_sword_launch.wav",
+        "duration": 1.05,
+        "channels": 2,
+        "pcmPeakDB": -6.38,
+        "pcmRMSDB": -17.75
+      },
+      {
+        "id": "cue_seal_break",
+        "url": "assets/sound/cue_seal_break.wav",
+        "duration": 0.51,
+        "channels": 1,
+        "pcmPeakDB": -1.54,
+        "pcmRMSDB": -20.37
+      },
+      {
+        "id": "cue_rider_hit",
+        "url": "assets/sound/cue_rider_hit.wav",
+        "duration": 0.49,
+        "channels": 1,
+        "pcmPeakDB": -1.65,
+        "pcmRMSDB": -17.6
+      },
+      {
+        "id": "cue_falling_seal",
+        "url": "assets/sound/cue_falling_seal.wav",
+        "duration": 2.609,
+        "channels": 2,
+        "pcmPeakDB": -8.08,
+        "pcmRMSDB": -23.99
+      },
+      {
+        "id": "cue_hostile_tell",
+        "url": "assets/sound/cue_hostile_tell.wav",
+        "duration": 0.78,
+        "channels": 2,
+        "pcmPeakDB": -4.01,
+        "pcmRMSDB": -21.9
+      },
+      {
+        "id": "cue_stamp_lock",
+        "url": "assets/sound/cue_stamp_lock.wav",
+        "duration": 0.34,
+        "channels": 2,
+        "pcmPeakDB": -6.3,
+        "pcmRMSDB": -21.62
+      },
+      {
+        "id": "cue_carrier",
+        "url": "assets/sound/cue_carrier.wav",
+        "duration": 0.39,
+        "channels": 2,
+        "pcmPeakDB": -9,
+        "pcmRMSDB": -25.49
+      },
+      {
+        "id": "cue_release_ready",
+        "url": "assets/sound/cue_release_ready.wav",
+        "duration": 0.62,
+        "channels": 2,
+        "pcmPeakDB": -8.1,
+        "pcmRMSDB": -22.53
+      },
+      {
+        "id": "cue_power_seal",
+        "url": "assets/sound/cue_power_seal.wav",
+        "duration": 0.47,
+        "channels": 2,
+        "pcmPeakDB": -7.8,
+        "pcmRMSDB": -18.79
+      },
+      {
+        "id": "cue_phoenix_release",
+        "url": "assets/sound/cue_phoenix_release.wav",
+        "duration": 0.76,
+        "channels": 2,
+        "pcmPeakDB": -7.2,
+        "pcmRMSDB": -19.29
+      },
+      {
+        "id": "cue_bellows_exhale",
+        "url": "assets/sound/cue_bellows_exhale.wav",
+        "duration": 0.5,
+        "channels": 2,
+        "pcmPeakDB": -6.3,
+        "pcmRMSDB": -20.87
+      },
+      {
+        "id": "knocks",
+        "url": "assets/sound/K01_seven_knocks.wav",
+        "duration": 4.76,
+        "channels": 2,
+        "pcmPeakDB": -3.74,
+        "pcmRMSDB": -23.26
+      },
+      {
+        "id": "storyLeaf",
+        "url": "assets/story10/paper.wav",
+        "duration": 0.5,
+        "channels": 1,
+        "pcmPeakDB": -14.8,
+        "pcmRMSDB": -30.85
+      },
+      {
+        "id": "storyBamboo",
+        "url": "assets/story10/bamboo.wav",
+        "duration": 0.94,
+        "channels": 1,
+        "pcmPeakDB": -12.1,
+        "pcmRMSDB": -30.47
+      }
+    ],
+    "stageCues": [
+      {
+        "stage": 1,
+        "flight": "Before the Fare Falls",
+        "flightStart": 0,
+        "encounter": "The Hand on the Chain",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 2,
+        "flight": "Before the Fare Falls",
+        "flightStart": 19.832,
+        "encounter": "The Hand on the Chain",
+        "encounterStart": 65.452,
+        "bridge": null
+      },
+      {
+        "stage": 3,
+        "flight": "Before the Fare Falls",
+        "flightStart": 32.512,
+        "encounter": "The Hand on the Chain",
+        "encounterStart": 114.922,
+        "bridge": null
+      },
+      {
+        "stage": 4,
+        "flight": "Before the Fare Falls",
+        "flightStart": 10.302,
+        "encounter": "The Hand on the Chain",
+        "encounterStart": 30.802,
+        "bridge": null
+      },
+      {
+        "stage": 5,
+        "flight": "Before the Fare Falls",
+        "flightStart": 26.152,
+        "encounter": "The Hand on the Chain",
+        "encounterStart": 90.202,
+        "bridge": null
+      },
+      {
+        "stage": 6,
+        "flight": "Before the Fare Falls",
+        "flightStart": 38.872,
+        "encounter": "The Mooring Takes the Strain",
+        "encounterStart": 0,
+        "bridge": "assets/score/X01_dye_bead.flac"
+      },
+      {
+        "stage": 7,
+        "flight": "Indigo on the Keel",
+        "flightStart": 0,
+        "encounter": "A Debt on Both Banks",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 8,
+        "flight": "Indigo on the Keel",
+        "flightStart": 12.292,
+        "encounter": "A Debt on Both Banks",
+        "encounterStart": 25.582,
+        "bridge": null
+      },
+      {
+        "stage": 9,
+        "flight": "Indigo on the Keel",
+        "flightStart": 23.512,
+        "encounter": "A Debt on Both Banks",
+        "encounterStart": 41.852,
+        "bridge": null
+      },
+      {
+        "stage": 10,
+        "flight": "Indigo on the Keel",
+        "flightStart": 7.792,
+        "encounter": "A Debt on Both Banks",
+        "encounterStart": 13.372,
+        "bridge": null
+      },
+      {
+        "stage": 11,
+        "flight": "Indigo on the Keel",
+        "flightStart": 19.042,
+        "encounter": "A Debt on Both Banks",
+        "encounterStart": 33.722,
+        "bridge": null
+      },
+      {
+        "stage": 12,
+        "flight": "Indigo on the Keel",
+        "flightStart": 27.992,
+        "encounter": "Beneath the Cradle",
+        "encounterStart": 0,
+        "bridge": "assets/score/X02_salt_notches.flac"
+      },
+      {
+        "stage": 13,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 0,
+        "encounter": "One Beat for the Lights",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 14,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 16.012,
+        "encounter": "One Beat for the Lights",
+        "encounterStart": 66.252,
+        "bridge": null
+      },
+      {
+        "stage": 15,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 31.702,
+        "encounter": "One Beat for the Lights",
+        "encounterStart": 120.022,
+        "bridge": null
+      },
+      {
+        "stage": 16,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 9.752,
+        "encounter": "One Beat for the Lights",
+        "encounterStart": 34.872,
+        "bridge": null
+      },
+      {
+        "stage": 17,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 25.412,
+        "encounter": "One Beat for the Lights",
+        "encounterStart": 93.132,
+        "bridge": null
+      },
+      {
+        "stage": 18,
+        "flight": "The Beat Ren Leaves Empty",
+        "flightStart": 37.952,
+        "encounter": "Seven Lights Out to Sea",
+        "encounterStart": 0,
+        "bridge": "assets/score/X03_freezing_cord.flac"
+      },
+      {
+        "stage": 19,
+        "flight": "A Warm Shuttle",
+        "flightStart": 0,
+        "encounter": "The Thread That Bears the Weight",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 20,
+        "flight": "A Warm Shuttle",
+        "flightStart": 11.332,
+        "encounter": "The Thread That Bears the Weight",
+        "encounterStart": 28.092,
+        "bridge": null
+      },
+      {
+        "stage": 21,
+        "flight": "A Warm Shuttle",
+        "flightStart": 21.372,
+        "encounter": "The Thread That Bears the Weight",
+        "encounterStart": 50.122,
+        "bridge": null
+      },
+      {
+        "stage": 22,
+        "flight": "A Warm Shuttle",
+        "flightStart": 5.372,
+        "encounter": "The Thread That Bears the Weight",
+        "encounterStart": 11.562,
+        "bridge": null
+      },
+      {
+        "stage": 23,
+        "flight": "A Warm Shuttle",
+        "flightStart": 15.372,
+        "encounter": "The Thread That Bears the Weight",
+        "encounterStart": 39.272,
+        "bridge": null
+      },
+      {
+        "stage": 24,
+        "flight": "A Warm Shuttle",
+        "flightStart": 23.362,
+        "encounter": "A Single Strip Thaws",
+        "encounterStart": 0,
+        "bridge": "assets/score/X04_unequal_shoes.flac"
+      },
+      {
+        "stage": 25,
+        "flight": "The Shoe in the Record",
+        "flightStart": 0,
+        "encounter": "The Unspoken Name",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 26,
+        "flight": "The Shoe in the Record",
+        "flightStart": 34.992,
+        "encounter": "The Unspoken Name",
+        "encounterStart": 47.812,
+        "bridge": null
+      },
+      {
+        "stage": 27,
+        "flight": "The Shoe in the Record",
+        "flightStart": 63.462,
+        "encounter": "The Unspoken Name",
+        "encounterStart": 85.142,
+        "bridge": null
+      },
+      {
+        "stage": 28,
+        "flight": "The Shoe in the Record",
+        "flightStart": 18.702,
+        "encounter": "The Unspoken Name",
+        "encounterStart": 20.972,
+        "bridge": null
+      },
+      {
+        "stage": 29,
+        "flight": "The Shoe in the Record",
+        "flightStart": 47.182,
+        "encounter": "The Unspoken Name",
+        "encounterStart": 63.642,
+        "bridge": null
+      },
+      {
+        "stage": 30,
+        "flight": "The Shoe in the Record",
+        "flightStart": 71.592,
+        "encounter": "Her Own Name Last",
+        "encounterStart": 0,
+        "bridge": "assets/score/X05_wet_statement.flac"
+      },
+      {
+        "stage": 31,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 0,
+        "encounter": "What the Tiles Can Bear",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 32,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 17.782,
+        "encounter": "What the Tiles Can Bear",
+        "encounterStart": 27.782,
+        "bridge": null
+      },
+      {
+        "stage": 33,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 32.262,
+        "encounter": "What the Tiles Can Bear",
+        "encounterStart": 46.072,
+        "bridge": null
+      },
+      {
+        "stage": 34,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 9.072,
+        "encounter": "What the Tiles Can Bear",
+        "encounterStart": 14.062,
+        "bridge": null
+      },
+      {
+        "stage": 35,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 23.532,
+        "encounter": "What the Tiles Can Bear",
+        "encounterStart": 37.052,
+        "bridge": null
+      },
+      {
+        "stage": 36,
+        "flight": "The House Beneath the Beam",
+        "flightStart": 38.052,
+        "encounter": "The Road Beneath the Fan",
+        "encounterStart": 0,
+        "bridge": "assets/score/X06_map_to_gorge.flac"
+      },
+      {
+        "stage": 37,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 0,
+        "encounter": "Give the Last Gate Its Turn",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 38,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 18.472,
+        "encounter": "Give the Last Gate Its Turn",
+        "encounterStart": 23.342,
+        "bridge": null
+      },
+      {
+        "stage": 39,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 34.622,
+        "encounter": "Give the Last Gate Its Turn",
+        "encounterStart": 45.732,
+        "bridge": null
+      },
+      {
+        "stage": 40,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 8.772,
+        "encounter": "Give the Last Gate Its Turn",
+        "encounterStart": 14.472,
+        "bridge": null
+      },
+      {
+        "stage": 41,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 28.182,
+        "encounter": "Give the Last Gate Its Turn",
+        "encounterStart": 36.902,
+        "bridge": null
+      },
+      {
+        "stage": 42,
+        "flight": "Hands Along the Sluice",
+        "flightStart": 41.102,
+        "encounter": "Water for the Smallest Landing",
+        "encounterStart": 0,
+        "bridge": "assets/score/X07_duty_pens.flac"
+      },
+      {
+        "stage": 43,
+        "flight": "The Name She Signs",
+        "flightStart": 0,
+        "encounter": "Return to the First Ferry",
+        "encounterStart": 0,
+        "bridge": null
+      },
+      {
+        "stage": 44,
+        "flight": "The Name She Signs",
+        "flightStart": 16.462,
+        "encounter": "Return to the First Ferry",
+        "encounterStart": 15,
+        "bridge": null
+      },
+      {
+        "stage": 45,
+        "flight": "The Name She Signs",
+        "flightStart": 29.212,
+        "encounter": "Return to the First Ferry",
+        "encounterStart": 30,
+        "bridge": null
+      },
+      {
+        "stage": 46,
+        "flight": "The Name She Signs",
+        "flightStart": 6.892,
+        "encounter": "Return to the First Ferry",
+        "encounterStart": 45,
+        "bridge": null
+      },
+      {
+        "stage": 47,
+        "flight": "The Name She Signs",
+        "flightStart": 22.882,
+        "encounter": "Return to the First Ferry",
+        "encounterStart": 60,
+        "bridge": null
+      },
+      {
+        "stage": 48,
+        "flight": "The Name She Signs",
+        "flightStart": 35.482,
+        "encounter": "The Claim in the Flame",
+        "encounterStart": 0,
+        "bridge": "assets/score/X08_first_ferry_dawn.flac"
+      }
+    ]
+  }
+}

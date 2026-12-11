@@ -1,0 +1,9 @@
+.replay-entry { margin: 0 0 .9rem; }
+.dispatch-page { max-width: 48rem; margin-inline: auto; }
+.dispatch-page .dispatch-panel { background: #142a2c; color: #f7ecce; border: 1px solid #92774c; border-radius: .75rem; padding: clamp(1rem, 4vw, 1.65rem); margin-block: 1rem; }
+.dispatch-panel h2 { font-family: var(--serif, Georgia, serif); margin: 0 0 .45em; color: #f5daa1; }
+.dispatch-panel p { margin: .55em 0 1em; line-height: 1.5; }
+.dispatch-panel label { display: block; font-weight: 600; margin-bottom: .55em; }
+.dispatch-panel select { width: 100%; padding: .7em; font: inherit; color: #f7ecce; background: #132426; border: 1px solid #ac915c; border-radius: .35rem; }
+.dispatch-panel .ribbon { display: inline-block; margin: .2em .45em .6em 0; border: 1px solid #b6a075; border-radius: 999px; padding: .2em .7em; color: #f2d78f; }
+.dispatch-panel .run-summary { font-size: 1.15rem; font-variant-numeric: tabular-nums; }

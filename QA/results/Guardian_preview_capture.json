@@ -1,0 +1,19 @@
+{
+  "stage": "S43",
+  "boss": "B45",
+  "frames": 465,
+  "distinctFrameTransitions": 464,
+  "durationSeconds": 15.5,
+  "firstSimulationTime": 80.96666666666336,
+  "lastSimulationTime": 96.43333333332914,
+  "viewport": [
+    443,
+    960
+  ],
+  "pixelSize": [
+    886,
+    1920
+  ],
+  "lang": "en",
+  "missing": []
+}

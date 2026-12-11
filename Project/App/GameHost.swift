@@ -51,7 +51,7 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
         let bridge = """
         (() => {
           const values = \(save.initialJSON);
-          const allowed = new Set(['skies.progress.v1','skies.settings.v1']);
+          const allowed = new Set(['skies.progress.v1','skies.settings.v1','skies.replay.v1']);
           const send = (action, args={}) => window.webkit.messageHandlers.skiesGame.postMessage({action,...args});
           Object.defineProperty(window,'SkiesNative',{writable:false,configurable:false,value:Object.freeze({
             isNative:true, version:1, saved:Object.freeze({...values}),

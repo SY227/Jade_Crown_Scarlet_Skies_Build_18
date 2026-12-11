@@ -1,0 +1,179 @@
+{
+  "method": "Build 19 local WebKitGTK 4.1, original Swift-injected JavaScript message bridge with test transport. Actual native iPhone playback pending. Eight transition masters retained as lossless FLAC. Twenty-four AAC masters and the menu include 4096 frames of repeated loop material beyond the published endpoint to support packet-rounded decoders.",
+  "beforeScoreBytes": 108033572,
+  "afterScoreBytes": 28689069,
+  "recordings": [
+    {
+      "name": "C01_climax.m4a",
+      "bytes": 890322,
+      "sha256": "7094f6c25be0ad53d085af97d72d3c26285e1b9687ef64f913ccff2075fd9074"
+    },
+    {
+      "name": "C02_climax.m4a",
+      "bytes": 1012386,
+      "sha256": "6a5a6f8c497490a945086875aa7051ac7920a052afdc29b4af6bfedd2e96e9ec"
+    },
+    {
+      "name": "C03_climax.m4a",
+      "bytes": 970909,
+      "sha256": "368f461bffba1a7977757be14269ee5e12fe017921f03952a91d28628908ea36"
+    },
+    {
+      "name": "C04_climax.m4a",
+      "bytes": 1026281,
+      "sha256": "426b80ffb4545d800cabc3f50e07f09051922a7d5e422168fc09192f59411df7"
+    },
+    {
+      "name": "C05_climax.m4a",
+      "bytes": 992507,
+      "sha256": "5379f9e1ca1440b65c61a8523cebb65d2b0204bbb5ac07fc39e2f0e1da0202dd"
+    },
+    {
+      "name": "C06_climax.m4a",
+      "bytes": 879769,
+      "sha256": "ed08801c3bb8836ae066ff172f70c955e760cd70606c5b21dad362be5ef15ce0"
+    },
+    {
+      "name": "C07_climax.m4a",
+      "bytes": 887724,
+      "sha256": "1f2f06cfa22a08f5ed37062f3d097b3df62a219095339261da9e91ae9ad70eec"
+    },
+    {
+      "name": "C08_climax.m4a",
+      "bytes": 924638,
+      "sha256": "8f84cee7a4968f3b7b836fa2f0951e0bf384459b1b456d46745abf5ff2bb2955"
+    },
+    {
+      "name": "M00_lanterns_at_the_ferry.m4a",
+      "bytes": 833455,
+      "sha256": "e7b1da3b437bd50f12c7c1f3ea5d84b14c17a41368dc6e4cc5d6185548848931"
+    },
+    {
+      "name": "R01_guardian.m4a",
+      "bytes": 2748950,
+      "sha256": "457a4ead8ab152287285ddd51c1b8f4dd69a2ef238992085d33b8a5d597f4f00"
+    },
+    {
+      "name": "R01_south_gate.m4a",
+      "bytes": 787656,
+      "sha256": "466681e7afc50f4fababc745cab51832e2c8219a209ee5d0d4b922d66b3812f3"
+    },
+    {
+      "name": "R02_guardian.m4a",
+      "bytes": 1013221,
+      "sha256": "cfac7e036069e1270ecf2f26900fa6c459e9626b7fbbf9ef3a71af8e6e46f20a"
+    },
+    {
+      "name": "R02_reed_ferry.m4a",
+      "bytes": 564422,
+      "sha256": "f11ac5f6bd1ead04433a1f0f6b125e28d1ea449e4febf9edebaeebce9c2350fa"
+    },
+    {
+      "name": "R03_bell_salt_coast.m4a",
+      "bytes": 744438,
+      "sha256": "cbd18c7af883388d0504488934053229ca351bfed8d394197aa1bbda87cd96c2"
+    },
+    {
+      "name": "R03_guardian.m4a",
+      "bytes": 2827007,
+      "sha256": "bcec40d9d4e95ed9bf0d9e2047b7ce7523f5d4d12a59e817263a19e02fbd1595"
+    },
+    {
+      "name": "R04_guardian.m4a",
+      "bytes": 1172115,
+      "sha256": "6574a651d331ebbe6ecae00ec84142f26dea24d7a6274322d7d3474a8e379599"
+    },
+    {
+      "name": "R04_snow_loom_pass.m4a",
+      "bytes": 493583,
+      "sha256": "24f7017c14615e8d48c182ce14f0035f927cc3c6eff6d974f50ad3fab64cf507"
+    },
+    {
+      "name": "R05_guardian.m4a",
+      "bytes": 1984359,
+      "sha256": "663de9d241e87a772346bf764835ca80589abbc5cc0366205e2bb13340306e8c"
+    },
+    {
+      "name": "R05_hall_of_witnesses.m4a",
+      "bytes": 1505440,
+      "sha256": "40b7e5fcca712a98484f246a9dc3604d2bce6c602bcc0287c7038965b7ec10d1"
+    },
+    {
+      "name": "R06_guardian.m4a",
+      "bytes": 1082092,
+      "sha256": "f39526fe536c0860663d400d267fcc762d8005ffb05711ed32d12b23506e726e"
+    },
+    {
+      "name": "R06_roofbone_capital.m4a",
+      "bytes": 767356,
+      "sha256": "f3b1af435cbebd5a090e73405d8062a781afcff067e377f39ddf666e51c41c00"
+    },
+    {
+      "name": "R07_guardian.m4a",
+      "bytes": 1074723,
+      "sha256": "f9edc980b203674d6764b791f44be0c5b3fa20e9995014b51f6f479db3935415"
+    },
+    {
+      "name": "R07_seven_sluice_straits.m4a",
+      "bytes": 826382,
+      "sha256": "167aec20e9549463bc9cafbf49c627917019be161c393dd52cf127cad169a1eb"
+    },
+    {
+      "name": "R08_crown_and_first_ferry.m4a",
+      "bytes": 704224,
+      "sha256": "bfd564e41dd4bee2d278b7abd19db038f08997a7aee9082a8381fc8ede81212c"
+    },
+    {
+      "name": "R08_guardian.m4a",
+      "bytes": 1513637,
+      "sha256": "78781dfdfc8119e18a2502a20d819aa1106c99489957a0dfef84589481545bb8"
+    },
+    {
+      "name": "X01_dye_bead.flac",
+      "bytes": 31393,
+      "sha256": "6faff320d51668777bf93217e2c736beecb3df858eabbf09f5c83dadf1797c4d"
+    },
+    {
+      "name": "X02_salt_notches.flac",
+      "bytes": 41888,
+      "sha256": "906b2dfd2315e3b68474753120d4d964fc582c1c5fb87eb28d1496853f2f295a"
+    },
+    {
+      "name": "X03_freezing_cord.flac",
+      "bytes": 56661,
+      "sha256": "3dab9296b7d74729fdc05ab8d1b40c61f22f5c95924098521fae96f5dcc9963a"
+    },
+    {
+      "name": "X04_unequal_shoes.flac",
+      "bytes": 31379,
+      "sha256": "22f9bf65dcf22ebd2096fac54670e2c19675cf339df7684809866f37e02050d4"
+    },
+    {
+      "name": "X05_wet_statement.flac",
+      "bytes": 77930,
+      "sha256": "47621a7343a8c66a31a72506a6d25a76231e1e68b54eefe247f472b01ef2355a"
+    },
+    {
+      "name": "X06_map_to_gorge.flac",
+      "bytes": 66073,
+      "sha256": "385eb10d2c8d0dc8b03e245fbe672c17eb709facbc8c2293860e03ad09a09e6d"
+    },
+    {
+      "name": "X07_duty_pens.flac",
+      "bytes": 69770,
+      "sha256": "0e9bdfb2aa5bb2c486aa9e855fbb1f0c460942e6febf63ec83d3109c3303e6c2"
+    },
+    {
+      "name": "X08_first_ferry_dawn.flac",
+      "bytes": 86379,
+      "sha256": "e552b05eaccd5682b7eae53171fbe5ec34ee6ad17a79427f1811c59ea4b27bcb"
+    }
+  ],
+  "mixFiles": {
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a",
+    "battle-score.js": "819604315f3a67ee5f88d1f7a930950aa91988c7a57fde2f49a637142ab1a42a",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "assets.js": "e46081d8a11a29fc44a2a57ea0c21fc5fd588c19b84c2b9f5c2576f4f00a5469",
+    "battle-score16.js": "7c91337dba260ca0f59f9bc77dcd9e52b3991a76becbdc7a92c96c6de55a702c"
+  }
+}

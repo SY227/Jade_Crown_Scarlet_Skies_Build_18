@@ -1,0 +1,19 @@
+{
+  "locale": "zh-Hant",
+  "stage": "S28",
+  "seed": 11,
+  "scope": "Player-facing WebKitGTK UI with accelerated normal simulation ticks and controlled seed. No health, outcome, gear or clock fields were set.",
+  "firstGuidance": "跟著光圈移動，留在圈內",
+  "warning": "跟著光圈移動，留在圈內・守關者將於 14 秒後撤離",
+  "expired": {
+    "t": 246.5000000000883,
+    "state": "failed",
+    "remaining": 1,
+    "reason": "guardianEscaped"
+  },
+  "retryWithAssist": true,
+  "clearGranted": false,
+  "external": [],
+  "missing": [],
+  "jsFaults": []
+}

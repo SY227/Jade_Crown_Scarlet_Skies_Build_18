@@ -74,7 +74,7 @@ rows.forEach(([targetSec, ...parts], n) => {
   const beats = [0,1].map(i => {
     const [verb,art,en,zhHant] = parts.slice(i*4,i*4+4);
     const [hint,zh] = cues[verb];
-    const atSec = i ? Math.round(targetSec * (.42 + (n%3)*.045)) : n===0 ? 5 : firstTimes[verb];
+    const atSec = i ? Math.round(targetSec * (.42 + (n%3)*.045)) : n===0 ? 16 : firstTimes[verb];
     return {id:id+".route."+(i+1),index:i+1,verb,art,label:{en,zhHant},cue:{en:hint,zhHant:zh},
       atSec,variant:n+i+1,reward:["shelter","escort"].includes(verb)?"ward":"charge"};
   });

@@ -1,0 +1,2 @@
+Passed S01 12-second protected steering and first optional duty at 16 seconds on three seeds.
+Passed 42 no-progress withdrawals and 42 recoveries using the displayed target.

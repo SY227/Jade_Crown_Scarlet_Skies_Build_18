@@ -1,0 +1,4671 @@
+{
+ "build": 19,
+ "comparison": 18,
+ "method": "Pillow decode at native dimensions and WebKitGTK custom-scheme Canvas sampling of every 16 x 16 pose thumbnail. RGB still PSNR is weighted by visible alpha. No physical-iPhone test.",
+ "motionSheets": 120,
+ "sampledPoseCount": 3168,
+ "fullResolutionRGBAMismatchCount": 0,
+ "webkitPoseThumbnailMismatchCount": 0,
+ "missingWebKitResources": [],
+ "graphics": [
+  {
+   "asset": "assets/guardian-motion/B01.webp",
+   "build18PNGBytes": 7097986,
+   "build19WebPBytes": 1920564,
+   "size": [
+    2466,
+    2541
+   ],
+   "pixelSHA256": "47b399ed41ac15f4eb9b10e502c361b121591ee573424b95ad2b50a0e37bdc7c"
+  },
+  {
+   "asset": "assets/guardian-motion/B02.webp",
+   "build18PNGBytes": 8942987,
+   "build19WebPBytes": 2438736,
+   "size": [
+    2352,
+    2667
+   ],
+   "pixelSHA256": "6e393195faad7dadd8c2e3c23a8089fbc4171363eaa32fe07c2d0c6905826a08"
+  },
+  {
+   "asset": "assets/guardian-motion/B03.webp",
+   "build18PNGBytes": 7894124,
+   "build19WebPBytes": 2211440,
+   "size": [
+    2244,
+    2590
+   ],
+   "pixelSHA256": "a500e013a1eb9fb83c48866b806adccbb497a6fc16f0e5cb1442572458793891"
+  },
+  {
+   "asset": "assets/guardian-motion/B04.webp",
+   "build18PNGBytes": 8568726,
+   "build19WebPBytes": 2299052,
+   "size": [
+    2346,
+    2674
+   ],
+   "pixelSHA256": "bfe41245c6353a608748bab0d6d5b2b84ffbf045d31f52624128f643f43113ca"
+  },
+  {
+   "asset": "assets/guardian-motion/B05.webp",
+   "build18PNGBytes": 8892722,
+   "build19WebPBytes": 2341670,
+   "size": [
+    2250,
+    2793
+   ],
+   "pixelSHA256": "5f840111ebdf32c5dbff587c3707df5f6963b284b804ca658964fc749e6f90cb"
+  },
+  {
+   "asset": "assets/guardian-motion/B06.webp",
+   "build18PNGBytes": 8073152,
+   "build19WebPBytes": 2173796,
+   "size": [
+    2388,
+    2625
+   ],
+   "pixelSHA256": "c55466bc6bb2df8d9cff37bd46f5a8e36c9a5f1fef2af216bb6d770405e11edb"
+  },
+  {
+   "asset": "assets/guardian-motion/B07.webp",
+   "build18PNGBytes": 8275901,
+   "build19WebPBytes": 2230866,
+   "size": [
+    2346,
+    2674
+   ],
+   "pixelSHA256": "678442d73d7997c7bd298016f5f1d646a4baf02188fdc96641c6fc3efdc226d7"
+  },
+  {
+   "asset": "assets/guardian-motion/B08.webp",
+   "build18PNGBytes": 8323337,
+   "build19WebPBytes": 2292694,
+   "size": [
+    2322,
+    2702
+   ],
+   "pixelSHA256": "78c450676818fe0f0c1e97fa9810b159c94a7e68727728a0bb8b6906771ecbca"
+  },
+  {
+   "asset": "assets/guardian-motion/B09.webp",
+   "build18PNGBytes": 6630905,
+   "build19WebPBytes": 1729686,
+   "size": [
+    2022,
+    2289
+   ],
+   "pixelSHA256": "06e0bdae43b4d204eb0618a532d9e9deb0cd3937e66fb58343e5c250d16acf6f"
+  },
+  {
+   "asset": "assets/guardian-motion/B10.webp",
+   "build18PNGBytes": 7510828,
+   "build19WebPBytes": 1972992,
+   "size": [
+    2424,
+    2590
+   ],
+   "pixelSHA256": "46a67d10ce9e4b46dc40256ba1be868414b44a7e79e472f16b6e42d007b77e05"
+  },
+  {
+   "asset": "assets/guardian-motion/B11.webp",
+   "build18PNGBytes": 7449310,
+   "build19WebPBytes": 2092900,
+   "size": [
+    2280,
+    2506
+   ],
+   "pixelSHA256": "a2f451edc97f3505f72aea649e943e93a597418da9a474b6e922c61d1e5a9a1a"
+  },
+  {
+   "asset": "assets/guardian-motion/B12.webp",
+   "build18PNGBytes": 9017040,
+   "build19WebPBytes": 2380030,
+   "size": [
+    2376,
+    2639
+   ],
+   "pixelSHA256": "fd15d385baec42b23d1b01fa1b2b6d2731d23eac3b577b2964de6a4440951f42"
+  },
+  {
+   "asset": "assets/guardian-motion/B13.webp",
+   "build18PNGBytes": 8256317,
+   "build19WebPBytes": 2305960,
+   "size": [
+    2304,
+    2723
+   ],
+   "pixelSHA256": "b7428efbf234238a23f1d8c0dcee5c961ca328b8a894a51ba80c4b0c5930300c"
+  },
+  {
+   "asset": "assets/guardian-motion/B14.webp",
+   "build18PNGBytes": 7765094,
+   "build19WebPBytes": 2111168,
+   "size": [
+    2718,
+    2310
+   ],
+   "pixelSHA256": "b876bd0299dcdc573dd1ded852058c6208e7e377cb56c70e6015fe089887ac19"
+  },
+  {
+   "asset": "assets/guardian-motion/B15.webp",
+   "build18PNGBytes": 7646139,
+   "build19WebPBytes": 2154830,
+   "size": [
+    2172,
+    2891
+   ],
+   "pixelSHA256": "fa31d301db77541db5cc282c2bbaa1df1bdff9d3c5e3e1e81724a04749144748"
+  },
+  {
+   "asset": "assets/guardian-motion/B16.webp",
+   "build18PNGBytes": 7426655,
+   "build19WebPBytes": 2102390,
+   "size": [
+    2124,
+    2765
+   ],
+   "pixelSHA256": "1aec663d2fc3048b997b877365454538c2fd1180c507207953c59723cb53622a"
+  },
+  {
+   "asset": "assets/guardian-motion/B17.webp",
+   "build18PNGBytes": 6665874,
+   "build19WebPBytes": 1781978,
+   "size": [
+    2088,
+    2401
+   ],
+   "pixelSHA256": "6606cd053b670ebd151efef55503f4a5a32780c93cf2cbfe4c92b759b50e3d3e"
+  },
+  {
+   "asset": "assets/guardian-motion/B18.webp",
+   "build18PNGBytes": 6483275,
+   "build19WebPBytes": 1736772,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "cb3f9e7c768d077ca7f14541c4558942fee250f2f42f5e4024ce5f89e18cfa11"
+  },
+  {
+   "asset": "assets/guardian-motion/B19.webp",
+   "build18PNGBytes": 6707970,
+   "build19WebPBytes": 1796572,
+   "size": [
+    2088,
+    2408
+   ],
+   "pixelSHA256": "8bc9c38fcfea622543413d8a7c9e04d91df6407ee01e177f1dedaac921db6a58"
+  },
+  {
+   "asset": "assets/guardian-motion/B20.webp",
+   "build18PNGBytes": 6604216,
+   "build19WebPBytes": 1748064,
+   "size": [
+    2088,
+    2366
+   ],
+   "pixelSHA256": "0833fcda3d09a7785ebe7e3d228c017c80a9e10fb17595ca645dbf1b006cca6d"
+  },
+  {
+   "asset": "assets/guardian-motion/B21.webp",
+   "build18PNGBytes": 6502509,
+   "build19WebPBytes": 1884240,
+   "size": [
+    2088,
+    2184
+   ],
+   "pixelSHA256": "8b6cdb11bb2adefded811de8fb02f366ed2a76e253e6cea046d166a50b83031c"
+  },
+  {
+   "asset": "assets/guardian-motion/B22.webp",
+   "build18PNGBytes": 6428663,
+   "build19WebPBytes": 1742504,
+   "size": [
+    2088,
+    2212
+   ],
+   "pixelSHA256": "f4e900285af8b4d94f5a2580e7bef812906fd535a52b3a39d94eac980a28b31a"
+  },
+  {
+   "asset": "assets/guardian-motion/B23.webp",
+   "build18PNGBytes": 7074025,
+   "build19WebPBytes": 2025366,
+   "size": [
+    2088,
+    2429
+   ],
+   "pixelSHA256": "5bea01300a9bea5e5e019e5d87a7a6c8a71e174958f0bdddee4d3b834ba8d672"
+  },
+  {
+   "asset": "assets/guardian-motion/B24.webp",
+   "build18PNGBytes": 6926562,
+   "build19WebPBytes": 1873430,
+   "size": [
+    2088,
+    2261
+   ],
+   "pixelSHA256": "f2abad2cd24ba82c4dd7ca79cec1cf1691e97ec10b647a3475034fbec106e6b5"
+  },
+  {
+   "asset": "assets/guardian-motion/B25.webp",
+   "build18PNGBytes": 6479323,
+   "build19WebPBytes": 1760302,
+   "size": [
+    2082,
+    2436
+   ],
+   "pixelSHA256": "cdd8fef782e4cc92ac49f8725287efd6ef951dcc903a02ad412d4b9e82e7591c"
+  },
+  {
+   "asset": "assets/guardian-motion/B26.webp",
+   "build18PNGBytes": 6222974,
+   "build19WebPBytes": 1701152,
+   "size": [
+    2088,
+    2345
+   ],
+   "pixelSHA256": "0988bdce443341b393de3385b5a82b4a170170c44bc3982a08c229881adf4616"
+  },
+  {
+   "asset": "assets/guardian-motion/B27.webp",
+   "build18PNGBytes": 5135724,
+   "build19WebPBytes": 1529964,
+   "size": [
+    2088,
+    2387
+   ],
+   "pixelSHA256": "343bd5484c8b6f07d6e911a643747c20d089825af1be5085a0bba09297e59d05"
+  },
+  {
+   "asset": "assets/guardian-motion/B28.webp",
+   "build18PNGBytes": 5907157,
+   "build19WebPBytes": 1610242,
+   "size": [
+    2088,
+    2359
+   ],
+   "pixelSHA256": "9f8675f792327de8955d406b94e8a42b9d61fa59645b812df72a3f7f6addf847"
+  },
+  {
+   "asset": "assets/guardian-motion/B29.webp",
+   "build18PNGBytes": 7355925,
+   "build19WebPBytes": 1997974,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "4f9686ffddc131d777cf9fbaf7b3b54afc7ec0d23399dd86bcfc6bc6749f13bd"
+  },
+  {
+   "asset": "assets/guardian-motion/B30.webp",
+   "build18PNGBytes": 6341638,
+   "build19WebPBytes": 1691382,
+   "size": [
+    2088,
+    2366
+   ],
+   "pixelSHA256": "e3802fee5a542b3edb12279fe4bd85f78de358919047a84fd438eeb2808c03b7"
+  },
+  {
+   "asset": "assets/guardian-motion/B31.webp",
+   "build18PNGBytes": 6026469,
+   "build19WebPBytes": 1581872,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "2ec08f552eba84746f02da0283badd0f116126eb020c4877c23a23389587df44"
+  },
+  {
+   "asset": "assets/guardian-motion/B32.webp",
+   "build18PNGBytes": 6971630,
+   "build19WebPBytes": 1895724,
+   "size": [
+    2088,
+    2366
+   ],
+   "pixelSHA256": "60d3e09ea9f94ffa3f0575de1cac12c5d31d1f3674289a81f35d43a308c02925"
+  },
+  {
+   "asset": "assets/guardian-motion/B33.webp",
+   "build18PNGBytes": 6355427,
+   "build19WebPBytes": 1730500,
+   "size": [
+    2052,
+    2436
+   ],
+   "pixelSHA256": "f3d3d8a03db6b3018cc032f809bac397323c36510c264f4211b62c23d3711ae6"
+  },
+  {
+   "asset": "assets/guardian-motion/B34.webp",
+   "build18PNGBytes": 6724519,
+   "build19WebPBytes": 1821114,
+   "size": [
+    2088,
+    2366
+   ],
+   "pixelSHA256": "40e410d3291598a2e3ad1103f6a214ca73a55a0092eaea91073549f0d06bae0d"
+  },
+  {
+   "asset": "assets/guardian-motion/B35.webp",
+   "build18PNGBytes": 7521531,
+   "build19WebPBytes": 2205966,
+   "size": [
+    2088,
+    2352
+   ],
+   "pixelSHA256": "85dccebbbf01bd2b4b2a4ed46452607c30684b5ed6a14e2e7f7c7ffd536b6ddf"
+  },
+  {
+   "asset": "assets/guardian-motion/B36.webp",
+   "build18PNGBytes": 7195224,
+   "build19WebPBytes": 2047162,
+   "size": [
+    2088,
+    2408
+   ],
+   "pixelSHA256": "79c877a871fbe24ef934596ea4921032c9d371dc63bb9501b2bc097020b0b614"
+  },
+  {
+   "asset": "assets/guardian-motion/B37.webp",
+   "build18PNGBytes": 6699532,
+   "build19WebPBytes": 1803460,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "569a024638e4eba9229c61510951ce52adb579a8e6854b3851975dc49ff35f1c"
+  },
+  {
+   "asset": "assets/guardian-motion/B38.webp",
+   "build18PNGBytes": 6351844,
+   "build19WebPBytes": 1654094,
+   "size": [
+    2088,
+    2345
+   ],
+   "pixelSHA256": "df44a9198a26d8c6946e46fe39c0cdcc2005fdb616d58d3bd0a10d3fdecc094d"
+  },
+  {
+   "asset": "assets/guardian-motion/B39.webp",
+   "build18PNGBytes": 6509901,
+   "build19WebPBytes": 1856110,
+   "size": [
+    2088,
+    2345
+   ],
+   "pixelSHA256": "7e580b90f406dbc75e75a6a821159fa8db13723aa366d1aa4191dd145d25d0c3"
+  },
+  {
+   "asset": "assets/guardian-motion/B40.webp",
+   "build18PNGBytes": 6492850,
+   "build19WebPBytes": 1932624,
+   "size": [
+    2088,
+    2275
+   ],
+   "pixelSHA256": "6b37e752ec2062404637ab92199c97825505c03e6503158284a3c052b03dc7e1"
+  },
+  {
+   "asset": "assets/guardian-motion/B41.webp",
+   "build18PNGBytes": 5914423,
+   "build19WebPBytes": 1269752,
+   "size": [
+    1878,
+    2436
+   ],
+   "pixelSHA256": "61c84bea38219636c94b7c1a3d1d00d559869461f23dca6600171d8142776c76"
+  },
+  {
+   "asset": "assets/guardian-motion/B42.webp",
+   "build18PNGBytes": 6922039,
+   "build19WebPBytes": 1562766,
+   "size": [
+    2088,
+    2408
+   ],
+   "pixelSHA256": "c8d88da58ff5632ed22ff50e987868648a208f6c09712fdf1092627826ddf297"
+  },
+  {
+   "asset": "assets/guardian-motion/B43.webp",
+   "build18PNGBytes": 6533847,
+   "build19WebPBytes": 1385578,
+   "size": [
+    2088,
+    2387
+   ],
+   "pixelSHA256": "b80f98b8dfb4d4058af4adc448a895fe3389df4b2b4aa003667444a0efbd4797"
+  },
+  {
+   "asset": "assets/guardian-motion/B44.webp",
+   "build18PNGBytes": 5973638,
+   "build19WebPBytes": 1152446,
+   "size": [
+    2088,
+    2303
+   ],
+   "pixelSHA256": "d4a1482f9fec9889abe0e203f2d787b1b998d1cb12ff96d09c5444d7e230912d"
+  },
+  {
+   "asset": "assets/guardian-motion/B45.webp",
+   "build18PNGBytes": 6035421,
+   "build19WebPBytes": 1448596,
+   "size": [
+    1914,
+    2436
+   ],
+   "pixelSHA256": "aa532ad6db91796bb3c5e3753d9297623024441f761dfa624ce04bc704dbe9b5"
+  },
+  {
+   "asset": "assets/guardian-motion/B46.webp",
+   "build18PNGBytes": 7201050,
+   "build19WebPBytes": 1665526,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "b28cd6a437fcac920f53dbbe8c9e4aab0959c22a5410e78265ec039364c3a884"
+  },
+  {
+   "asset": "assets/guardian-motion/B47.webp",
+   "build18PNGBytes": 6347518,
+   "build19WebPBytes": 1481874,
+   "size": [
+    2064,
+    2436
+   ],
+   "pixelSHA256": "b2f5e9b0e524abd68ae0896b4a8256d27c93b0cfa9c384c3da7a3061414dad74"
+  },
+  {
+   "asset": "assets/guardian-motion/B48.webp",
+   "build18PNGBytes": 6684328,
+   "build19WebPBytes": 1516374,
+   "size": [
+    2088,
+    2429
+   ],
+   "pixelSHA256": "47cbfc4a2dae2a58d11060492edf9c493ec73733fbad49eb81d8a2e52dbbea82"
+  },
+  {
+   "asset": "assets/spirit-motion/E01.webp",
+   "build18PNGBytes": 340499,
+   "build19WebPBytes": 95912,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "05e6e8abc10da3f8e3def810f7e7cd606d873fd87c446b159fd34cebe5b7aa40"
+  },
+  {
+   "asset": "assets/spirit-motion/E02.webp",
+   "build18PNGBytes": 510763,
+   "build19WebPBytes": 141894,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "36a11fd0400071cbae1e857da8772b71186985979c2d0ce862ea128e725709ef"
+  },
+  {
+   "asset": "assets/spirit-motion/E03.webp",
+   "build18PNGBytes": 444003,
+   "build19WebPBytes": 117272,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "a4a5a17b008272968914c286a320b3b1a66de911fc1743b8d697bd55c63178f8"
+  },
+  {
+   "asset": "assets/spirit-motion/E04.webp",
+   "build18PNGBytes": 391388,
+   "build19WebPBytes": 103720,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "1230490fad950a4f64b2b8d288f02ff8a50b402877d73c978729a38162d40d77"
+  },
+  {
+   "asset": "assets/spirit-motion/E05.webp",
+   "build18PNGBytes": 353240,
+   "build19WebPBytes": 97610,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "4293debd4995354041e070b63a78cb96345b4e349335a3580c593f24f5cae021"
+  },
+  {
+   "asset": "assets/spirit-motion/E06.webp",
+   "build18PNGBytes": 421442,
+   "build19WebPBytes": 116912,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "89f11418f9ff54be237629b16669adf1c73993508c15890648118d1e64fc906b"
+  },
+  {
+   "asset": "assets/spirit-motion/E07.webp",
+   "build18PNGBytes": 323704,
+   "build19WebPBytes": 95592,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "b2079d55e5ccb28ba7bcca3e2c310176ad20596f0b6aca7e74f96735bf57c507"
+  },
+  {
+   "asset": "assets/spirit-motion/E08.webp",
+   "build18PNGBytes": 371126,
+   "build19WebPBytes": 101498,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "5a44923dadf16e2a859da63d183831151d4de93b7458b8f09621a227c11ad4c8"
+  },
+  {
+   "asset": "assets/spirit-motion/E09.webp",
+   "build18PNGBytes": 465284,
+   "build19WebPBytes": 127330,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "fd96335bc0b57b4fff34455853c44a06920d41489572fe215ef14d5776efc463"
+  },
+  {
+   "asset": "assets/spirit-motion/E10.webp",
+   "build18PNGBytes": 468996,
+   "build19WebPBytes": 132106,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "2a74c3df8a68efbc120019a190903b7666b9125fe9f93811aa5b09eab3b17b09"
+  },
+  {
+   "asset": "assets/spirit-motion/E11.webp",
+   "build18PNGBytes": 445360,
+   "build19WebPBytes": 118500,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "09ec693d0860414d8ddfabdb4a735e68ddeff855e4de22d25260caa6b2c8f7ab"
+  },
+  {
+   "asset": "assets/spirit-motion/E12.webp",
+   "build18PNGBytes": 387355,
+   "build19WebPBytes": 116534,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "12861d604c54a9fd637d055d35ca42f8a7609fe092a56e0e6e983bd4f94b2b00"
+  },
+  {
+   "asset": "assets/spirit-motion/E13.webp",
+   "build18PNGBytes": 472838,
+   "build19WebPBytes": 140230,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "85b126796fa26ef2e64ef0c8e31c5dee36294879836ed78dffccff81b13166d1"
+  },
+  {
+   "asset": "assets/spirit-motion/E14.webp",
+   "build18PNGBytes": 401526,
+   "build19WebPBytes": 127368,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "5efd583bbf76176f4840c3871c089307fa7eb64fd9f9fa88233e5bac8ad2de2b"
+  },
+  {
+   "asset": "assets/spirit-motion/E15.webp",
+   "build18PNGBytes": 417968,
+   "build19WebPBytes": 116242,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "d54d052cc48617ad1c29fad0c244146424c7f3263606bc59a622984812709640"
+  },
+  {
+   "asset": "assets/spirit-motion/E16.webp",
+   "build18PNGBytes": 422263,
+   "build19WebPBytes": 123848,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "c95227ce715d2879a50ea113d8460665a01245b199d5ec346e4bb8e204a3d322"
+  },
+  {
+   "asset": "assets/spirit-motion/E17.webp",
+   "build18PNGBytes": 313496,
+   "build19WebPBytes": 104484,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "c01fae5f2ccde7b9b49d05680cefe06490deae00758b4769f093cac171e644bc"
+  },
+  {
+   "asset": "assets/spirit-motion/E18.webp",
+   "build18PNGBytes": 483613,
+   "build19WebPBytes": 133932,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "e6752ab7b5775eee7596a74cd4865b47f4bbd0335b9fd91a4358e6004354dceb"
+  },
+  {
+   "asset": "assets/spirit-motion/E19.webp",
+   "build18PNGBytes": 456733,
+   "build19WebPBytes": 118910,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "03ffd0bb1c3a99477392f7cc300183b78a598eb0591c20ee9f64816c9830aeb6"
+  },
+  {
+   "asset": "assets/spirit-motion/E20.webp",
+   "build18PNGBytes": 426096,
+   "build19WebPBytes": 113686,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "f6ad0318802cbd73b0c0bc5c49b262fec730ffa5e0641183005cf85b4f5625f7"
+  },
+  {
+   "asset": "assets/spirit-motion/E21.webp",
+   "build18PNGBytes": 422597,
+   "build19WebPBytes": 119896,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "74986aa5e8994018cebf1dec728b47f66a5fda947f5f9b8d268fd5838079c7b4"
+  },
+  {
+   "asset": "assets/spirit-motion/E22.webp",
+   "build18PNGBytes": 471579,
+   "build19WebPBytes": 125736,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "68e764ed9bd5f688a6302bd41dec71e4d35cc987c7dcefb246fca50073658f72"
+  },
+  {
+   "asset": "assets/spirit-motion/E23.webp",
+   "build18PNGBytes": 388997,
+   "build19WebPBytes": 123626,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "d4da9040a1c33a08f200d15b2e84b22f1c05f1ac8da41ee59e20baaf639ca39e"
+  },
+  {
+   "asset": "assets/spirit-motion/E24.webp",
+   "build18PNGBytes": 409567,
+   "build19WebPBytes": 108620,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "604466b1f21666aeae9a2f75e8d49fbd4186a883906459a40879b0e915c061a9"
+  },
+  {
+   "asset": "assets/spirit-motion/L01.webp",
+   "build18PNGBytes": 314398,
+   "build19WebPBytes": 89444,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "9cde35cdf0c0a35871c0dd595375fd5d7533b1211851a9d42372aac75a487070"
+  },
+  {
+   "asset": "assets/spirit-motion/L02.webp",
+   "build18PNGBytes": 389016,
+   "build19WebPBytes": 122210,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "dbeafeff973692f236d7b551eb464a436db41fb9cc09b8a329b0ccaa136f7697"
+  },
+  {
+   "asset": "assets/spirit-motion/L03.webp",
+   "build18PNGBytes": 424643,
+   "build19WebPBytes": 129044,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "567d6db700aab678451bb1d2aec7025b39dfc7943faa9b036b921010980d544d"
+  },
+  {
+   "asset": "assets/spirit-motion/L04.webp",
+   "build18PNGBytes": 380652,
+   "build19WebPBytes": 119272,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "4598bd2760f787dac1cca76e58a6a4e4c880deeb73bd515c23c9a658806c4137"
+  },
+  {
+   "asset": "assets/spirit-motion/L05.webp",
+   "build18PNGBytes": 402227,
+   "build19WebPBytes": 122024,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "19f28e07d6465e45c53809f76b82e76c059139988e687b715916cb3af26a70c3"
+  },
+  {
+   "asset": "assets/spirit-motion/L06.webp",
+   "build18PNGBytes": 436095,
+   "build19WebPBytes": 128896,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "174cfc3911469603fb62e02886a141dad018634d8954d2796d8fc0f6607ea8f1"
+  },
+  {
+   "asset": "assets/spirit-motion/L07.webp",
+   "build18PNGBytes": 414083,
+   "build19WebPBytes": 126654,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "e2604d2363869d8ffcaa5c159ae32035383c369c41ead5dda162e55841034082"
+  },
+  {
+   "asset": "assets/spirit-motion/L08.webp",
+   "build18PNGBytes": 433895,
+   "build19WebPBytes": 129770,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "183c642e0ed7d5f578e366a2f6f9fe7db3bcb8b1acdc9fd0980e99b3e780d64e"
+  },
+  {
+   "asset": "assets/spirit-motion/L09.webp",
+   "build18PNGBytes": 415204,
+   "build19WebPBytes": 130836,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "85d466df1d17087132e21c7281e79bbe4544b3194f4f460f7e1f6a3b52cd7b48"
+  },
+  {
+   "asset": "assets/spirit-motion/L10.webp",
+   "build18PNGBytes": 398557,
+   "build19WebPBytes": 128952,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "24a33a0c79bd5781987035896f7535ad3d332d96fd3ca8064ae2b28ee63d7c16"
+  },
+  {
+   "asset": "assets/spirit-motion/L11.webp",
+   "build18PNGBytes": 396444,
+   "build19WebPBytes": 123256,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "967a385599167d86746e8eac43b45fded4149bb01406ab5d836a3aeba5635fc6"
+  },
+  {
+   "asset": "assets/spirit-motion/L12.webp",
+   "build18PNGBytes": 408475,
+   "build19WebPBytes": 125232,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "477f20446048f33583ca09638f8282ed400bf04ce457ed8b994eec0cd588cb1f"
+  },
+  {
+   "asset": "assets/spirit-motion/L13.webp",
+   "build18PNGBytes": 324766,
+   "build19WebPBytes": 105706,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "57c871885496142ee06d2971149ba8183b62d5aa26b6636ee9d3214cf9155e4f"
+  },
+  {
+   "asset": "assets/spirit-motion/L14.webp",
+   "build18PNGBytes": 407100,
+   "build19WebPBytes": 129506,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "de3def28b0d50a73df79bd286f8fea18bf602c5522642198301677a5c61c7d6f"
+  },
+  {
+   "asset": "assets/spirit-motion/L15.webp",
+   "build18PNGBytes": 385542,
+   "build19WebPBytes": 127274,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "09ffc648726f05b58351a570a42b37117ec33f14b61e1b9965634ccfbcaff584"
+  },
+  {
+   "asset": "assets/spirit-motion/L16.webp",
+   "build18PNGBytes": 363316,
+   "build19WebPBytes": 112132,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "08c5e4e608c64322c47648c43be2460bd1eaafac8f0811216fb2955ed52a39af"
+  },
+  {
+   "asset": "assets/spirit-motion/L17.webp",
+   "build18PNGBytes": 407682,
+   "build19WebPBytes": 117818,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "19854d486d1efb6c24206f10e28e24e6042530cb8a7132a8f8cf1dc437a03c37"
+  },
+  {
+   "asset": "assets/spirit-motion/L18.webp",
+   "build18PNGBytes": 400480,
+   "build19WebPBytes": 131308,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "16e232e12a7daf02aa818d0e41aabf47726302b86de5846dd996708fc254c267"
+  },
+  {
+   "asset": "assets/spirit-motion/L19.webp",
+   "build18PNGBytes": 362792,
+   "build19WebPBytes": 116282,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "ede87828afabc870fc8a793b9676ddbb9fb0b80c279b901818b4f3f5ec2c8eb0"
+  },
+  {
+   "asset": "assets/spirit-motion/L20.webp",
+   "build18PNGBytes": 383503,
+   "build19WebPBytes": 116794,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "610a4f1a8d79af1f275ca45cdaf1d2740266299c51d2616e530c54fcd4d6dc0a"
+  },
+  {
+   "asset": "assets/spirit-motion/L21.webp",
+   "build18PNGBytes": 377925,
+   "build19WebPBytes": 118666,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "a9fc086b582e530de1fea8ac29345aff3f032d63abe89bce1bd0c6b719c8bfac"
+  },
+  {
+   "asset": "assets/spirit-motion/L22.webp",
+   "build18PNGBytes": 391473,
+   "build19WebPBytes": 121020,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "74b93078ea692429c33977745a60c4bdfc22bcc3bed4b378fb87989143167a3f"
+  },
+  {
+   "asset": "assets/spirit-motion/L23.webp",
+   "build18PNGBytes": 396933,
+   "build19WebPBytes": 122062,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "4995d32d9aa312c1cf5b19b0c02f070b27e5718f7f73951b188642209940c034"
+  },
+  {
+   "asset": "assets/spirit-motion/L24.webp",
+   "build18PNGBytes": 412264,
+   "build19WebPBytes": 126204,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "c3395121468c3b3487ccba0a4280bc37a062591f0dd27d76259671dcd46ad38b"
+  },
+  {
+   "asset": "assets/spirit-motion/L25.webp",
+   "build18PNGBytes": 387922,
+   "build19WebPBytes": 117320,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "6653a2cd865b8973565636b18403f097faed256105d20dd5a01be1111e9b91f1"
+  },
+  {
+   "asset": "assets/spirit-motion/L26.webp",
+   "build18PNGBytes": 299707,
+   "build19WebPBytes": 92986,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "14ee92361be1a313cf3120b6806139e0b4ce39670df4de83ffc6365a9d1300af"
+  },
+  {
+   "asset": "assets/spirit-motion/L27.webp",
+   "build18PNGBytes": 408312,
+   "build19WebPBytes": 127142,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "3a27b2c66e4b346c2b99e2f5c4f8b6dc2dc02347fe5796a3f32d52e974456b8d"
+  },
+  {
+   "asset": "assets/spirit-motion/L28.webp",
+   "build18PNGBytes": 328419,
+   "build19WebPBytes": 104992,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "251a73d8892450b082bfd8f6229be70a3f3629f062f8a91db5be4ebeff6c449a"
+  },
+  {
+   "asset": "assets/spirit-motion/L29.webp",
+   "build18PNGBytes": 379985,
+   "build19WebPBytes": 110964,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "104c4571105ac4f4749c961c0c26fc2cd3f93083a804590c1c8c7e6b397d2545"
+  },
+  {
+   "asset": "assets/spirit-motion/L30.webp",
+   "build18PNGBytes": 373437,
+   "build19WebPBytes": 126620,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "93555f1821e5cbb116582df73bb788bdfba66fcb0b5839a137a7ac27fd4fe8b8"
+  },
+  {
+   "asset": "assets/spirit-motion/L31.webp",
+   "build18PNGBytes": 401733,
+   "build19WebPBytes": 116782,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "1a468d086aeff66aa7be056186562d12fb73536c95cbcf245436c13a1c9f01e1"
+  },
+  {
+   "asset": "assets/spirit-motion/L32.webp",
+   "build18PNGBytes": 399313,
+   "build19WebPBytes": 128234,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "27c672b198029c2b1ee2360af27ae6fd150067f11bc828b2b6cbfffcadb676e7"
+  },
+  {
+   "asset": "assets/spirit-motion/L33.webp",
+   "build18PNGBytes": 366522,
+   "build19WebPBytes": 105318,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "9ee58ed05c45789cd41b6dc796e2e5723a8c4270120c04f24c81283d44342b82"
+  },
+  {
+   "asset": "assets/spirit-motion/L34.webp",
+   "build18PNGBytes": 384417,
+   "build19WebPBytes": 118706,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "6473ed80088a7bfedc1598946a003d56fde89fa1d7e067a487e2b39119d59c3f"
+  },
+  {
+   "asset": "assets/spirit-motion/L35.webp",
+   "build18PNGBytes": 383572,
+   "build19WebPBytes": 121892,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "255c4bd9b1702488be7dca06b4bdb4cf45f5847d32a09c60ae5ef4aee1cffdbc"
+  },
+  {
+   "asset": "assets/spirit-motion/L36.webp",
+   "build18PNGBytes": 414377,
+   "build19WebPBytes": 135310,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "f9d6a90c6b5e5831126835bf2bfc037e24a8e9ee8c88210e4d77d169b3da38b8"
+  },
+  {
+   "asset": "assets/spirit-motion/L37.webp",
+   "build18PNGBytes": 370565,
+   "build19WebPBytes": 111244,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "86c299c8442800395272cb38b704e8e7e0d811f7c332475f155be99e317b6c98"
+  },
+  {
+   "asset": "assets/spirit-motion/L38.webp",
+   "build18PNGBytes": 424398,
+   "build19WebPBytes": 127976,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "260e3bde82670ee77faf84edfea24f1d83d998aafcf7f97d8f5cc8941de695c4"
+  },
+  {
+   "asset": "assets/spirit-motion/L39.webp",
+   "build18PNGBytes": 422133,
+   "build19WebPBytes": 130370,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "62993ddac3a0ebdd618ee13bfc5d7afeab94b149b6ff682410cf29dd24ec41ae"
+  },
+  {
+   "asset": "assets/spirit-motion/L40.webp",
+   "build18PNGBytes": 398178,
+   "build19WebPBytes": 120918,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "33b2bf94a1bdf3f0629015ae137d955a93b790ed47aeddf72e5fcde2fcf2ea82"
+  },
+  {
+   "asset": "assets/spirit-motion/L41.webp",
+   "build18PNGBytes": 422490,
+   "build19WebPBytes": 123868,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "c65052acd9f217453c057a2fc9f1930359680862a3b1c1361652b054665928ee"
+  },
+  {
+   "asset": "assets/spirit-motion/L42.webp",
+   "build18PNGBytes": 333847,
+   "build19WebPBytes": 101832,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "14e61fdeda1524d8a211a4de8462618d1de39182d082f24fb1f31c7fae92061e"
+  },
+  {
+   "asset": "assets/spirit-motion/L43.webp",
+   "build18PNGBytes": 383660,
+   "build19WebPBytes": 119666,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "bad588818017b63629da6e3ee6d304fa00145261845d2876ffae780d8b927b5c"
+  },
+  {
+   "asset": "assets/spirit-motion/L44.webp",
+   "build18PNGBytes": 406955,
+   "build19WebPBytes": 124594,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "164acfe3218e3d853f22fa0b4630c80323228fcf20812c65b9469afdc739e119"
+  },
+  {
+   "asset": "assets/spirit-motion/L45.webp",
+   "build18PNGBytes": 459383,
+   "build19WebPBytes": 143430,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "1187f79fd9bacb6cb284c34678ae9e9ee4ebf670b7425309363d2822bb812b4d"
+  },
+  {
+   "asset": "assets/spirit-motion/L46.webp",
+   "build18PNGBytes": 419019,
+   "build19WebPBytes": 132384,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "6ee26802fd99d7a85a2a4e336ed5079f4638ef9184613d7c7a4eb92e28f7ebe9"
+  },
+  {
+   "asset": "assets/spirit-motion/L47.webp",
+   "build18PNGBytes": 405411,
+   "build19WebPBytes": 125068,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "96c6b041676407ca90f33ab92a650f16c2a438b30b00ac9a059c2db8ee4448dd"
+  },
+  {
+   "asset": "assets/spirit-motion/L48.webp",
+   "build18PNGBytes": 454113,
+   "build19WebPBytes": 139016,
+   "size": [
+    576,
+    576
+   ],
+   "pixelSHA256": "8541a0aca13b1f4363a4ca379f70025d465fab22c7af0e396ba34057bf7887ec"
+  }
+ ],
+ "supportingArt": [
+  {
+   "old": "assets/boss-parts/B01_body.png",
+   "new": "assets/boss-parts/B01_body.webp",
+   "oldBytes": 349518,
+   "newBytes": 196408,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B01_breakable_paint.png",
+   "new": "assets/boss-parts/B01_breakable_paint.webp",
+   "oldBytes": 54237,
+   "newBytes": 31372,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B01_other_source_paint.png",
+   "new": "assets/boss-parts/B01_other_source_paint.webp",
+   "oldBytes": 50046,
+   "newBytes": 32338,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B02_body.png",
+   "new": "assets/boss-parts/B02_body.webp",
+   "oldBytes": 508833,
+   "newBytes": 261470,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B02_breakable_paint.png",
+   "new": "assets/boss-parts/B02_breakable_paint.webp",
+   "oldBytes": 47511,
+   "newBytes": 27202,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B02_grudge_knot.png",
+   "new": "assets/boss-parts/B02_grudge_knot.webp",
+   "oldBytes": 351890,
+   "newBytes": 163994,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B02_liberated.png",
+   "new": "assets/boss-parts/B02_liberated.webp",
+   "oldBytes": 689443,
+   "newBytes": 303870,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B02_other_source_paint.png",
+   "new": "assets/boss-parts/B02_other_source_paint.webp",
+   "oldBytes": 53437,
+   "newBytes": 30594,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B03_body.png",
+   "new": "assets/boss-parts/B03_body.webp",
+   "oldBytes": 359251,
+   "newBytes": 193182,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B03_breakable_paint.png",
+   "new": "assets/boss-parts/B03_breakable_paint.webp",
+   "oldBytes": 16759,
+   "newBytes": 11408,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B03_other_source_paint.png",
+   "new": "assets/boss-parts/B03_other_source_paint.webp",
+   "oldBytes": 26912,
+   "newBytes": 15740,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B04_body.png",
+   "new": "assets/boss-parts/B04_body.webp",
+   "oldBytes": 354197,
+   "newBytes": 190542,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B04_breakable_paint.png",
+   "new": "assets/boss-parts/B04_breakable_paint.webp",
+   "oldBytes": 30450,
+   "newBytes": 21244,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B04_other_source_paint.png",
+   "new": "assets/boss-parts/B04_other_source_paint.webp",
+   "oldBytes": 29687,
+   "newBytes": 17904,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B05_body.png",
+   "new": "assets/boss-parts/B05_body.webp",
+   "oldBytes": 427733,
+   "newBytes": 221252,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B05_breakable_paint.png",
+   "new": "assets/boss-parts/B05_breakable_paint.webp",
+   "oldBytes": 89995,
+   "newBytes": 51322,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B05_other_source_paint.png",
+   "new": "assets/boss-parts/B05_other_source_paint.webp",
+   "oldBytes": 29108,
+   "newBytes": 19882,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B06_body.png",
+   "new": "assets/boss-parts/B06_body.webp",
+   "oldBytes": 386207,
+   "newBytes": 194432,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B06_breakable_paint.png",
+   "new": "assets/boss-parts/B06_breakable_paint.webp",
+   "oldBytes": 67400,
+   "newBytes": 38928,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B06_other_source_paint.png",
+   "new": "assets/boss-parts/B06_other_source_paint.webp",
+   "oldBytes": 34229,
+   "newBytes": 20590,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B07_body.png",
+   "new": "assets/boss-parts/B07_body.webp",
+   "oldBytes": 384535,
+   "newBytes": 208440,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B07_breakable_paint.png",
+   "new": "assets/boss-parts/B07_breakable_paint.webp",
+   "oldBytes": 25151,
+   "newBytes": 16944,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B07_other_source_paint.png",
+   "new": "assets/boss-parts/B07_other_source_paint.webp",
+   "oldBytes": 16741,
+   "newBytes": 11626,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B08_body.png",
+   "new": "assets/boss-parts/B08_body.webp",
+   "oldBytes": 366541,
+   "newBytes": 180976,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B08_breakable_paint.png",
+   "new": "assets/boss-parts/B08_breakable_paint.webp",
+   "oldBytes": 29293,
+   "newBytes": 18238,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B08_other_source_paint.png",
+   "new": "assets/boss-parts/B08_other_source_paint.webp",
+   "oldBytes": 15495,
+   "newBytes": 9494,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B09_body.png",
+   "new": "assets/boss-parts/B09_body.webp",
+   "oldBytes": 228049,
+   "newBytes": 118492,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B09_breakable_paint.png",
+   "new": "assets/boss-parts/B09_breakable_paint.webp",
+   "oldBytes": 22104,
+   "newBytes": 13822,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B09_other_source_paint.png",
+   "new": "assets/boss-parts/B09_other_source_paint.webp",
+   "oldBytes": 31665,
+   "newBytes": 19400,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B10_body.png",
+   "new": "assets/boss-parts/B10_body.webp",
+   "oldBytes": 284184,
+   "newBytes": 155762,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B10_breakable_paint.png",
+   "new": "assets/boss-parts/B10_breakable_paint.webp",
+   "oldBytes": 39086,
+   "newBytes": 23764,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B10_other_source_paint.png",
+   "new": "assets/boss-parts/B10_other_source_paint.webp",
+   "oldBytes": 41751,
+   "newBytes": 24870,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B11_body.png",
+   "new": "assets/boss-parts/B11_body.webp",
+   "oldBytes": 308445,
+   "newBytes": 171452,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B11_breakable_paint.png",
+   "new": "assets/boss-parts/B11_breakable_paint.webp",
+   "oldBytes": 57535,
+   "newBytes": 28316,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B11_other_source_paint.png",
+   "new": "assets/boss-parts/B11_other_source_paint.webp",
+   "oldBytes": 19300,
+   "newBytes": 12198,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B12_body.png",
+   "new": "assets/boss-parts/B12_body.webp",
+   "oldBytes": 426092,
+   "newBytes": 227170,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B12_breakable_paint.png",
+   "new": "assets/boss-parts/B12_breakable_paint.webp",
+   "oldBytes": 44666,
+   "newBytes": 26390,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B12_other_source_paint.png",
+   "new": "assets/boss-parts/B12_other_source_paint.webp",
+   "oldBytes": 52644,
+   "newBytes": 31144,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B13_body.png",
+   "new": "assets/boss-parts/B13_body.webp",
+   "oldBytes": 328726,
+   "newBytes": 174834,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B13_breakable_paint.png",
+   "new": "assets/boss-parts/B13_breakable_paint.webp",
+   "oldBytes": 42092,
+   "newBytes": 23406,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B13_other_source_paint.png",
+   "new": "assets/boss-parts/B13_other_source_paint.webp",
+   "oldBytes": 53419,
+   "newBytes": 29802,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B14_body.png",
+   "new": "assets/boss-parts/B14_body.webp",
+   "oldBytes": 551241,
+   "newBytes": 322758,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B14_breakable_paint.png",
+   "new": "assets/boss-parts/B14_breakable_paint.webp",
+   "oldBytes": 36862,
+   "newBytes": 23066,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B14_other_source_paint.png",
+   "new": "assets/boss-parts/B14_other_source_paint.webp",
+   "oldBytes": 10969,
+   "newBytes": 7446,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B15_body.png",
+   "new": "assets/boss-parts/B15_body.webp",
+   "oldBytes": 286089,
+   "newBytes": 152878,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B15_breakable_paint.png",
+   "new": "assets/boss-parts/B15_breakable_paint.webp",
+   "oldBytes": 17316,
+   "newBytes": 11668,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B15_other_source_paint.png",
+   "new": "assets/boss-parts/B15_other_source_paint.webp",
+   "oldBytes": 15426,
+   "newBytes": 9920,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B16_body.png",
+   "new": "assets/boss-parts/B16_body.webp",
+   "oldBytes": 294111,
+   "newBytes": 168988,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B16_breakable_paint.png",
+   "new": "assets/boss-parts/B16_breakable_paint.webp",
+   "oldBytes": 84673,
+   "newBytes": 47788,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/boss-parts/B16_other_source_paint.png",
+   "new": "assets/boss-parts/B16_other_source_paint.webp",
+   "oldBytes": 89195,
+   "newBytes": 48256,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B01.png",
+   "new": "assets/bosses/B01.webp",
+   "oldBytes": 452160,
+   "newBytes": 259858,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B02.png",
+   "new": "assets/bosses/B02.webp",
+   "oldBytes": 545999,
+   "newBytes": 286282,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B03.png",
+   "new": "assets/bosses/B03.webp",
+   "oldBytes": 368911,
+   "newBytes": 201950,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B04.png",
+   "new": "assets/bosses/B04.webp",
+   "oldBytes": 363692,
+   "newBytes": 200326,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B05.png",
+   "new": "assets/bosses/B05.webp",
+   "oldBytes": 445544,
+   "newBytes": 238746,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B06.png",
+   "new": "assets/bosses/B06.webp",
+   "oldBytes": 450896,
+   "newBytes": 234330,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B07.png",
+   "new": "assets/bosses/B07.webp",
+   "oldBytes": 423071,
+   "newBytes": 235934,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B08.png",
+   "new": "assets/bosses/B08.webp",
+   "oldBytes": 374444,
+   "newBytes": 190990,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B09.png",
+   "new": "assets/bosses/B09.webp",
+   "oldBytes": 263999,
+   "newBytes": 141596,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B10.png",
+   "new": "assets/bosses/B10.webp",
+   "oldBytes": 348187,
+   "newBytes": 196048,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B11.png",
+   "new": "assets/bosses/B11.webp",
+   "oldBytes": 351184,
+   "newBytes": 194322,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B12.png",
+   "new": "assets/bosses/B12.webp",
+   "oldBytes": 469168,
+   "newBytes": 255336,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B13.png",
+   "new": "assets/bosses/B13.webp",
+   "oldBytes": 405411,
+   "newBytes": 220328,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B14.png",
+   "new": "assets/bosses/B14.webp",
+   "oldBytes": 560741,
+   "newBytes": 329444,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B15.png",
+   "new": "assets/bosses/B15.webp",
+   "oldBytes": 308081,
+   "newBytes": 169698,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/bosses/B16.png",
+   "new": "assets/bosses/B16.webp",
+   "oldBytes": 402582,
+   "newBytes": 228728,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/brand/apple-touch-icon.png",
+   "new": "assets/brand/apple-touch-icon.webp",
+   "oldBytes": 80959,
+   "newBytes": 51672,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/brand/scarlet-skies.png",
+   "new": "assets/brand/scarlet-skies.webp",
+   "oldBytes": 2677991,
+   "newBytes": 1335302,
+   "sourcePixelExact": false,
+   "psnrDb": null,
+   "maxChannelError8bit": 2
+  },
+  {
+   "old": "assets/campaign10/edge-01.png",
+   "new": "assets/campaign10/edge-01.webp",
+   "oldBytes": 210432,
+   "newBytes": 56984,
+   "sourcePixelExact": false,
+   "psnrDb": 35.03
+  },
+  {
+   "old": "assets/campaign10/edge-02.png",
+   "new": "assets/campaign10/edge-02.webp",
+   "oldBytes": 222380,
+   "newBytes": 59314,
+   "sourcePixelExact": false,
+   "psnrDb": 34.86
+  },
+  {
+   "old": "assets/campaign10/edge-03.png",
+   "new": "assets/campaign10/edge-03.webp",
+   "oldBytes": 191507,
+   "newBytes": 49598,
+   "sourcePixelExact": false,
+   "psnrDb": 35.72
+  },
+  {
+   "old": "assets/campaign10/edge-04.png",
+   "new": "assets/campaign10/edge-04.webp",
+   "oldBytes": 205811,
+   "newBytes": 58026,
+   "sourcePixelExact": false,
+   "psnrDb": 35.55
+  },
+  {
+   "old": "assets/campaign10/edge-05.png",
+   "new": "assets/campaign10/edge-05.webp",
+   "oldBytes": 233596,
+   "newBytes": 58198,
+   "sourcePixelExact": false,
+   "psnrDb": 36.76
+  },
+  {
+   "old": "assets/campaign10/edge-06.png",
+   "new": "assets/campaign10/edge-06.webp",
+   "oldBytes": 233310,
+   "newBytes": 56214,
+   "sourcePixelExact": false,
+   "psnrDb": 37.3
+  },
+  {
+   "old": "assets/campaign10/edge-07.png",
+   "new": "assets/campaign10/edge-07.webp",
+   "oldBytes": 195089,
+   "newBytes": 47568,
+   "sourcePixelExact": false,
+   "psnrDb": 37.77
+  },
+  {
+   "old": "assets/campaign10/edge-08.png",
+   "new": "assets/campaign10/edge-08.webp",
+   "oldBytes": 196564,
+   "newBytes": 49736,
+   "sourcePixelExact": false,
+   "psnrDb": 36.81
+  },
+  {
+   "old": "assets/campaign10/edge-09.png",
+   "new": "assets/campaign10/edge-09.webp",
+   "oldBytes": 179519,
+   "newBytes": 47824,
+   "sourcePixelExact": false,
+   "psnrDb": 37.8
+  },
+  {
+   "old": "assets/campaign10/edge-10.png",
+   "new": "assets/campaign10/edge-10.webp",
+   "oldBytes": 210494,
+   "newBytes": 52512,
+   "sourcePixelExact": false,
+   "psnrDb": 37.27
+  },
+  {
+   "old": "assets/campaign10/edge-11.png",
+   "new": "assets/campaign10/edge-11.webp",
+   "oldBytes": 216107,
+   "newBytes": 63880,
+   "sourcePixelExact": false,
+   "psnrDb": 34.71
+  },
+  {
+   "old": "assets/campaign10/edge-12.png",
+   "new": "assets/campaign10/edge-12.webp",
+   "oldBytes": 235097,
+   "newBytes": 70492,
+   "sourcePixelExact": false,
+   "psnrDb": 35.54
+  },
+  {
+   "old": "assets/campaign10/edge-13.png",
+   "new": "assets/campaign10/edge-13.webp",
+   "oldBytes": 207170,
+   "newBytes": 56746,
+   "sourcePixelExact": false,
+   "psnrDb": 37.22
+  },
+  {
+   "old": "assets/campaign10/edge-14.png",
+   "new": "assets/campaign10/edge-14.webp",
+   "oldBytes": 215694,
+   "newBytes": 69328,
+   "sourcePixelExact": false,
+   "psnrDb": 35.45
+  },
+  {
+   "old": "assets/campaign10/edge-15.png",
+   "new": "assets/campaign10/edge-15.webp",
+   "oldBytes": 182592,
+   "newBytes": 50092,
+   "sourcePixelExact": false,
+   "psnrDb": 37.35
+  },
+  {
+   "old": "assets/campaign10/edge-16.png",
+   "new": "assets/campaign10/edge-16.webp",
+   "oldBytes": 191462,
+   "newBytes": 56890,
+   "sourcePixelExact": false,
+   "psnrDb": 37.14
+  },
+  {
+   "old": "assets/campaign10/edge-17.png",
+   "new": "assets/campaign10/edge-17.webp",
+   "oldBytes": 214084,
+   "newBytes": 65362,
+   "sourcePixelExact": false,
+   "psnrDb": 34.77
+  },
+  {
+   "old": "assets/campaign10/edge-18.png",
+   "new": "assets/campaign10/edge-18.webp",
+   "oldBytes": 172587,
+   "newBytes": 46758,
+   "sourcePixelExact": false,
+   "psnrDb": 35.73
+  },
+  {
+   "old": "assets/campaign10/edge-19.png",
+   "new": "assets/campaign10/edge-19.webp",
+   "oldBytes": 180212,
+   "newBytes": 46416,
+   "sourcePixelExact": false,
+   "psnrDb": 36.46
+  },
+  {
+   "old": "assets/campaign10/edge-20.png",
+   "new": "assets/campaign10/edge-20.webp",
+   "oldBytes": 220839,
+   "newBytes": 60766,
+   "sourcePixelExact": false,
+   "psnrDb": 35.63
+  },
+  {
+   "old": "assets/campaign10/edge-21.png",
+   "new": "assets/campaign10/edge-21.webp",
+   "oldBytes": 225279,
+   "newBytes": 62086,
+   "sourcePixelExact": false,
+   "psnrDb": 36.21
+  },
+  {
+   "old": "assets/campaign10/edge-22.png",
+   "new": "assets/campaign10/edge-22.webp",
+   "oldBytes": 205800,
+   "newBytes": 59234,
+   "sourcePixelExact": false,
+   "psnrDb": 35.55
+  },
+  {
+   "old": "assets/campaign10/edge-23.png",
+   "new": "assets/campaign10/edge-23.webp",
+   "oldBytes": 181863,
+   "newBytes": 46950,
+   "sourcePixelExact": false,
+   "psnrDb": 34.77
+  },
+  {
+   "old": "assets/campaign10/edge-24.png",
+   "new": "assets/campaign10/edge-24.webp",
+   "oldBytes": 198700,
+   "newBytes": 53308,
+   "sourcePixelExact": false,
+   "psnrDb": 35.12
+  },
+  {
+   "old": "assets/campaign10/edge-25.png",
+   "new": "assets/campaign10/edge-25.webp",
+   "oldBytes": 247307,
+   "newBytes": 65436,
+   "sourcePixelExact": false,
+   "psnrDb": 37.47
+  },
+  {
+   "old": "assets/campaign10/edge-26.png",
+   "new": "assets/campaign10/edge-26.webp",
+   "oldBytes": 206140,
+   "newBytes": 52568,
+   "sourcePixelExact": false,
+   "psnrDb": 37.59
+  },
+  {
+   "old": "assets/campaign10/edge-27.png",
+   "new": "assets/campaign10/edge-27.webp",
+   "oldBytes": 208263,
+   "newBytes": 49756,
+   "sourcePixelExact": false,
+   "psnrDb": 36.73
+  },
+  {
+   "old": "assets/campaign10/edge-28.png",
+   "new": "assets/campaign10/edge-28.webp",
+   "oldBytes": 200255,
+   "newBytes": 50452,
+   "sourcePixelExact": false,
+   "psnrDb": 36.92
+  },
+  {
+   "old": "assets/campaign10/edge-29.png",
+   "new": "assets/campaign10/edge-29.webp",
+   "oldBytes": 201493,
+   "newBytes": 49116,
+   "sourcePixelExact": false,
+   "psnrDb": 36.29
+  },
+  {
+   "old": "assets/campaign10/edge-30.png",
+   "new": "assets/campaign10/edge-30.webp",
+   "oldBytes": 200182,
+   "newBytes": 50712,
+   "sourcePixelExact": false,
+   "psnrDb": 36.01
+  },
+  {
+   "old": "assets/campaign10/edge-31.png",
+   "new": "assets/campaign10/edge-31.webp",
+   "oldBytes": 229327,
+   "newBytes": 58096,
+   "sourcePixelExact": false,
+   "psnrDb": 36.42
+  },
+  {
+   "old": "assets/campaign10/edge-32.png",
+   "new": "assets/campaign10/edge-32.webp",
+   "oldBytes": 189475,
+   "newBytes": 47800,
+   "sourcePixelExact": false,
+   "psnrDb": 36.82
+  },
+  {
+   "old": "assets/campaign10/edge-33.png",
+   "new": "assets/campaign10/edge-33.webp",
+   "oldBytes": 220194,
+   "newBytes": 58104,
+   "sourcePixelExact": false,
+   "psnrDb": 35.76
+  },
+  {
+   "old": "assets/campaign10/edge-34.png",
+   "new": "assets/campaign10/edge-34.webp",
+   "oldBytes": 231395,
+   "newBytes": 61092,
+   "sourcePixelExact": false,
+   "psnrDb": 35.08
+  },
+  {
+   "old": "assets/campaign10/edge-35.png",
+   "new": "assets/campaign10/edge-35.webp",
+   "oldBytes": 214431,
+   "newBytes": 64068,
+   "sourcePixelExact": false,
+   "psnrDb": 34.5
+  },
+  {
+   "old": "assets/campaign10/edge-36.png",
+   "new": "assets/campaign10/edge-36.webp",
+   "oldBytes": 204335,
+   "newBytes": 53598,
+   "sourcePixelExact": false,
+   "psnrDb": 35.41
+  },
+  {
+   "old": "assets/campaign10/edge-37.png",
+   "new": "assets/campaign10/edge-37.webp",
+   "oldBytes": 228392,
+   "newBytes": 61374,
+   "sourcePixelExact": false,
+   "psnrDb": 35.56
+  },
+  {
+   "old": "assets/campaign10/edge-38.png",
+   "new": "assets/campaign10/edge-38.webp",
+   "oldBytes": 246993,
+   "newBytes": 67036,
+   "sourcePixelExact": false,
+   "psnrDb": 34.88
+  },
+  {
+   "old": "assets/campaign10/edge-39.png",
+   "new": "assets/campaign10/edge-39.webp",
+   "oldBytes": 243238,
+   "newBytes": 64574,
+   "sourcePixelExact": false,
+   "psnrDb": 36.11
+  },
+  {
+   "old": "assets/campaign10/edge-40.png",
+   "new": "assets/campaign10/edge-40.webp",
+   "oldBytes": 236265,
+   "newBytes": 62180,
+   "sourcePixelExact": false,
+   "psnrDb": 36.03
+  },
+  {
+   "old": "assets/campaign10/edge-41.png",
+   "new": "assets/campaign10/edge-41.webp",
+   "oldBytes": 237801,
+   "newBytes": 57776,
+   "sourcePixelExact": false,
+   "psnrDb": 36.76
+  },
+  {
+   "old": "assets/campaign10/edge-42.png",
+   "new": "assets/campaign10/edge-42.webp",
+   "oldBytes": 238097,
+   "newBytes": 59602,
+   "sourcePixelExact": false,
+   "psnrDb": 36.48
+  },
+  {
+   "old": "assets/campaign10/edge-43.png",
+   "new": "assets/campaign10/edge-43.webp",
+   "oldBytes": 192539,
+   "newBytes": 52948,
+   "sourcePixelExact": false,
+   "psnrDb": 36.08
+  },
+  {
+   "old": "assets/campaign10/edge-44.png",
+   "new": "assets/campaign10/edge-44.webp",
+   "oldBytes": 147610,
+   "newBytes": 40190,
+   "sourcePixelExact": false,
+   "psnrDb": 36.36
+  },
+  {
+   "old": "assets/campaign10/edge-45.png",
+   "new": "assets/campaign10/edge-45.webp",
+   "oldBytes": 201489,
+   "newBytes": 53170,
+   "sourcePixelExact": false,
+   "psnrDb": 36.64
+  },
+  {
+   "old": "assets/campaign10/edge-46.png",
+   "new": "assets/campaign10/edge-46.webp",
+   "oldBytes": 147319,
+   "newBytes": 39136,
+   "sourcePixelExact": false,
+   "psnrDb": 36.06
+  },
+  {
+   "old": "assets/campaign10/edge-47.png",
+   "new": "assets/campaign10/edge-47.webp",
+   "oldBytes": 188855,
+   "newBytes": 51658,
+   "sourcePixelExact": false,
+   "psnrDb": 35.98
+  },
+  {
+   "old": "assets/campaign10/edge-48.png",
+   "new": "assets/campaign10/edge-48.webp",
+   "oldBytes": 225845,
+   "newBytes": 78186,
+   "sourcePixelExact": false,
+   "psnrDb": 35.3
+  },
+  {
+   "old": "assets/cast/aling.png",
+   "new": "assets/cast/aling.webp",
+   "oldBytes": 468564,
+   "newBytes": 128346,
+   "sourcePixelExact": false,
+   "psnrDb": 30.4
+  },
+  {
+   "old": "assets/cast/fuyu.png",
+   "new": "assets/cast/fuyu.webp",
+   "oldBytes": 528035,
+   "newBytes": 132960,
+   "sourcePixelExact": false,
+   "psnrDb": 33.25
+  },
+  {
+   "old": "assets/cast/jiheng.png",
+   "new": "assets/cast/jiheng.webp",
+   "oldBytes": 445553,
+   "newBytes": 117810,
+   "sourcePixelExact": false,
+   "psnrDb": 30.61
+  },
+  {
+   "old": "assets/cast/mio.png",
+   "new": "assets/cast/mio.webp",
+   "oldBytes": 392095,
+   "newBytes": 101650,
+   "sourcePixelExact": false,
+   "psnrDb": 31.16
+  },
+  {
+   "old": "assets/cast/ren.png",
+   "new": "assets/cast/ren.webp",
+   "oldBytes": 446172,
+   "newBytes": 126084,
+   "sourcePixelExact": false,
+   "psnrDb": 30.19
+  },
+  {
+   "old": "assets/cast/wendu.png",
+   "new": "assets/cast/wendu.webp",
+   "oldBytes": 439013,
+   "newBytes": 116774,
+   "sourcePixelExact": false,
+   "psnrDb": 31.56
+  },
+  {
+   "old": "assets/cast/xiaoman.png",
+   "new": "assets/cast/xiaoman.webp",
+   "oldBytes": 381833,
+   "newBytes": 103790,
+   "sourcePixelExact": false,
+   "psnrDb": 32.4
+  },
+  {
+   "old": "assets/cast10/S01-boss.png",
+   "new": "assets/cast10/S01-boss.webp",
+   "oldBytes": 229788,
+   "newBytes": 61106,
+   "sourcePixelExact": false,
+   "psnrDb": 31.59
+  },
+  {
+   "old": "assets/cast10/S01-minion.png",
+   "new": "assets/cast10/S01-minion.webp",
+   "oldBytes": 59163,
+   "newBytes": 16774,
+   "sourcePixelExact": false,
+   "psnrDb": 30.58
+  },
+  {
+   "old": "assets/cast10/S02-boss.png",
+   "new": "assets/cast10/S02-boss.webp",
+   "oldBytes": 224764,
+   "newBytes": 59788,
+   "sourcePixelExact": false,
+   "psnrDb": 32.45
+  },
+  {
+   "old": "assets/cast10/S02-minion.png",
+   "new": "assets/cast10/S02-minion.webp",
+   "oldBytes": 63035,
+   "newBytes": 19532,
+   "sourcePixelExact": false,
+   "psnrDb": 30.5
+  },
+  {
+   "old": "assets/cast10/S03-minion.png",
+   "new": "assets/cast10/S03-minion.webp",
+   "oldBytes": 71381,
+   "newBytes": 20618,
+   "sourcePixelExact": false,
+   "psnrDb": 32.01
+  },
+  {
+   "old": "assets/cast10/S04-boss.png",
+   "new": "assets/cast10/S04-boss.webp",
+   "oldBytes": 225323,
+   "newBytes": 59236,
+   "sourcePixelExact": false,
+   "psnrDb": 31.72
+  },
+  {
+   "old": "assets/cast10/S04-minion.png",
+   "new": "assets/cast10/S04-minion.webp",
+   "oldBytes": 59917,
+   "newBytes": 18742,
+   "sourcePixelExact": false,
+   "psnrDb": 30.38
+  },
+  {
+   "old": "assets/cast10/S05-boss.png",
+   "new": "assets/cast10/S05-boss.webp",
+   "oldBytes": 230402,
+   "newBytes": 60082,
+   "sourcePixelExact": false,
+   "psnrDb": 33.56
+  },
+  {
+   "old": "assets/cast10/S05-minion.png",
+   "new": "assets/cast10/S05-minion.webp",
+   "oldBytes": 65283,
+   "newBytes": 19480,
+   "sourcePixelExact": false,
+   "psnrDb": 31.85
+  },
+  {
+   "old": "assets/cast10/S06-minion.png",
+   "new": "assets/cast10/S06-minion.webp",
+   "oldBytes": 73559,
+   "newBytes": 20738,
+   "sourcePixelExact": false,
+   "psnrDb": 30.61
+  },
+  {
+   "old": "assets/cast10/S07-boss.png",
+   "new": "assets/cast10/S07-boss.webp",
+   "oldBytes": 225195,
+   "newBytes": 70180,
+   "sourcePixelExact": false,
+   "psnrDb": 31.52
+  },
+  {
+   "old": "assets/cast10/S07-minion.png",
+   "new": "assets/cast10/S07-minion.webp",
+   "oldBytes": 70033,
+   "newBytes": 21090,
+   "sourcePixelExact": false,
+   "psnrDb": 30.13
+  },
+  {
+   "old": "assets/cast10/S08-boss.png",
+   "new": "assets/cast10/S08-boss.webp",
+   "oldBytes": 226926,
+   "newBytes": 58326,
+   "sourcePixelExact": false,
+   "psnrDb": 31.89
+  },
+  {
+   "old": "assets/cast10/S08-minion.png",
+   "new": "assets/cast10/S08-minion.webp",
+   "oldBytes": 71831,
+   "newBytes": 20956,
+   "sourcePixelExact": false,
+   "psnrDb": 30.77
+  },
+  {
+   "old": "assets/cast10/S09-minion.png",
+   "new": "assets/cast10/S09-minion.webp",
+   "oldBytes": 65962,
+   "newBytes": 20588,
+   "sourcePixelExact": false,
+   "psnrDb": 30.45
+  },
+  {
+   "old": "assets/cast10/S10-boss.png",
+   "new": "assets/cast10/S10-boss.webp",
+   "oldBytes": 242780,
+   "newBytes": 73710,
+   "sourcePixelExact": false,
+   "psnrDb": 29.77
+  },
+  {
+   "old": "assets/cast10/S10-minion.png",
+   "new": "assets/cast10/S10-minion.webp",
+   "oldBytes": 64088,
+   "newBytes": 20692,
+   "sourcePixelExact": false,
+   "psnrDb": 30.38
+  },
+  {
+   "old": "assets/cast10/S11-boss.png",
+   "new": "assets/cast10/S11-boss.webp",
+   "oldBytes": 245267,
+   "newBytes": 65218,
+   "sourcePixelExact": false,
+   "psnrDb": 31.68
+  },
+  {
+   "old": "assets/cast10/S11-minion.png",
+   "new": "assets/cast10/S11-minion.webp",
+   "oldBytes": 65940,
+   "newBytes": 19950,
+   "sourcePixelExact": false,
+   "psnrDb": 31.06
+  },
+  {
+   "old": "assets/cast10/S12-minion.png",
+   "new": "assets/cast10/S12-minion.webp",
+   "oldBytes": 68072,
+   "newBytes": 20462,
+   "sourcePixelExact": false,
+   "psnrDb": 31.29
+  },
+  {
+   "old": "assets/cast10/S13-boss.png",
+   "new": "assets/cast10/S13-boss.webp",
+   "oldBytes": 220741,
+   "newBytes": 63910,
+   "sourcePixelExact": false,
+   "psnrDb": 30.78
+  },
+  {
+   "old": "assets/cast10/S13-minion.png",
+   "new": "assets/cast10/S13-minion.webp",
+   "oldBytes": 49895,
+   "newBytes": 16448,
+   "sourcePixelExact": false,
+   "psnrDb": 30.62
+  },
+  {
+   "old": "assets/cast10/S14-boss.png",
+   "new": "assets/cast10/S14-boss.webp",
+   "oldBytes": 216235,
+   "newBytes": 60350,
+   "sourcePixelExact": false,
+   "psnrDb": 32.37
+  },
+  {
+   "old": "assets/cast10/S14-minion.png",
+   "new": "assets/cast10/S14-minion.webp",
+   "oldBytes": 66906,
+   "newBytes": 21052,
+   "sourcePixelExact": false,
+   "psnrDb": 30.49
+  },
+  {
+   "old": "assets/cast10/S15-minion.png",
+   "new": "assets/cast10/S15-minion.webp",
+   "oldBytes": 60947,
+   "newBytes": 20540,
+   "sourcePixelExact": false,
+   "psnrDb": 32.21
+  },
+  {
+   "old": "assets/cast10/S16-boss.png",
+   "new": "assets/cast10/S16-boss.webp",
+   "oldBytes": 170934,
+   "newBytes": 54286,
+   "sourcePixelExact": false,
+   "psnrDb": 32.25
+  },
+  {
+   "old": "assets/cast10/S16-minion.png",
+   "new": "assets/cast10/S16-minion.webp",
+   "oldBytes": 58073,
+   "newBytes": 17678,
+   "sourcePixelExact": false,
+   "psnrDb": 31.74
+  },
+  {
+   "old": "assets/cast10/S17-boss.png",
+   "new": "assets/cast10/S17-boss.webp",
+   "oldBytes": 205608,
+   "newBytes": 55916,
+   "sourcePixelExact": false,
+   "psnrDb": 32.44
+  },
+  {
+   "old": "assets/cast10/S17-minion.png",
+   "new": "assets/cast10/S17-minion.webp",
+   "oldBytes": 67424,
+   "newBytes": 18400,
+   "sourcePixelExact": false,
+   "psnrDb": 31.33
+  },
+  {
+   "old": "assets/cast10/S18-minion.png",
+   "new": "assets/cast10/S18-minion.webp",
+   "oldBytes": 64166,
+   "newBytes": 20946,
+   "sourcePixelExact": false,
+   "psnrDb": 32.22
+  },
+  {
+   "old": "assets/cast10/S19-boss.png",
+   "new": "assets/cast10/S19-boss.webp",
+   "oldBytes": 257066,
+   "newBytes": 70236,
+   "sourcePixelExact": false,
+   "psnrDb": 32.34
+  },
+  {
+   "old": "assets/cast10/S19-minion.png",
+   "new": "assets/cast10/S19-minion.webp",
+   "oldBytes": 58349,
+   "newBytes": 19312,
+   "sourcePixelExact": false,
+   "psnrDb": 32.84
+  },
+  {
+   "old": "assets/cast10/S20-boss.png",
+   "new": "assets/cast10/S20-boss.webp",
+   "oldBytes": 221343,
+   "newBytes": 57892,
+   "sourcePixelExact": false,
+   "psnrDb": 32.93
+  },
+  {
+   "old": "assets/cast10/S20-minion.png",
+   "new": "assets/cast10/S20-minion.webp",
+   "oldBytes": 64012,
+   "newBytes": 19672,
+   "sourcePixelExact": false,
+   "psnrDb": 33.79
+  },
+  {
+   "old": "assets/cast10/S21-minion.png",
+   "new": "assets/cast10/S21-minion.webp",
+   "oldBytes": 58898,
+   "newBytes": 18894,
+   "sourcePixelExact": false,
+   "psnrDb": 31.33
+  },
+  {
+   "old": "assets/cast10/S22-boss.png",
+   "new": "assets/cast10/S22-boss.webp",
+   "oldBytes": 212617,
+   "newBytes": 53136,
+   "sourcePixelExact": false,
+   "psnrDb": 32.86
+  },
+  {
+   "old": "assets/cast10/S22-minion.png",
+   "new": "assets/cast10/S22-minion.webp",
+   "oldBytes": 63863,
+   "newBytes": 19236,
+   "sourcePixelExact": false,
+   "psnrDb": 32.55
+  },
+  {
+   "old": "assets/cast10/S23-boss.png",
+   "new": "assets/cast10/S23-boss.webp",
+   "oldBytes": 241584,
+   "newBytes": 68730,
+   "sourcePixelExact": false,
+   "psnrDb": 31.22
+  },
+  {
+   "old": "assets/cast10/S23-minion.png",
+   "new": "assets/cast10/S23-minion.webp",
+   "oldBytes": 66299,
+   "newBytes": 19944,
+   "sourcePixelExact": false,
+   "psnrDb": 33.46
+  },
+  {
+   "old": "assets/cast10/S24-minion.png",
+   "new": "assets/cast10/S24-minion.webp",
+   "oldBytes": 69320,
+   "newBytes": 21358,
+   "sourcePixelExact": false,
+   "psnrDb": 33.84
+  },
+  {
+   "old": "assets/cast10/S25-boss.png",
+   "new": "assets/cast10/S25-boss.webp",
+   "oldBytes": 216882,
+   "newBytes": 59762,
+   "sourcePixelExact": false,
+   "psnrDb": 31.4
+  },
+  {
+   "old": "assets/cast10/S25-minion.png",
+   "new": "assets/cast10/S25-minion.webp",
+   "oldBytes": 64133,
+   "newBytes": 19024,
+   "sourcePixelExact": false,
+   "psnrDb": 31.87
+  },
+  {
+   "old": "assets/cast10/S26-boss.png",
+   "new": "assets/cast10/S26-boss.webp",
+   "oldBytes": 232257,
+   "newBytes": 63308,
+   "sourcePixelExact": false,
+   "psnrDb": 30.66
+  },
+  {
+   "old": "assets/cast10/S26-minion.png",
+   "new": "assets/cast10/S26-minion.webp",
+   "oldBytes": 46389,
+   "newBytes": 14370,
+   "sourcePixelExact": false,
+   "psnrDb": 31.14
+  },
+  {
+   "old": "assets/cast10/S27-minion.png",
+   "new": "assets/cast10/S27-minion.webp",
+   "oldBytes": 66161,
+   "newBytes": 20092,
+   "sourcePixelExact": false,
+   "psnrDb": 31.36
+  },
+  {
+   "old": "assets/cast10/S28-boss.png",
+   "new": "assets/cast10/S28-boss.webp",
+   "oldBytes": 251282,
+   "newBytes": 78734,
+   "sourcePixelExact": false,
+   "psnrDb": 30.35
+  },
+  {
+   "old": "assets/cast10/S28-minion.png",
+   "new": "assets/cast10/S28-minion.webp",
+   "oldBytes": 48210,
+   "newBytes": 15198,
+   "sourcePixelExact": false,
+   "psnrDb": 34.6
+  },
+  {
+   "old": "assets/cast10/S29-boss.png",
+   "new": "assets/cast10/S29-boss.webp",
+   "oldBytes": 245132,
+   "newBytes": 72510,
+   "sourcePixelExact": false,
+   "psnrDb": 31.15
+  },
+  {
+   "old": "assets/cast10/S29-minion.png",
+   "new": "assets/cast10/S29-minion.webp",
+   "oldBytes": 61079,
+   "newBytes": 17474,
+   "sourcePixelExact": false,
+   "psnrDb": 30.82
+  },
+  {
+   "old": "assets/cast10/S30-minion.png",
+   "new": "assets/cast10/S30-minion.webp",
+   "oldBytes": 53708,
+   "newBytes": 19084,
+   "sourcePixelExact": false,
+   "psnrDb": 31.14
+  },
+  {
+   "old": "assets/cast10/S31-boss.png",
+   "new": "assets/cast10/S31-boss.webp",
+   "oldBytes": 242493,
+   "newBytes": 62744,
+   "sourcePixelExact": false,
+   "psnrDb": 32.01
+  },
+  {
+   "old": "assets/cast10/S31-minion.png",
+   "new": "assets/cast10/S31-minion.webp",
+   "oldBytes": 66602,
+   "newBytes": 18586,
+   "sourcePixelExact": false,
+   "psnrDb": 31.59
+  },
+  {
+   "old": "assets/cast10/S32-boss.png",
+   "new": "assets/cast10/S32-boss.webp",
+   "oldBytes": 218918,
+   "newBytes": 60354,
+   "sourcePixelExact": false,
+   "psnrDb": 32.58
+  },
+  {
+   "old": "assets/cast10/S32-minion.png",
+   "new": "assets/cast10/S32-minion.webp",
+   "oldBytes": 63319,
+   "newBytes": 20492,
+   "sourcePixelExact": false,
+   "psnrDb": 31.77
+  },
+  {
+   "old": "assets/cast10/S33-minion.png",
+   "new": "assets/cast10/S33-minion.webp",
+   "oldBytes": 60329,
+   "newBytes": 16638,
+   "sourcePixelExact": false,
+   "psnrDb": 33.61
+  },
+  {
+   "old": "assets/cast10/S34-boss.png",
+   "new": "assets/cast10/S34-boss.webp",
+   "oldBytes": 226778,
+   "newBytes": 64956,
+   "sourcePixelExact": false,
+   "psnrDb": 32.28
+  },
+  {
+   "old": "assets/cast10/S34-minion.png",
+   "new": "assets/cast10/S34-minion.webp",
+   "oldBytes": 62907,
+   "newBytes": 18782,
+   "sourcePixelExact": false,
+   "psnrDb": 30.87
+  },
+  {
+   "old": "assets/cast10/S35-boss.png",
+   "new": "assets/cast10/S35-boss.webp",
+   "oldBytes": 207485,
+   "newBytes": 69294,
+   "sourcePixelExact": false,
+   "psnrDb": 29.91
+  },
+  {
+   "old": "assets/cast10/S35-minion.png",
+   "new": "assets/cast10/S35-minion.webp",
+   "oldBytes": 60171,
+   "newBytes": 19414,
+   "sourcePixelExact": false,
+   "psnrDb": 32.36
+  },
+  {
+   "old": "assets/cast10/S36-minion.png",
+   "new": "assets/cast10/S36-minion.webp",
+   "oldBytes": 66621,
+   "newBytes": 21660,
+   "sourcePixelExact": false,
+   "psnrDb": 31.91
+  },
+  {
+   "old": "assets/cast10/S37-boss.png",
+   "new": "assets/cast10/S37-boss.webp",
+   "oldBytes": 215878,
+   "newBytes": 49688,
+   "sourcePixelExact": false,
+   "psnrDb": 31.04
+  },
+  {
+   "old": "assets/cast10/S37-minion.png",
+   "new": "assets/cast10/S37-minion.webp",
+   "oldBytes": 59368,
+   "newBytes": 17752,
+   "sourcePixelExact": false,
+   "psnrDb": 29.31
+  },
+  {
+   "old": "assets/cast10/S38-boss.png",
+   "new": "assets/cast10/S38-boss.webp",
+   "oldBytes": 251106,
+   "newBytes": 60544,
+   "sourcePixelExact": false,
+   "psnrDb": 31.14
+  },
+  {
+   "old": "assets/cast10/S38-minion.png",
+   "new": "assets/cast10/S38-minion.webp",
+   "oldBytes": 68846,
+   "newBytes": 20102,
+   "sourcePixelExact": false,
+   "psnrDb": 30.5
+  },
+  {
+   "old": "assets/cast10/S39-minion.png",
+   "new": "assets/cast10/S39-minion.webp",
+   "oldBytes": 66287,
+   "newBytes": 20106,
+   "sourcePixelExact": false,
+   "psnrDb": 30.16
+  },
+  {
+   "old": "assets/cast10/S40-boss.png",
+   "new": "assets/cast10/S40-boss.webp",
+   "oldBytes": 234611,
+   "newBytes": 54506,
+   "sourcePixelExact": false,
+   "psnrDb": 30.12
+  },
+  {
+   "old": "assets/cast10/S40-minion.png",
+   "new": "assets/cast10/S40-minion.webp",
+   "oldBytes": 63301,
+   "newBytes": 18766,
+   "sourcePixelExact": false,
+   "psnrDb": 29.86
+  },
+  {
+   "old": "assets/cast10/S41-boss.png",
+   "new": "assets/cast10/S41-boss.webp",
+   "oldBytes": 218080,
+   "newBytes": 46024,
+   "sourcePixelExact": false,
+   "psnrDb": 31.7
+  },
+  {
+   "old": "assets/cast10/S41-minion.png",
+   "new": "assets/cast10/S41-minion.webp",
+   "oldBytes": 67946,
+   "newBytes": 19894,
+   "sourcePixelExact": false,
+   "psnrDb": 30.38
+  },
+  {
+   "old": "assets/cast10/S42-minion.png",
+   "new": "assets/cast10/S42-minion.webp",
+   "oldBytes": 51995,
+   "newBytes": 15520,
+   "sourcePixelExact": false,
+   "psnrDb": 32.87
+  },
+  {
+   "old": "assets/cast10/S43-boss.png",
+   "new": "assets/cast10/S43-boss.webp",
+   "oldBytes": 211667,
+   "newBytes": 55854,
+   "sourcePixelExact": false,
+   "psnrDb": 31.99
+  },
+  {
+   "old": "assets/cast10/S43-minion.png",
+   "new": "assets/cast10/S43-minion.webp",
+   "oldBytes": 65292,
+   "newBytes": 19024,
+   "sourcePixelExact": false,
+   "psnrDb": 30.03
+  },
+  {
+   "old": "assets/cast10/S44-boss.png",
+   "new": "assets/cast10/S44-boss.webp",
+   "oldBytes": 242263,
+   "newBytes": 61498,
+   "sourcePixelExact": false,
+   "psnrDb": 32.57
+  },
+  {
+   "old": "assets/cast10/S44-minion.png",
+   "new": "assets/cast10/S44-minion.webp",
+   "oldBytes": 68085,
+   "newBytes": 20312,
+   "sourcePixelExact": false,
+   "psnrDb": 29.72
+  },
+  {
+   "old": "assets/cast10/S45-minion.png",
+   "new": "assets/cast10/S45-minion.webp",
+   "oldBytes": 77090,
+   "newBytes": 23134,
+   "sourcePixelExact": false,
+   "psnrDb": 29.96
+  },
+  {
+   "old": "assets/cast10/S46-boss.png",
+   "new": "assets/cast10/S46-boss.webp",
+   "oldBytes": 216017,
+   "newBytes": 55500,
+   "sourcePixelExact": false,
+   "psnrDb": 32.81
+  },
+  {
+   "old": "assets/cast10/S46-minion.png",
+   "new": "assets/cast10/S46-minion.webp",
+   "oldBytes": 71030,
+   "newBytes": 21736,
+   "sourcePixelExact": false,
+   "psnrDb": 31.22
+  },
+  {
+   "old": "assets/cast10/S47-boss.png",
+   "new": "assets/cast10/S47-boss.webp",
+   "oldBytes": 234006,
+   "newBytes": 57916,
+   "sourcePixelExact": false,
+   "psnrDb": 32.42
+  },
+  {
+   "old": "assets/cast10/S47-minion.png",
+   "new": "assets/cast10/S47-minion.webp",
+   "oldBytes": 69611,
+   "newBytes": 20296,
+   "sourcePixelExact": false,
+   "psnrDb": 29.75
+  },
+  {
+   "old": "assets/cast10/S48-minion.png",
+   "new": "assets/cast10/S48-minion.webp",
+   "oldBytes": 78384,
+   "newBytes": 22534,
+   "sourcePixelExact": false,
+   "psnrDb": 31.05
+  },
+  {
+   "old": "assets/enemies/E01.png",
+   "new": "assets/enemies/E01.webp",
+   "oldBytes": 206907,
+   "newBytes": 40092,
+   "sourcePixelExact": false,
+   "psnrDb": 31.89
+  },
+  {
+   "old": "assets/enemies/E02.png",
+   "new": "assets/enemies/E02.webp",
+   "oldBytes": 266132,
+   "newBytes": 52118,
+   "sourcePixelExact": false,
+   "psnrDb": 32.75
+  },
+  {
+   "old": "assets/enemies/E03.png",
+   "new": "assets/enemies/E03.webp",
+   "oldBytes": 254743,
+   "newBytes": 50214,
+   "sourcePixelExact": false,
+   "psnrDb": 31.23
+  },
+  {
+   "old": "assets/enemies/E04.png",
+   "new": "assets/enemies/E04.webp",
+   "oldBytes": 207521,
+   "newBytes": 38976,
+   "sourcePixelExact": false,
+   "psnrDb": 31.92
+  },
+  {
+   "old": "assets/enemies/E05.png",
+   "new": "assets/enemies/E05.webp",
+   "oldBytes": 184988,
+   "newBytes": 37550,
+   "sourcePixelExact": false,
+   "psnrDb": 31.45
+  },
+  {
+   "old": "assets/enemies/E06.png",
+   "new": "assets/enemies/E06.webp",
+   "oldBytes": 220651,
+   "newBytes": 42858,
+   "sourcePixelExact": false,
+   "psnrDb": 33.06
+  },
+  {
+   "old": "assets/enemies/E07.png",
+   "new": "assets/enemies/E07.webp",
+   "oldBytes": 213955,
+   "newBytes": 44158,
+   "sourcePixelExact": false,
+   "psnrDb": 30.86
+  },
+  {
+   "old": "assets/enemies/E08.png",
+   "new": "assets/enemies/E08.webp",
+   "oldBytes": 192336,
+   "newBytes": 36864,
+   "sourcePixelExact": false,
+   "psnrDb": 32.9
+  },
+  {
+   "old": "assets/enemies/E09.png",
+   "new": "assets/enemies/E09.webp",
+   "oldBytes": 254847,
+   "newBytes": 52976,
+   "sourcePixelExact": false,
+   "psnrDb": 31.71
+  },
+  {
+   "old": "assets/enemies/E10.png",
+   "new": "assets/enemies/E10.webp",
+   "oldBytes": 246370,
+   "newBytes": 50082,
+   "sourcePixelExact": false,
+   "psnrDb": 32.9
+  },
+  {
+   "old": "assets/enemies/E11.png",
+   "new": "assets/enemies/E11.webp",
+   "oldBytes": 261435,
+   "newBytes": 53444,
+   "sourcePixelExact": false,
+   "psnrDb": 30.86
+  },
+  {
+   "old": "assets/enemies/E12.png",
+   "new": "assets/enemies/E12.webp",
+   "oldBytes": 189679,
+   "newBytes": 43088,
+   "sourcePixelExact": false,
+   "psnrDb": 30.16
+  },
+  {
+   "old": "assets/enemies/E13.png",
+   "new": "assets/enemies/E13.webp",
+   "oldBytes": 247724,
+   "newBytes": 54344,
+   "sourcePixelExact": false,
+   "psnrDb": 30.84
+  },
+  {
+   "old": "assets/enemies/E14.png",
+   "new": "assets/enemies/E14.webp",
+   "oldBytes": 226561,
+   "newBytes": 48172,
+   "sourcePixelExact": false,
+   "psnrDb": 30.47
+  },
+  {
+   "old": "assets/enemies/E15.png",
+   "new": "assets/enemies/E15.webp",
+   "oldBytes": 228115,
+   "newBytes": 45920,
+   "sourcePixelExact": false,
+   "psnrDb": 30.95
+  },
+  {
+   "old": "assets/enemies/E16.png",
+   "new": "assets/enemies/E16.webp",
+   "oldBytes": 222305,
+   "newBytes": 48748,
+   "sourcePixelExact": false,
+   "psnrDb": 29.97
+  },
+  {
+   "old": "assets/enemies/E17.png",
+   "new": "assets/enemies/E17.webp",
+   "oldBytes": 230627,
+   "newBytes": 50594,
+   "sourcePixelExact": false,
+   "psnrDb": 30.91
+  },
+  {
+   "old": "assets/enemies/E18.png",
+   "new": "assets/enemies/E18.webp",
+   "oldBytes": 272760,
+   "newBytes": 56748,
+   "sourcePixelExact": false,
+   "psnrDb": 32.15
+  },
+  {
+   "old": "assets/enemies/E19.png",
+   "new": "assets/enemies/E19.webp",
+   "oldBytes": 267839,
+   "newBytes": 52494,
+   "sourcePixelExact": false,
+   "psnrDb": 31.11
+  },
+  {
+   "old": "assets/enemies/E20.png",
+   "new": "assets/enemies/E20.webp",
+   "oldBytes": 241519,
+   "newBytes": 46220,
+   "sourcePixelExact": false,
+   "psnrDb": 33.41
+  },
+  {
+   "old": "assets/enemies/E21.png",
+   "new": "assets/enemies/E21.webp",
+   "oldBytes": 227697,
+   "newBytes": 47558,
+   "sourcePixelExact": false,
+   "psnrDb": 30.39
+  },
+  {
+   "old": "assets/enemies/E22.png",
+   "new": "assets/enemies/E22.webp",
+   "oldBytes": 259375,
+   "newBytes": 50828,
+   "sourcePixelExact": false,
+   "psnrDb": 33.79
+  },
+  {
+   "old": "assets/enemies/E23.png",
+   "new": "assets/enemies/E23.webp",
+   "oldBytes": 179100,
+   "newBytes": 41848,
+   "sourcePixelExact": false,
+   "psnrDb": 31.0
+  },
+  {
+   "old": "assets/enemies/E24.png",
+   "new": "assets/enemies/E24.webp",
+   "oldBytes": 231666,
+   "newBytes": 45382,
+   "sourcePixelExact": false,
+   "psnrDb": 32.9
+  },
+  {
+   "old": "assets/gear/G01.png",
+   "new": "assets/gear/G01.webp",
+   "oldBytes": 137134,
+   "newBytes": 43062,
+   "sourcePixelExact": false,
+   "psnrDb": 28.64
+  },
+  {
+   "old": "assets/gear/G02.png",
+   "new": "assets/gear/G02.webp",
+   "oldBytes": 127426,
+   "newBytes": 29374,
+   "sourcePixelExact": false,
+   "psnrDb": 30.78
+  },
+  {
+   "old": "assets/gear/G03.png",
+   "new": "assets/gear/G03.webp",
+   "oldBytes": 138592,
+   "newBytes": 33492,
+   "sourcePixelExact": false,
+   "psnrDb": 31.11
+  },
+  {
+   "old": "assets/gear/G04.png",
+   "new": "assets/gear/G04.webp",
+   "oldBytes": 176693,
+   "newBytes": 38598,
+   "sourcePixelExact": false,
+   "psnrDb": 30.28
+  },
+  {
+   "old": "assets/gear/G05.png",
+   "new": "assets/gear/G05.webp",
+   "oldBytes": 143194,
+   "newBytes": 35290,
+   "sourcePixelExact": false,
+   "psnrDb": 30.03
+  },
+  {
+   "old": "assets/gear/G06.png",
+   "new": "assets/gear/G06.webp",
+   "oldBytes": 129900,
+   "newBytes": 38680,
+   "sourcePixelExact": false,
+   "psnrDb": 31.12
+  },
+  {
+   "old": "assets/gear/G07.png",
+   "new": "assets/gear/G07.webp",
+   "oldBytes": 109285,
+   "newBytes": 25056,
+   "sourcePixelExact": false,
+   "psnrDb": 32.76
+  },
+  {
+   "old": "assets/gear/G08.png",
+   "new": "assets/gear/G08.webp",
+   "oldBytes": 107257,
+   "newBytes": 29624,
+   "sourcePixelExact": false,
+   "psnrDb": 29.68
+  },
+  {
+   "old": "assets/gear/G09.png",
+   "new": "assets/gear/G09.webp",
+   "oldBytes": 143519,
+   "newBytes": 30444,
+   "sourcePixelExact": false,
+   "psnrDb": 32.59
+  },
+  {
+   "old": "assets/gear/G10.png",
+   "new": "assets/gear/G10.webp",
+   "oldBytes": 125312,
+   "newBytes": 26784,
+   "sourcePixelExact": false,
+   "psnrDb": 31.62
+  },
+  {
+   "old": "assets/gear/G11.png",
+   "new": "assets/gear/G11.webp",
+   "oldBytes": 134215,
+   "newBytes": 30642,
+   "sourcePixelExact": false,
+   "psnrDb": 31.39
+  },
+  {
+   "old": "assets/gear/G12.png",
+   "new": "assets/gear/G12.webp",
+   "oldBytes": 160023,
+   "newBytes": 31116,
+   "sourcePixelExact": false,
+   "psnrDb": 33.9
+  },
+  {
+   "old": "assets/gear/G13.png",
+   "new": "assets/gear/G13.webp",
+   "oldBytes": 136724,
+   "newBytes": 25468,
+   "sourcePixelExact": false,
+   "psnrDb": 34.78
+  },
+  {
+   "old": "assets/gear/G14.png",
+   "new": "assets/gear/G14.webp",
+   "oldBytes": 149339,
+   "newBytes": 35788,
+   "sourcePixelExact": false,
+   "psnrDb": 32.45
+  },
+  {
+   "old": "assets/gear/G15.png",
+   "new": "assets/gear/G15.webp",
+   "oldBytes": 118912,
+   "newBytes": 30858,
+   "sourcePixelExact": false,
+   "psnrDb": 31.26
+  },
+  {
+   "old": "assets/gear/G16.png",
+   "new": "assets/gear/G16.webp",
+   "oldBytes": 93935,
+   "newBytes": 24692,
+   "sourcePixelExact": false,
+   "psnrDb": 32.84
+  },
+  {
+   "old": "assets/gear/G17.png",
+   "new": "assets/gear/G17.webp",
+   "oldBytes": 107199,
+   "newBytes": 30472,
+   "sourcePixelExact": false,
+   "psnrDb": 30.11
+  },
+  {
+   "old": "assets/gear/G18.png",
+   "new": "assets/gear/G18.webp",
+   "oldBytes": 137739,
+   "newBytes": 35892,
+   "sourcePixelExact": false,
+   "psnrDb": 30.42
+  },
+  {
+   "old": "assets/gear/G19.png",
+   "new": "assets/gear/G19.webp",
+   "oldBytes": 157074,
+   "newBytes": 40930,
+   "sourcePixelExact": false,
+   "psnrDb": 31.76
+  },
+  {
+   "old": "assets/gear/G20.png",
+   "new": "assets/gear/G20.webp",
+   "oldBytes": 197825,
+   "newBytes": 40258,
+   "sourcePixelExact": false,
+   "psnrDb": 31.83
+  },
+  {
+   "old": "assets/gear/G21.png",
+   "new": "assets/gear/G21.webp",
+   "oldBytes": 129397,
+   "newBytes": 32710,
+   "sourcePixelExact": false,
+   "psnrDb": 30.37
+  },
+  {
+   "old": "assets/gear/G22.png",
+   "new": "assets/gear/G22.webp",
+   "oldBytes": 153908,
+   "newBytes": 43782,
+   "sourcePixelExact": false,
+   "psnrDb": 31.34
+  },
+  {
+   "old": "assets/gear/G23.png",
+   "new": "assets/gear/G23.webp",
+   "oldBytes": 144179,
+   "newBytes": 32814,
+   "sourcePixelExact": false,
+   "psnrDb": 31.72
+  },
+  {
+   "old": "assets/gear/G24.png",
+   "new": "assets/gear/G24.webp",
+   "oldBytes": 147138,
+   "newBytes": 32360,
+   "sourcePixelExact": false,
+   "psnrDb": 31.45
+  },
+  {
+   "old": "assets/gear/G25.png",
+   "new": "assets/gear/G25.webp",
+   "oldBytes": 181160,
+   "newBytes": 42304,
+   "sourcePixelExact": false,
+   "psnrDb": 31.58
+  },
+  {
+   "old": "assets/gear/G26.png",
+   "new": "assets/gear/G26.webp",
+   "oldBytes": 169830,
+   "newBytes": 39148,
+   "sourcePixelExact": false,
+   "psnrDb": 34.36
+  },
+  {
+   "old": "assets/gear/G27.png",
+   "new": "assets/gear/G27.webp",
+   "oldBytes": 145161,
+   "newBytes": 36300,
+   "sourcePixelExact": false,
+   "psnrDb": 33.16
+  },
+  {
+   "old": "assets/gear/G28.png",
+   "new": "assets/gear/G28.webp",
+   "oldBytes": 177532,
+   "newBytes": 36918,
+   "sourcePixelExact": false,
+   "psnrDb": 32.17
+  },
+  {
+   "old": "assets/gear/G29.png",
+   "new": "assets/gear/G29.webp",
+   "oldBytes": 143209,
+   "newBytes": 34054,
+   "sourcePixelExact": false,
+   "psnrDb": 30.99
+  },
+  {
+   "old": "assets/gear/G30.png",
+   "new": "assets/gear/G30.webp",
+   "oldBytes": 130268,
+   "newBytes": 29290,
+   "sourcePixelExact": false,
+   "psnrDb": 31.53
+  },
+  {
+   "old": "assets/gear/G31.png",
+   "new": "assets/gear/G31.webp",
+   "oldBytes": 130738,
+   "newBytes": 28908,
+   "sourcePixelExact": false,
+   "psnrDb": 32.69
+  },
+  {
+   "old": "assets/gear/G32.png",
+   "new": "assets/gear/G32.webp",
+   "oldBytes": 91705,
+   "newBytes": 23028,
+   "sourcePixelExact": false,
+   "psnrDb": 30.85
+  },
+  {
+   "old": "assets/gear/G33.png",
+   "new": "assets/gear/G33.webp",
+   "oldBytes": 136515,
+   "newBytes": 37050,
+   "sourcePixelExact": false,
+   "psnrDb": 30.43
+  },
+  {
+   "old": "assets/gear/G34.png",
+   "new": "assets/gear/G34.webp",
+   "oldBytes": 160922,
+   "newBytes": 38766,
+   "sourcePixelExact": false,
+   "psnrDb": 31.18
+  },
+  {
+   "old": "assets/gear/G35.png",
+   "new": "assets/gear/G35.webp",
+   "oldBytes": 171020,
+   "newBytes": 39148,
+   "sourcePixelExact": false,
+   "psnrDb": 29.14
+  },
+  {
+   "old": "assets/gear/G36.png",
+   "new": "assets/gear/G36.webp",
+   "oldBytes": 134133,
+   "newBytes": 32320,
+   "sourcePixelExact": false,
+   "psnrDb": 31.05
+  },
+  {
+   "old": "assets/gear/G37.png",
+   "new": "assets/gear/G37.webp",
+   "oldBytes": 162304,
+   "newBytes": 39368,
+   "sourcePixelExact": false,
+   "psnrDb": 31.1
+  },
+  {
+   "old": "assets/gear/G38.png",
+   "new": "assets/gear/G38.webp",
+   "oldBytes": 145105,
+   "newBytes": 43136,
+   "sourcePixelExact": false,
+   "psnrDb": 30.12
+  },
+  {
+   "old": "assets/gear/G39.png",
+   "new": "assets/gear/G39.webp",
+   "oldBytes": 131747,
+   "newBytes": 31876,
+   "sourcePixelExact": false,
+   "psnrDb": 31.84
+  },
+  {
+   "old": "assets/gear/G40.png",
+   "new": "assets/gear/G40.webp",
+   "oldBytes": 172931,
+   "newBytes": 39146,
+   "sourcePixelExact": false,
+   "psnrDb": 32.32
+  },
+  {
+   "old": "assets/regions/region_01.png",
+   "new": "assets/regions/region_01.webp",
+   "oldBytes": 577609,
+   "newBytes": 97792,
+   "sourcePixelExact": false,
+   "psnrDb": 34.93
+  },
+  {
+   "old": "assets/regions/region_02.png",
+   "new": "assets/regions/region_02.webp",
+   "oldBytes": 598367,
+   "newBytes": 103806,
+   "sourcePixelExact": false,
+   "psnrDb": 33.72
+  },
+  {
+   "old": "assets/regions/region_03.png",
+   "new": "assets/regions/region_03.webp",
+   "oldBytes": 607357,
+   "newBytes": 107656,
+   "sourcePixelExact": false,
+   "psnrDb": 34.99
+  },
+  {
+   "old": "assets/regions/region_04.png",
+   "new": "assets/regions/region_04.webp",
+   "oldBytes": 613899,
+   "newBytes": 105120,
+   "sourcePixelExact": false,
+   "psnrDb": 35.94
+  },
+  {
+   "old": "assets/regions/region_05.png",
+   "new": "assets/regions/region_05.webp",
+   "oldBytes": 593557,
+   "newBytes": 105598,
+   "sourcePixelExact": false,
+   "psnrDb": 34.97
+  },
+  {
+   "old": "assets/regions/region_06.png",
+   "new": "assets/regions/region_06.webp",
+   "oldBytes": 594107,
+   "newBytes": 103130,
+   "sourcePixelExact": false,
+   "psnrDb": 34.76
+  },
+  {
+   "old": "assets/regions/region_07.png",
+   "new": "assets/regions/region_07.webp",
+   "oldBytes": 548129,
+   "newBytes": 81078,
+   "sourcePixelExact": false,
+   "psnrDb": 37.01
+  },
+  {
+   "old": "assets/regions/region_08.png",
+   "new": "assets/regions/region_08.webp",
+   "oldBytes": 622875,
+   "newBytes": 113528,
+   "sourcePixelExact": false,
+   "psnrDb": 33.91
+  },
+  {
+   "old": "assets/scenes/dawn_ferry.png",
+   "new": "assets/scenes/dawn_ferry.webp",
+   "oldBytes": 1974088,
+   "newBytes": 415196,
+   "sourcePixelExact": false,
+   "psnrDb": 31.23
+  },
+  {
+   "old": "assets/campaign10/floor-01.jpg",
+   "new": "assets/campaign10/floor-01.webp",
+   "oldBytes": 59828,
+   "newBytes": 39550,
+   "sourcePixelExact": false,
+   "psnrDb": 36.40294647216797
+  },
+  {
+   "old": "assets/campaign10/floor-02.jpg",
+   "new": "assets/campaign10/floor-02.webp",
+   "oldBytes": 58577,
+   "newBytes": 40000,
+   "sourcePixelExact": false,
+   "psnrDb": 36.834632873535156
+  },
+  {
+   "old": "assets/campaign10/floor-03.jpg",
+   "new": "assets/campaign10/floor-03.webp",
+   "oldBytes": 68036,
+   "newBytes": 49082,
+   "sourcePixelExact": false,
+   "psnrDb": 35.68907165527344
+  },
+  {
+   "old": "assets/campaign10/floor-04.jpg",
+   "new": "assets/campaign10/floor-04.webp",
+   "oldBytes": 61191,
+   "newBytes": 44700,
+   "sourcePixelExact": false,
+   "psnrDb": 37.01039123535156
+  },
+  {
+   "old": "assets/campaign10/floor-05.jpg",
+   "new": "assets/campaign10/floor-05.webp",
+   "oldBytes": 51198,
+   "newBytes": 36634,
+   "sourcePixelExact": false,
+   "psnrDb": 37.970909118652344
+  },
+  {
+   "old": "assets/campaign10/floor-06.jpg",
+   "new": "assets/campaign10/floor-06.webp",
+   "oldBytes": 73753,
+   "newBytes": 55846,
+   "sourcePixelExact": false,
+   "psnrDb": 34.832645416259766
+  },
+  {
+   "old": "assets/campaign10/floor-07.jpg",
+   "new": "assets/campaign10/floor-07.webp",
+   "oldBytes": 47016,
+   "newBytes": 28982,
+   "sourcePixelExact": false,
+   "psnrDb": 38.27178192138672
+  },
+  {
+   "old": "assets/campaign10/floor-08.jpg",
+   "new": "assets/campaign10/floor-08.webp",
+   "oldBytes": 36975,
+   "newBytes": 18826,
+   "sourcePixelExact": false,
+   "psnrDb": 39.18383026123047
+  },
+  {
+   "old": "assets/campaign10/floor-09.jpg",
+   "new": "assets/campaign10/floor-09.webp",
+   "oldBytes": 44701,
+   "newBytes": 26038,
+   "sourcePixelExact": false,
+   "psnrDb": 38.221073150634766
+  },
+  {
+   "old": "assets/campaign10/floor-10.jpg",
+   "new": "assets/campaign10/floor-10.webp",
+   "oldBytes": 38943,
+   "newBytes": 21798,
+   "sourcePixelExact": false,
+   "psnrDb": 39.28819274902344
+  },
+  {
+   "old": "assets/campaign10/floor-11.jpg",
+   "new": "assets/campaign10/floor-11.webp",
+   "oldBytes": 49461,
+   "newBytes": 31770,
+   "sourcePixelExact": false,
+   "psnrDb": 37.48302459716797
+  },
+  {
+   "old": "assets/campaign10/floor-12.jpg",
+   "new": "assets/campaign10/floor-12.webp",
+   "oldBytes": 55228,
+   "newBytes": 35992,
+   "sourcePixelExact": false,
+   "psnrDb": 36.74711608886719
+  },
+  {
+   "old": "assets/campaign10/floor-13.jpg",
+   "new": "assets/campaign10/floor-13.webp",
+   "oldBytes": 56861,
+   "newBytes": 35088,
+   "sourcePixelExact": false,
+   "psnrDb": 36.774295806884766
+  },
+  {
+   "old": "assets/campaign10/floor-14.jpg",
+   "new": "assets/campaign10/floor-14.webp",
+   "oldBytes": 38115,
+   "newBytes": 21494,
+   "sourcePixelExact": false,
+   "psnrDb": 38.891910552978516
+  },
+  {
+   "old": "assets/campaign10/floor-15.jpg",
+   "new": "assets/campaign10/floor-15.webp",
+   "oldBytes": 60522,
+   "newBytes": 43132,
+   "sourcePixelExact": false,
+   "psnrDb": 36.87696838378906
+  },
+  {
+   "old": "assets/campaign10/floor-16.jpg",
+   "new": "assets/campaign10/floor-16.webp",
+   "oldBytes": 48741,
+   "newBytes": 30068,
+   "sourcePixelExact": false,
+   "psnrDb": 38.0142822265625
+  },
+  {
+   "old": "assets/campaign10/floor-17.jpg",
+   "new": "assets/campaign10/floor-17.webp",
+   "oldBytes": 53090,
+   "newBytes": 34978,
+   "sourcePixelExact": false,
+   "psnrDb": 37.643348693847656
+  },
+  {
+   "old": "assets/campaign10/floor-18.jpg",
+   "new": "assets/campaign10/floor-18.webp",
+   "oldBytes": 49963,
+   "newBytes": 30262,
+   "sourcePixelExact": false,
+   "psnrDb": 36.23719787597656
+  },
+  {
+   "old": "assets/campaign10/floor-19.jpg",
+   "new": "assets/campaign10/floor-19.webp",
+   "oldBytes": 50090,
+   "newBytes": 31122,
+   "sourcePixelExact": false,
+   "psnrDb": 37.80387496948242
+  },
+  {
+   "old": "assets/campaign10/floor-20.jpg",
+   "new": "assets/campaign10/floor-20.webp",
+   "oldBytes": 54942,
+   "newBytes": 34858,
+   "sourcePixelExact": false,
+   "psnrDb": 37.275733947753906
+  },
+  {
+   "old": "assets/campaign10/floor-21.jpg",
+   "new": "assets/campaign10/floor-21.webp",
+   "oldBytes": 56065,
+   "newBytes": 38664,
+   "sourcePixelExact": false,
+   "psnrDb": 37.61702346801758
+  },
+  {
+   "old": "assets/campaign10/floor-22.jpg",
+   "new": "assets/campaign10/floor-22.webp",
+   "oldBytes": 50365,
+   "newBytes": 30584,
+   "sourcePixelExact": false,
+   "psnrDb": 37.96723175048828
+  },
+  {
+   "old": "assets/campaign10/floor-23.jpg",
+   "new": "assets/campaign10/floor-23.webp",
+   "oldBytes": 41481,
+   "newBytes": 25214,
+   "sourcePixelExact": false,
+   "psnrDb": 38.61563491821289
+  },
+  {
+   "old": "assets/campaign10/floor-24.jpg",
+   "new": "assets/campaign10/floor-24.webp",
+   "oldBytes": 44728,
+   "newBytes": 25082,
+   "sourcePixelExact": false,
+   "psnrDb": 38.20566177368164
+  },
+  {
+   "old": "assets/campaign10/floor-25.jpg",
+   "new": "assets/campaign10/floor-25.webp",
+   "oldBytes": 50128,
+   "newBytes": 35372,
+   "sourcePixelExact": false,
+   "psnrDb": 38.17422866821289
+  },
+  {
+   "old": "assets/campaign10/floor-26.jpg",
+   "new": "assets/campaign10/floor-26.webp",
+   "oldBytes": 54410,
+   "newBytes": 38008,
+   "sourcePixelExact": false,
+   "psnrDb": 37.38203430175781
+  },
+  {
+   "old": "assets/campaign10/floor-27.jpg",
+   "new": "assets/campaign10/floor-27.webp",
+   "oldBytes": 59019,
+   "newBytes": 44904,
+   "sourcePixelExact": false,
+   "psnrDb": 37.25872802734375
+  },
+  {
+   "old": "assets/campaign10/floor-28.jpg",
+   "new": "assets/campaign10/floor-28.webp",
+   "oldBytes": 51069,
+   "newBytes": 36952,
+   "sourcePixelExact": false,
+   "psnrDb": 37.9811897277832
+  },
+  {
+   "old": "assets/campaign10/floor-29.jpg",
+   "new": "assets/campaign10/floor-29.webp",
+   "oldBytes": 58092,
+   "newBytes": 40754,
+   "sourcePixelExact": false,
+   "psnrDb": 36.67414474487305
+  },
+  {
+   "old": "assets/campaign10/floor-30.jpg",
+   "new": "assets/campaign10/floor-30.webp",
+   "oldBytes": 40247,
+   "newBytes": 23062,
+   "sourcePixelExact": false,
+   "psnrDb": 39.09918975830078
+  },
+  {
+   "old": "assets/campaign10/floor-31.jpg",
+   "new": "assets/campaign10/floor-31.webp",
+   "oldBytes": 58847,
+   "newBytes": 44278,
+   "sourcePixelExact": false,
+   "psnrDb": 37.51567077636719
+  },
+  {
+   "old": "assets/campaign10/floor-32.jpg",
+   "new": "assets/campaign10/floor-32.webp",
+   "oldBytes": 52047,
+   "newBytes": 35732,
+   "sourcePixelExact": false,
+   "psnrDb": 37.951515197753906
+  },
+  {
+   "old": "assets/campaign10/floor-33.jpg",
+   "new": "assets/campaign10/floor-33.webp",
+   "oldBytes": 62832,
+   "newBytes": 46256,
+   "sourcePixelExact": false,
+   "psnrDb": 36.96780776977539
+  },
+  {
+   "old": "assets/campaign10/floor-34.jpg",
+   "new": "assets/campaign10/floor-34.webp",
+   "oldBytes": 62181,
+   "newBytes": 43996,
+   "sourcePixelExact": false,
+   "psnrDb": 36.86957931518555
+  },
+  {
+   "old": "assets/campaign10/floor-35.jpg",
+   "new": "assets/campaign10/floor-35.webp",
+   "oldBytes": 70616,
+   "newBytes": 55176,
+   "sourcePixelExact": false,
+   "psnrDb": 36.21449279785156
+  },
+  {
+   "old": "assets/campaign10/floor-36.jpg",
+   "new": "assets/campaign10/floor-36.webp",
+   "oldBytes": 67541,
+   "newBytes": 52448,
+   "sourcePixelExact": false,
+   "psnrDb": 36.529747009277344
+  },
+  {
+   "old": "assets/campaign10/floor-37.jpg",
+   "new": "assets/campaign10/floor-37.webp",
+   "oldBytes": 64155,
+   "newBytes": 44414,
+   "sourcePixelExact": false,
+   "psnrDb": 35.77824020385742
+  },
+  {
+   "old": "assets/campaign10/floor-38.jpg",
+   "new": "assets/campaign10/floor-38.webp",
+   "oldBytes": 48093,
+   "newBytes": 27112,
+   "sourcePixelExact": false,
+   "psnrDb": 36.83282470703125
+  },
+  {
+   "old": "assets/campaign10/floor-39.jpg",
+   "new": "assets/campaign10/floor-39.webp",
+   "oldBytes": 54484,
+   "newBytes": 33608,
+   "sourcePixelExact": false,
+   "psnrDb": 37.037147521972656
+  },
+  {
+   "old": "assets/campaign10/floor-40.jpg",
+   "new": "assets/campaign10/floor-40.webp",
+   "oldBytes": 64560,
+   "newBytes": 44752,
+   "sourcePixelExact": false,
+   "psnrDb": 35.65775680541992
+  },
+  {
+   "old": "assets/campaign10/floor-41.jpg",
+   "new": "assets/campaign10/floor-41.webp",
+   "oldBytes": 50881,
+   "newBytes": 30990,
+   "sourcePixelExact": false,
+   "psnrDb": 37.451839447021484
+  },
+  {
+   "old": "assets/campaign10/floor-42.jpg",
+   "new": "assets/campaign10/floor-42.webp",
+   "oldBytes": 55690,
+   "newBytes": 37796,
+   "sourcePixelExact": false,
+   "psnrDb": 37.52705001831055
+  },
+  {
+   "old": "assets/campaign10/floor-43.jpg",
+   "new": "assets/campaign10/floor-43.webp",
+   "oldBytes": 62519,
+   "newBytes": 45322,
+   "sourcePixelExact": false,
+   "psnrDb": 36.5598258972168
+  },
+  {
+   "old": "assets/campaign10/floor-44.jpg",
+   "new": "assets/campaign10/floor-44.webp",
+   "oldBytes": 59356,
+   "newBytes": 40752,
+   "sourcePixelExact": false,
+   "psnrDb": 36.96818923950195
+  },
+  {
+   "old": "assets/campaign10/floor-45.jpg",
+   "new": "assets/campaign10/floor-45.webp",
+   "oldBytes": 67647,
+   "newBytes": 54148,
+   "sourcePixelExact": false,
+   "psnrDb": 36.144325256347656
+  },
+  {
+   "old": "assets/campaign10/floor-46.jpg",
+   "new": "assets/campaign10/floor-46.webp",
+   "oldBytes": 53219,
+   "newBytes": 29192,
+   "sourcePixelExact": false,
+   "psnrDb": 35.87245559692383
+  },
+  {
+   "old": "assets/campaign10/floor-47.jpg",
+   "new": "assets/campaign10/floor-47.webp",
+   "oldBytes": 61429,
+   "newBytes": 36110,
+   "sourcePixelExact": false,
+   "psnrDb": 35.78290557861328
+  },
+  {
+   "old": "assets/campaign10/floor-48.jpg",
+   "new": "assets/campaign10/floor-48.webp",
+   "oldBytes": 53997,
+   "newBytes": 32292,
+   "sourcePixelExact": false,
+   "psnrDb": 36.15808868408203
+  },
+  {
+   "old": "assets/campaign10/stage-01.jpg",
+   "new": "assets/campaign10/stage-01.webp",
+   "oldBytes": 304001,
+   "newBytes": 178126,
+   "sourcePixelExact": false,
+   "psnrDb": 32.89055252075195
+  },
+  {
+   "old": "assets/campaign10/stage-02.jpg",
+   "new": "assets/campaign10/stage-02.webp",
+   "oldBytes": 332039,
+   "newBytes": 199628,
+   "sourcePixelExact": false,
+   "psnrDb": 31.729026794433594
+  },
+  {
+   "old": "assets/campaign10/stage-03.jpg",
+   "new": "assets/campaign10/stage-03.webp",
+   "oldBytes": 311432,
+   "newBytes": 187954,
+   "sourcePixelExact": false,
+   "psnrDb": 32.8073844909668
+  },
+  {
+   "old": "assets/campaign10/stage-04.jpg",
+   "new": "assets/campaign10/stage-04.webp",
+   "oldBytes": 288898,
+   "newBytes": 168472,
+   "sourcePixelExact": false,
+   "psnrDb": 32.802391052246094
+  },
+  {
+   "old": "assets/campaign10/stage-05.jpg",
+   "new": "assets/campaign10/stage-05.webp",
+   "oldBytes": 264571,
+   "newBytes": 163538,
+   "sourcePixelExact": false,
+   "psnrDb": 34.755126953125
+  },
+  {
+   "old": "assets/campaign10/stage-06.jpg",
+   "new": "assets/campaign10/stage-06.webp",
+   "oldBytes": 276557,
+   "newBytes": 164092,
+   "sourcePixelExact": false,
+   "psnrDb": 33.52708053588867
+  },
+  {
+   "old": "assets/campaign10/stage-07.jpg",
+   "new": "assets/campaign10/stage-07.webp",
+   "oldBytes": 287027,
+   "newBytes": 181852,
+   "sourcePixelExact": false,
+   "psnrDb": 34.17786407470703
+  },
+  {
+   "old": "assets/campaign10/stage-08.jpg",
+   "new": "assets/campaign10/stage-08.webp",
+   "oldBytes": 274405,
+   "newBytes": 170052,
+   "sourcePixelExact": false,
+   "psnrDb": 34.35026550292969
+  },
+  {
+   "old": "assets/campaign10/stage-09.jpg",
+   "new": "assets/campaign10/stage-09.webp",
+   "oldBytes": 254497,
+   "newBytes": 147182,
+   "sourcePixelExact": false,
+   "psnrDb": 34.16918182373047
+  },
+  {
+   "old": "assets/campaign10/stage-10.jpg",
+   "new": "assets/campaign10/stage-10.webp",
+   "oldBytes": 274665,
+   "newBytes": 169904,
+   "sourcePixelExact": false,
+   "psnrDb": 34.703773498535156
+  },
+  {
+   "old": "assets/campaign10/stage-11.jpg",
+   "new": "assets/campaign10/stage-11.webp",
+   "oldBytes": 276847,
+   "newBytes": 153302,
+   "sourcePixelExact": false,
+   "psnrDb": 32.739139556884766
+  },
+  {
+   "old": "assets/campaign10/stage-12.jpg",
+   "new": "assets/campaign10/stage-12.webp",
+   "oldBytes": 258976,
+   "newBytes": 148040,
+   "sourcePixelExact": false,
+   "psnrDb": 34.06459426879883
+  },
+  {
+   "old": "assets/campaign10/stage-13.jpg",
+   "new": "assets/campaign10/stage-13.webp",
+   "oldBytes": 292303,
+   "newBytes": 179158,
+   "sourcePixelExact": false,
+   "psnrDb": 33.537174224853516
+  },
+  {
+   "old": "assets/campaign10/stage-14.jpg",
+   "new": "assets/campaign10/stage-14.webp",
+   "oldBytes": 220618,
+   "newBytes": 113522,
+   "sourcePixelExact": false,
+   "psnrDb": 34.43323516845703
+  },
+  {
+   "old": "assets/campaign10/stage-15.jpg",
+   "new": "assets/campaign10/stage-15.webp",
+   "oldBytes": 253248,
+   "newBytes": 139908,
+   "sourcePixelExact": false,
+   "psnrDb": 33.94140625
+  },
+  {
+   "old": "assets/campaign10/stage-16.jpg",
+   "new": "assets/campaign10/stage-16.webp",
+   "oldBytes": 292777,
+   "newBytes": 168360,
+   "sourcePixelExact": false,
+   "psnrDb": 32.74089050292969
+  },
+  {
+   "old": "assets/campaign10/stage-17.jpg",
+   "new": "assets/campaign10/stage-17.webp",
+   "oldBytes": 282925,
+   "newBytes": 159562,
+   "sourcePixelExact": false,
+   "psnrDb": 32.86237716674805
+  },
+  {
+   "old": "assets/campaign10/stage-18.jpg",
+   "new": "assets/campaign10/stage-18.webp",
+   "oldBytes": 261118,
+   "newBytes": 146942,
+   "sourcePixelExact": false,
+   "psnrDb": 33.69063186645508
+  },
+  {
+   "old": "assets/campaign10/stage-19.jpg",
+   "new": "assets/campaign10/stage-19.webp",
+   "oldBytes": 258541,
+   "newBytes": 145356,
+   "sourcePixelExact": false,
+   "psnrDb": 34.46189498901367
+  },
+  {
+   "old": "assets/campaign10/stage-20.jpg",
+   "new": "assets/campaign10/stage-20.webp",
+   "oldBytes": 232462,
+   "newBytes": 136846,
+   "sourcePixelExact": false,
+   "psnrDb": 36.0928955078125
+  },
+  {
+   "old": "assets/campaign10/stage-21.jpg",
+   "new": "assets/campaign10/stage-21.webp",
+   "oldBytes": 250138,
+   "newBytes": 148352,
+   "sourcePixelExact": false,
+   "psnrDb": 35.40441131591797
+  },
+  {
+   "old": "assets/campaign10/stage-22.jpg",
+   "new": "assets/campaign10/stage-22.webp",
+   "oldBytes": 300241,
+   "newBytes": 182854,
+   "sourcePixelExact": false,
+   "psnrDb": 33.578330993652344
+  },
+  {
+   "old": "assets/campaign10/stage-23.jpg",
+   "new": "assets/campaign10/stage-23.webp",
+   "oldBytes": 281926,
+   "newBytes": 172038,
+   "sourcePixelExact": false,
+   "psnrDb": 34.10653305053711
+  },
+  {
+   "old": "assets/campaign10/stage-24.jpg",
+   "new": "assets/campaign10/stage-24.webp",
+   "oldBytes": 262249,
+   "newBytes": 155082,
+   "sourcePixelExact": false,
+   "psnrDb": 34.682498931884766
+  },
+  {
+   "old": "assets/campaign10/stage-25.jpg",
+   "new": "assets/campaign10/stage-25.webp",
+   "oldBytes": 287688,
+   "newBytes": 184980,
+   "sourcePixelExact": false,
+   "psnrDb": 34.84977340698242
+  },
+  {
+   "old": "assets/campaign10/stage-26.jpg",
+   "new": "assets/campaign10/stage-26.webp",
+   "oldBytes": 291648,
+   "newBytes": 169274,
+   "sourcePixelExact": false,
+   "psnrDb": 33.222312927246094
+  },
+  {
+   "old": "assets/campaign10/stage-27.jpg",
+   "new": "assets/campaign10/stage-27.webp",
+   "oldBytes": 267068,
+   "newBytes": 158902,
+   "sourcePixelExact": false,
+   "psnrDb": 34.74532699584961
+  },
+  {
+   "old": "assets/campaign10/stage-28.jpg",
+   "new": "assets/campaign10/stage-28.webp",
+   "oldBytes": 295080,
+   "newBytes": 170148,
+   "sourcePixelExact": false,
+   "psnrDb": 32.77682876586914
+  },
+  {
+   "old": "assets/campaign10/stage-29.jpg",
+   "new": "assets/campaign10/stage-29.webp",
+   "oldBytes": 264600,
+   "newBytes": 149210,
+   "sourcePixelExact": false,
+   "psnrDb": 33.77098846435547
+  },
+  {
+   "old": "assets/campaign10/stage-30.jpg",
+   "new": "assets/campaign10/stage-30.webp",
+   "oldBytes": 233966,
+   "newBytes": 115406,
+   "sourcePixelExact": false,
+   "psnrDb": 34.62369155883789
+  },
+  {
+   "old": "assets/campaign10/stage-31.jpg",
+   "new": "assets/campaign10/stage-31.webp",
+   "oldBytes": 300671,
+   "newBytes": 183170,
+   "sourcePixelExact": false,
+   "psnrDb": 32.987693786621094
+  },
+  {
+   "old": "assets/campaign10/stage-32.jpg",
+   "new": "assets/campaign10/stage-32.webp",
+   "oldBytes": 301487,
+   "newBytes": 188608,
+   "sourcePixelExact": false,
+   "psnrDb": 33.59890365600586
+  },
+  {
+   "old": "assets/campaign10/stage-33.jpg",
+   "new": "assets/campaign10/stage-33.webp",
+   "oldBytes": 288774,
+   "newBytes": 175158,
+   "sourcePixelExact": false,
+   "psnrDb": 33.85963821411133
+  },
+  {
+   "old": "assets/campaign10/stage-34.jpg",
+   "new": "assets/campaign10/stage-34.webp",
+   "oldBytes": 301028,
+   "newBytes": 176118,
+   "sourcePixelExact": false,
+   "psnrDb": 32.39379119873047
+  },
+  {
+   "old": "assets/campaign10/stage-35.jpg",
+   "new": "assets/campaign10/stage-35.webp",
+   "oldBytes": 283848,
+   "newBytes": 158214,
+   "sourcePixelExact": false,
+   "psnrDb": 32.65510940551758
+  },
+  {
+   "old": "assets/campaign10/stage-36.jpg",
+   "new": "assets/campaign10/stage-36.webp",
+   "oldBytes": 304382,
+   "newBytes": 188562,
+   "sourcePixelExact": false,
+   "psnrDb": 33.14013671875
+  },
+  {
+   "old": "assets/campaign10/stage-37.jpg",
+   "new": "assets/campaign10/stage-37.webp",
+   "oldBytes": 329915,
+   "newBytes": 197620,
+   "sourcePixelExact": false,
+   "psnrDb": 31.038997650146484
+  },
+  {
+   "old": "assets/campaign10/stage-38.jpg",
+   "new": "assets/campaign10/stage-38.webp",
+   "oldBytes": 320051,
+   "newBytes": 177978,
+   "sourcePixelExact": false,
+   "psnrDb": 30.572193145751953
+  },
+  {
+   "old": "assets/campaign10/stage-39.jpg",
+   "new": "assets/campaign10/stage-39.webp",
+   "oldBytes": 323765,
+   "newBytes": 185550,
+   "sourcePixelExact": false,
+   "psnrDb": 31.019977569580078
+  },
+  {
+   "old": "assets/campaign10/stage-40.jpg",
+   "new": "assets/campaign10/stage-40.webp",
+   "oldBytes": 313822,
+   "newBytes": 197400,
+   "sourcePixelExact": false,
+   "psnrDb": 32.16765594482422
+  },
+  {
+   "old": "assets/campaign10/stage-41.jpg",
+   "new": "assets/campaign10/stage-41.webp",
+   "oldBytes": 250107,
+   "newBytes": 152340,
+   "sourcePixelExact": false,
+   "psnrDb": 35.20246887207031
+  },
+  {
+   "old": "assets/campaign10/stage-42.jpg",
+   "new": "assets/campaign10/stage-42.webp",
+   "oldBytes": 304169,
+   "newBytes": 192460,
+   "sourcePixelExact": false,
+   "psnrDb": 33.36424255371094
+  },
+  {
+   "old": "assets/campaign10/stage-43.jpg",
+   "new": "assets/campaign10/stage-43.webp",
+   "oldBytes": 288795,
+   "newBytes": 167776,
+   "sourcePixelExact": false,
+   "psnrDb": 33.22240447998047
+  },
+  {
+   "old": "assets/campaign10/stage-44.jpg",
+   "new": "assets/campaign10/stage-44.webp",
+   "oldBytes": 278892,
+   "newBytes": 162540,
+   "sourcePixelExact": false,
+   "psnrDb": 33.78155517578125
+  },
+  {
+   "old": "assets/campaign10/stage-45.jpg",
+   "new": "assets/campaign10/stage-45.webp",
+   "oldBytes": 281882,
+   "newBytes": 163656,
+   "sourcePixelExact": false,
+   "psnrDb": 33.410667419433594
+  },
+  {
+   "old": "assets/campaign10/stage-46.jpg",
+   "new": "assets/campaign10/stage-46.webp",
+   "oldBytes": 302791,
+   "newBytes": 173900,
+   "sourcePixelExact": false,
+   "psnrDb": 32.92719268798828
+  },
+  {
+   "old": "assets/campaign10/stage-47.jpg",
+   "new": "assets/campaign10/stage-47.webp",
+   "oldBytes": 274061,
+   "newBytes": 153730,
+   "sourcePixelExact": false,
+   "psnrDb": 33.51543045043945
+  },
+  {
+   "old": "assets/campaign10/stage-48.jpg",
+   "new": "assets/campaign10/stage-48.webp",
+   "oldBytes": 296727,
+   "newBytes": 178044,
+   "sourcePixelExact": false,
+   "psnrDb": 33.290122985839844
+  },
+  {
+   "old": "assets/overhead11/S01.jpg",
+   "new": "assets/overhead11/S01.webp",
+   "oldBytes": 257414,
+   "newBytes": 138876,
+   "sourcePixelExact": false,
+   "psnrDb": 34.08732986450195
+  },
+  {
+   "old": "assets/overhead11/S02.jpg",
+   "new": "assets/overhead11/S02.webp",
+   "oldBytes": 262416,
+   "newBytes": 147382,
+   "sourcePixelExact": false,
+   "psnrDb": 33.9022216796875
+  },
+  {
+   "old": "assets/overhead11/S03.jpg",
+   "new": "assets/overhead11/S03.webp",
+   "oldBytes": 276415,
+   "newBytes": 155190,
+   "sourcePixelExact": false,
+   "psnrDb": 33.87100601196289
+  },
+  {
+   "old": "assets/overhead11/S04.jpg",
+   "new": "assets/overhead11/S04.webp",
+   "oldBytes": 279906,
+   "newBytes": 158024,
+   "sourcePixelExact": false,
+   "psnrDb": 33.59980010986328
+  },
+  {
+   "old": "assets/overhead11/S05.jpg",
+   "new": "assets/overhead11/S05.webp",
+   "oldBytes": 228260,
+   "newBytes": 124194,
+   "sourcePixelExact": false,
+   "psnrDb": 36.0317268371582
+  },
+  {
+   "old": "assets/overhead11/S06.jpg",
+   "new": "assets/overhead11/S06.webp",
+   "oldBytes": 248960,
+   "newBytes": 132880,
+   "sourcePixelExact": false,
+   "psnrDb": 34.4263801574707
+  },
+  {
+   "old": "assets/overhead11/S07.jpg",
+   "new": "assets/overhead11/S07.webp",
+   "oldBytes": 276561,
+   "newBytes": 165662,
+   "sourcePixelExact": false,
+   "psnrDb": 34.56171417236328
+  },
+  {
+   "old": "assets/overhead11/S08.jpg",
+   "new": "assets/overhead11/S08.webp",
+   "oldBytes": 221142,
+   "newBytes": 115642,
+   "sourcePixelExact": false,
+   "psnrDb": 34.93851089477539
+  },
+  {
+   "old": "assets/overhead11/S09.jpg",
+   "new": "assets/overhead11/S09.webp",
+   "oldBytes": 219090,
+   "newBytes": 111890,
+   "sourcePixelExact": false,
+   "psnrDb": 35.13251876831055
+  },
+  {
+   "old": "assets/overhead11/S10.jpg",
+   "new": "assets/overhead11/S10.webp",
+   "oldBytes": 241731,
+   "newBytes": 133244,
+   "sourcePixelExact": false,
+   "psnrDb": 34.75614547729492
+  },
+  {
+   "old": "assets/overhead11/S11.jpg",
+   "new": "assets/overhead11/S11.webp",
+   "oldBytes": 227703,
+   "newBytes": 111652,
+   "sourcePixelExact": false,
+   "psnrDb": 33.21162796020508
+  },
+  {
+   "old": "assets/overhead11/S12.jpg",
+   "new": "assets/overhead11/S12.webp",
+   "oldBytes": 268817,
+   "newBytes": 139734,
+   "sourcePixelExact": false,
+   "psnrDb": 31.73122787475586
+  },
+  {
+   "old": "assets/overhead11/S13.jpg",
+   "new": "assets/overhead11/S13.webp",
+   "oldBytes": 273991,
+   "newBytes": 157094,
+   "sourcePixelExact": false,
+   "psnrDb": 33.923580169677734
+  },
+  {
+   "old": "assets/overhead11/S14.jpg",
+   "new": "assets/overhead11/S14.webp",
+   "oldBytes": 215292,
+   "newBytes": 109490,
+   "sourcePixelExact": false,
+   "psnrDb": 34.65748977661133
+  },
+  {
+   "old": "assets/overhead11/S15.jpg",
+   "new": "assets/overhead11/S15.webp",
+   "oldBytes": 282265,
+   "newBytes": 160938,
+   "sourcePixelExact": false,
+   "psnrDb": 33.60746383666992
+  },
+  {
+   "old": "assets/overhead11/S16.jpg",
+   "new": "assets/overhead11/S16.webp",
+   "oldBytes": 284224,
+   "newBytes": 164994,
+   "sourcePixelExact": false,
+   "psnrDb": 33.498809814453125
+  },
+  {
+   "old": "assets/overhead11/S17.jpg",
+   "new": "assets/overhead11/S17.webp",
+   "oldBytes": 272133,
+   "newBytes": 159190,
+   "sourcePixelExact": false,
+   "psnrDb": 34.04887390136719
+  },
+  {
+   "old": "assets/overhead11/S18.jpg",
+   "new": "assets/overhead11/S18.webp",
+   "oldBytes": 256009,
+   "newBytes": 146704,
+   "sourcePixelExact": false,
+   "psnrDb": 34.31636047363281
+  },
+  {
+   "old": "assets/overhead11/S19.jpg",
+   "new": "assets/overhead11/S19.webp",
+   "oldBytes": 267752,
+   "newBytes": 156104,
+   "sourcePixelExact": false,
+   "psnrDb": 35.16922378540039
+  },
+  {
+   "old": "assets/overhead11/S20.jpg",
+   "new": "assets/overhead11/S20.webp",
+   "oldBytes": 229994,
+   "newBytes": 130754,
+   "sourcePixelExact": false,
+   "psnrDb": 36.33231735229492
+  },
+  {
+   "old": "assets/overhead11/S21.jpg",
+   "new": "assets/overhead11/S21.webp",
+   "oldBytes": 254080,
+   "newBytes": 152370,
+   "sourcePixelExact": false,
+   "psnrDb": 36.053672790527344
+  },
+  {
+   "old": "assets/overhead11/S22.jpg",
+   "new": "assets/overhead11/S22.webp",
+   "oldBytes": 287361,
+   "newBytes": 181030,
+   "sourcePixelExact": false,
+   "psnrDb": 34.98455810546875
+  },
+  {
+   "old": "assets/overhead11/S23.jpg",
+   "new": "assets/overhead11/S23.webp",
+   "oldBytes": 272744,
+   "newBytes": 170048,
+   "sourcePixelExact": false,
+   "psnrDb": 35.078147888183594
+  },
+  {
+   "old": "assets/overhead11/S24.jpg",
+   "new": "assets/overhead11/S24.webp",
+   "oldBytes": 252688,
+   "newBytes": 142772,
+   "sourcePixelExact": false,
+   "psnrDb": 35.27105712890625
+  },
+  {
+   "old": "assets/overhead11/S25.jpg",
+   "new": "assets/overhead11/S25.webp",
+   "oldBytes": 252962,
+   "newBytes": 148698,
+   "sourcePixelExact": false,
+   "psnrDb": 35.71892166137695
+  },
+  {
+   "old": "assets/overhead11/S26.jpg",
+   "new": "assets/overhead11/S26.webp",
+   "oldBytes": 234168,
+   "newBytes": 120580,
+   "sourcePixelExact": false,
+   "psnrDb": 34.99640655517578
+  },
+  {
+   "old": "assets/overhead11/S27.jpg",
+   "new": "assets/overhead11/S27.webp",
+   "oldBytes": 239425,
+   "newBytes": 130552,
+   "sourcePixelExact": false,
+   "psnrDb": 35.5504035949707
+  },
+  {
+   "old": "assets/overhead11/S28.jpg",
+   "new": "assets/overhead11/S28.webp",
+   "oldBytes": 270936,
+   "newBytes": 151384,
+   "sourcePixelExact": false,
+   "psnrDb": 33.585968017578125
+  },
+  {
+   "old": "assets/overhead11/S29.jpg",
+   "new": "assets/overhead11/S29.webp",
+   "oldBytes": 240942,
+   "newBytes": 123802,
+   "sourcePixelExact": false,
+   "psnrDb": 34.30842590332031
+  },
+  {
+   "old": "assets/overhead11/S30.jpg",
+   "new": "assets/overhead11/S30.webp",
+   "oldBytes": 211981,
+   "newBytes": 99940,
+   "sourcePixelExact": false,
+   "psnrDb": 35.41049575805664
+  },
+  {
+   "old": "assets/overhead11/S31.jpg",
+   "new": "assets/overhead11/S31.webp",
+   "oldBytes": 280942,
+   "newBytes": 160504,
+   "sourcePixelExact": false,
+   "psnrDb": 33.55960464477539
+  },
+  {
+   "old": "assets/overhead11/S32.jpg",
+   "new": "assets/overhead11/S32.webp",
+   "oldBytes": 261958,
+   "newBytes": 151964,
+   "sourcePixelExact": false,
+   "psnrDb": 34.98400115966797
+  },
+  {
+   "old": "assets/overhead11/S33.jpg",
+   "new": "assets/overhead11/S33.webp",
+   "oldBytes": 272124,
+   "newBytes": 157632,
+   "sourcePixelExact": false,
+   "psnrDb": 34.398258209228516
+  },
+  {
+   "old": "assets/overhead11/S34.jpg",
+   "new": "assets/overhead11/S34.webp",
+   "oldBytes": 333360,
+   "newBytes": 198320,
+   "sourcePixelExact": false,
+   "psnrDb": 31.64068031311035
+  },
+  {
+   "old": "assets/overhead11/S35.jpg",
+   "new": "assets/overhead11/S35.webp",
+   "oldBytes": 290189,
+   "newBytes": 165492,
+   "sourcePixelExact": false,
+   "psnrDb": 32.90985870361328
+  },
+  {
+   "old": "assets/overhead11/S36.jpg",
+   "new": "assets/overhead11/S36.webp",
+   "oldBytes": 282547,
+   "newBytes": 167890,
+   "sourcePixelExact": false,
+   "psnrDb": 34.07809829711914
+  },
+  {
+   "old": "assets/overhead11/S37.jpg",
+   "new": "assets/overhead11/S37.webp",
+   "oldBytes": 301079,
+   "newBytes": 168378,
+   "sourcePixelExact": false,
+   "psnrDb": 31.70281410217285
+  },
+  {
+   "old": "assets/overhead11/S38.jpg",
+   "new": "assets/overhead11/S38.webp",
+   "oldBytes": 233953,
+   "newBytes": 115526,
+   "sourcePixelExact": false,
+   "psnrDb": 32.51435089111328
+  },
+  {
+   "old": "assets/overhead11/S39.jpg",
+   "new": "assets/overhead11/S39.webp",
+   "oldBytes": 262212,
+   "newBytes": 139672,
+   "sourcePixelExact": false,
+   "psnrDb": 32.7158203125
+  },
+  {
+   "old": "assets/overhead11/S40.jpg",
+   "new": "assets/overhead11/S40.webp",
+   "oldBytes": 286401,
+   "newBytes": 170542,
+   "sourcePixelExact": false,
+   "psnrDb": 33.73681640625
+  },
+  {
+   "old": "assets/overhead11/S41.jpg",
+   "new": "assets/overhead11/S41.webp",
+   "oldBytes": 237696,
+   "newBytes": 132858,
+   "sourcePixelExact": false,
+   "psnrDb": 35.82732009887695
+  },
+  {
+   "old": "assets/overhead11/S42.jpg",
+   "new": "assets/overhead11/S42.webp",
+   "oldBytes": 270079,
+   "newBytes": 158292,
+   "sourcePixelExact": false,
+   "psnrDb": 35.06660842895508
+  },
+  {
+   "old": "assets/overhead11/S43.jpg",
+   "new": "assets/overhead11/S43.webp",
+   "oldBytes": 286388,
+   "newBytes": 164514,
+   "sourcePixelExact": false,
+   "psnrDb": 33.34611129760742
+  },
+  {
+   "old": "assets/overhead11/S44.jpg",
+   "new": "assets/overhead11/S44.webp",
+   "oldBytes": 251666,
+   "newBytes": 141998,
+   "sourcePixelExact": false,
+   "psnrDb": 34.42405319213867
+  },
+  {
+   "old": "assets/overhead11/S45.jpg",
+   "new": "assets/overhead11/S45.webp",
+   "oldBytes": 265804,
+   "newBytes": 149246,
+   "sourcePixelExact": false,
+   "psnrDb": 33.52192306518555
+  },
+  {
+   "old": "assets/overhead11/S46.jpg",
+   "new": "assets/overhead11/S46.webp",
+   "oldBytes": 250646,
+   "newBytes": 136632,
+   "sourcePixelExact": false,
+   "psnrDb": 34.057315826416016
+  },
+  {
+   "old": "assets/overhead11/S47.jpg",
+   "new": "assets/overhead11/S47.webp",
+   "oldBytes": 229312,
+   "newBytes": 111758,
+   "sourcePixelExact": false,
+   "psnrDb": 33.88761901855469
+  },
+  {
+   "old": "assets/overhead11/S48.jpg",
+   "new": "assets/overhead11/S48.webp",
+   "oldBytes": 268437,
+   "newBytes": 149280,
+   "sourcePixelExact": false,
+   "psnrDb": 33.41815185546875
+  }
+ ],
+ "gallery": [
+  [
+   "Project/Web/assets/blender/service_bell_turntable.png",
+   455966,
+   2
+  ],
+  [
+   "Project/Web/assets/blender/court_crown_turntable.png",
+   648701,
+   2
+  ],
+  [
+   "Project/Web/assets/blender/tide_drum_turntable.png",
+   513849,
+   2
+  ],
+  [
+   "Project/Web/assets/blender/kiln_gate_turntable.png",
+   477323,
+   2
+  ],
+  [
+   "Project/Web/assets/blender/seven_sluice_turntable.png",
+   449410,
+   2
+  ]
+ ],
+ "webResourceBytesBefore": 589664022,
+ "webResourceBytesWhenMeasured": 189191483
+}

@@ -2,7 +2,7 @@ import Foundation
 
 /// App-owned campaign progress and player settings.
 struct GameSave {
-    static let keys: Set<String> = ["skies.progress.v1", "skies.settings.v1"]
+    static let keys: Set<String> = ["skies.progress.v1", "skies.settings.v1", "skies.replay.v1"]
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }

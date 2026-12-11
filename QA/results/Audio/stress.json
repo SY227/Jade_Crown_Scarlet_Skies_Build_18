@@ -1,0 +1,25 @@
+{
+  "part": "stress",
+  "elapsed_s": 8.5,
+  "requests": 38,
+  "missing": [],
+  "result": {
+    "scene": "The Mooring Takes the Strain",
+    "masterRate": 44100,
+    "secondsChecked": 7.732,
+    "events": {
+      "volley": 35,
+      "bodyContacts": 35,
+      "sealFractures": 18,
+      "riderDamage": 3,
+      "wards": 5
+    },
+    "maxAbs": 0.86976,
+    "peakDB": -1.21,
+    "rmsDB": -19.26,
+    "clipped": 0,
+    "mutedPeak": 0,
+    "pauseCursor": 3.1140507029478464,
+    "resumedCursor": 3.1140507029478464
+  }
+}

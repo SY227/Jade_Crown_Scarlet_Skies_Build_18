@@ -1,6 +1,6 @@
 window.SkiesGuardianAtlases={
  "B01": {
-  "url": "assets/guardian-motion/B01.png",
+  "url": "assets/guardian-motion/B01.webp",
   "tile": [
    411,
    363
@@ -19,7 +19,7 @@ window.SkiesGuardianAtlases={
   "family": "bellows"
  },
  "B02": {
-  "url": "assets/guardian-motion/B02.png",
+  "url": "assets/guardian-motion/B02.webp",
   "tile": [
    392,
    381
@@ -38,7 +38,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B03": {
-  "url": "assets/guardian-motion/B03.png",
+  "url": "assets/guardian-motion/B03.webp",
   "tile": [
    374,
    370
@@ -57,7 +57,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B04": {
-  "url": "assets/guardian-motion/B04.png",
+  "url": "assets/guardian-motion/B04.webp",
   "tile": [
    391,
    382
@@ -76,7 +76,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B05": {
-  "url": "assets/guardian-motion/B05.png",
+  "url": "assets/guardian-motion/B05.webp",
   "tile": [
    375,
    399
@@ -95,7 +95,7 @@ window.SkiesGuardianAtlases={
   "family": "pounce"
  },
  "B06": {
-  "url": "assets/guardian-motion/B06.png",
+  "url": "assets/guardian-motion/B06.webp",
   "tile": [
    398,
    375
@@ -114,7 +114,7 @@ window.SkiesGuardianAtlases={
   "family": "water"
  },
  "B07": {
-  "url": "assets/guardian-motion/B07.png",
+  "url": "assets/guardian-motion/B07.webp",
   "tile": [
    391,
    382
@@ -133,7 +133,7 @@ window.SkiesGuardianAtlases={
   "family": "weave"
  },
  "B08": {
-  "url": "assets/guardian-motion/B08.png",
+  "url": "assets/guardian-motion/B08.webp",
   "tile": [
    387,
    386
@@ -152,7 +152,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B09": {
-  "url": "assets/guardian-motion/B09.png",
+  "url": "assets/guardian-motion/B09.webp",
   "tile": [
    337,
    327
@@ -171,7 +171,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B10": {
-  "url": "assets/guardian-motion/B10.png",
+  "url": "assets/guardian-motion/B10.webp",
   "tile": [
    404,
    370
@@ -190,7 +190,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B11": {
-  "url": "assets/guardian-motion/B11.png",
+  "url": "assets/guardian-motion/B11.webp",
   "tile": [
    380,
    358
@@ -209,7 +209,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B12": {
-  "url": "assets/guardian-motion/B12.png",
+  "url": "assets/guardian-motion/B12.webp",
   "tile": [
    396,
    377
@@ -228,7 +228,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B13": {
-  "url": "assets/guardian-motion/B13.png",
+  "url": "assets/guardian-motion/B13.webp",
   "tile": [
    384,
    389
@@ -247,7 +247,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B14": {
-  "url": "assets/guardian-motion/B14.png",
+  "url": "assets/guardian-motion/B14.webp",
   "tile": [
    453,
    330
@@ -266,7 +266,7 @@ window.SkiesGuardianAtlases={
   "family": "serpent"
  },
  "B15": {
-  "url": "assets/guardian-motion/B15.png",
+  "url": "assets/guardian-motion/B15.webp",
   "tile": [
    362,
    413
@@ -285,7 +285,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B16": {
-  "url": "assets/guardian-motion/B16.png",
+  "url": "assets/guardian-motion/B16.webp",
   "tile": [
    354,
    395
@@ -304,7 +304,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B17": {
-  "url": "assets/guardian-motion/B17.png",
+  "url": "assets/guardian-motion/B17.webp",
   "tile": [
    348,
    343
@@ -323,7 +323,7 @@ window.SkiesGuardianAtlases={
   "family": "pounce"
  },
  "B18": {
-  "url": "assets/guardian-motion/B18.png",
+  "url": "assets/guardian-motion/B18.webp",
   "tile": [
    344,
    348
@@ -342,7 +342,7 @@ window.SkiesGuardianAtlases={
   "family": "pounce"
  },
  "B19": {
-  "url": "assets/guardian-motion/B19.png",
+  "url": "assets/guardian-motion/B19.webp",
   "tile": [
    348,
    344
@@ -361,7 +361,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B20": {
-  "url": "assets/guardian-motion/B20.png",
+  "url": "assets/guardian-motion/B20.webp",
   "tile": [
    348,
    338
@@ -380,7 +380,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B21": {
-  "url": "assets/guardian-motion/B21.png",
+  "url": "assets/guardian-motion/B21.webp",
   "tile": [
    348,
    312
@@ -399,7 +399,7 @@ window.SkiesGuardianAtlases={
   "family": "serpent"
  },
  "B22": {
-  "url": "assets/guardian-motion/B22.png",
+  "url": "assets/guardian-motion/B22.webp",
   "tile": [
    348,
    316
@@ -418,7 +418,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B23": {
-  "url": "assets/guardian-motion/B23.png",
+  "url": "assets/guardian-motion/B23.webp",
   "tile": [
    348,
    347
@@ -437,7 +437,7 @@ window.SkiesGuardianAtlases={
   "family": "pounce"
  },
  "B24": {
-  "url": "assets/guardian-motion/B24.png",
+  "url": "assets/guardian-motion/B24.webp",
   "tile": [
    348,
    323
@@ -456,7 +456,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B25": {
-  "url": "assets/guardian-motion/B25.png",
+  "url": "assets/guardian-motion/B25.webp",
   "tile": [
    347,
    348
@@ -475,7 +475,7 @@ window.SkiesGuardianAtlases={
   "family": "water"
  },
  "B26": {
-  "url": "assets/guardian-motion/B26.png",
+  "url": "assets/guardian-motion/B26.webp",
   "tile": [
    348,
    335
@@ -494,7 +494,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B27": {
-  "url": "assets/guardian-motion/B27.png",
+  "url": "assets/guardian-motion/B27.webp",
   "tile": [
    348,
    341
@@ -513,7 +513,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B28": {
-  "url": "assets/guardian-motion/B28.png",
+  "url": "assets/guardian-motion/B28.webp",
   "tile": [
    348,
    337
@@ -532,7 +532,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B29": {
-  "url": "assets/guardian-motion/B29.png",
+  "url": "assets/guardian-motion/B29.webp",
   "tile": [
    344,
    348
@@ -551,7 +551,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B30": {
-  "url": "assets/guardian-motion/B30.png",
+  "url": "assets/guardian-motion/B30.webp",
   "tile": [
    348,
    338
@@ -570,7 +570,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B31": {
-  "url": "assets/guardian-motion/B31.png",
+  "url": "assets/guardian-motion/B31.webp",
   "tile": [
    344,
    348
@@ -589,7 +589,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B32": {
-  "url": "assets/guardian-motion/B32.png",
+  "url": "assets/guardian-motion/B32.webp",
   "tile": [
    348,
    338
@@ -608,7 +608,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B33": {
-  "url": "assets/guardian-motion/B33.png",
+  "url": "assets/guardian-motion/B33.webp",
   "tile": [
    342,
    348
@@ -627,7 +627,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B34": {
-  "url": "assets/guardian-motion/B34.png",
+  "url": "assets/guardian-motion/B34.webp",
   "tile": [
    348,
    338
@@ -646,7 +646,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B35": {
-  "url": "assets/guardian-motion/B35.png",
+  "url": "assets/guardian-motion/B35.webp",
   "tile": [
    348,
    336
@@ -665,7 +665,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B36": {
-  "url": "assets/guardian-motion/B36.png",
+  "url": "assets/guardian-motion/B36.webp",
   "tile": [
    348,
    344
@@ -684,7 +684,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B37": {
-  "url": "assets/guardian-motion/B37.png",
+  "url": "assets/guardian-motion/B37.webp",
   "tile": [
    344,
    348
@@ -703,7 +703,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B38": {
-  "url": "assets/guardian-motion/B38.png",
+  "url": "assets/guardian-motion/B38.webp",
   "tile": [
    348,
    335
@@ -722,7 +722,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B39": {
-  "url": "assets/guardian-motion/B39.png",
+  "url": "assets/guardian-motion/B39.webp",
   "tile": [
    348,
    335
@@ -741,7 +741,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B40": {
-  "url": "assets/guardian-motion/B40.png",
+  "url": "assets/guardian-motion/B40.webp",
   "tile": [
    348,
    325
@@ -760,7 +760,7 @@ window.SkiesGuardianAtlases={
   "family": "wing"
  },
  "B41": {
-  "url": "assets/guardian-motion/B41.png",
+  "url": "assets/guardian-motion/B41.webp",
   "tile": [
    313,
    348
@@ -779,7 +779,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B42": {
-  "url": "assets/guardian-motion/B42.png",
+  "url": "assets/guardian-motion/B42.webp",
   "tile": [
    348,
    344
@@ -798,7 +798,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B43": {
-  "url": "assets/guardian-motion/B43.png",
+  "url": "assets/guardian-motion/B43.webp",
   "tile": [
    348,
    341
@@ -817,7 +817,7 @@ window.SkiesGuardianAtlases={
   "family": "brawler"
  },
  "B44": {
-  "url": "assets/guardian-motion/B44.png",
+  "url": "assets/guardian-motion/B44.webp",
   "tile": [
    348,
    329
@@ -836,7 +836,7 @@ window.SkiesGuardianAtlases={
   "family": "stone"
  },
  "B45": {
-  "url": "assets/guardian-motion/B45.png",
+  "url": "assets/guardian-motion/B45.webp",
   "tile": [
    319,
    348
@@ -855,7 +855,7 @@ window.SkiesGuardianAtlases={
   "family": "pounce"
  },
  "B46": {
-  "url": "assets/guardian-motion/B46.png",
+  "url": "assets/guardian-motion/B46.webp",
   "tile": [
    344,
    348
@@ -874,7 +874,7 @@ window.SkiesGuardianAtlases={
   "family": "weave"
  },
  "B47": {
-  "url": "assets/guardian-motion/B47.png",
+  "url": "assets/guardian-motion/B47.webp",
   "tile": [
    344,
    348
@@ -893,7 +893,7 @@ window.SkiesGuardianAtlases={
   "family": "robe"
  },
  "B48": {
-  "url": "assets/guardian-motion/B48.png",
+  "url": "assets/guardian-motion/B48.webp",
   "tile": [
    348,
    347

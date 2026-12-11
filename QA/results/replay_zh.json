@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "locale": "zh-Hant",
+  "host": "WebKitGTK; shipping JS bootstrap with a substituted Swift message receiver; fixed-tick automated steering.",
+  "daily": {
+    "stage": "S01",
+    "seed": 1676213171,
+    "assist": false,
+    "weapon": "G01",
+    "result": "clear",
+    "score": 4127,
+    "marks": {
+      "clear": true,
+      "formations": true,
+      "noHit": true
+    }
+  },
+  "sameSeedOnRetry": true,
+  "abandonReturnsToChallengesWithoutAward": true,
+  "campaignSaveByteIdentical": true,
+  "circuitLegs": [
+    {
+      "stage": "S06",
+      "seed": 2273771546,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 950,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S12",
+      "seed": 2290549165,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S18",
+      "seed": 2240216308,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S24",
+      "seed": 2256993927,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S30",
+      "seed": 2206661070,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S36",
+      "seed": 2223438689,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S42",
+      "seed": 2173105832,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 965,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    },
+    {
+      "stage": "S48",
+      "seed": 2189883451,
+      "assist": false,
+      "weapon": "G01",
+      "result": "clear",
+      "score": 1040,
+      "marks": {
+        "clear": true,
+        "formations": false,
+        "noHit": true
+      }
+    }
+  ],
+  "bestSurvivedRelaunch": {
+    "cleared": 8,
+    "score": 8155
+  },
+  "missingAssets": [],
+  "jsErrors": [],
+  "sourceSHA256": {
+    "dispatch.js": "5fd3d73448bc5b7a65ff82d918db7cf421eb16055066a41a4a6ad8db127185a6",
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "guardian-motion.js": "691ba1803800b8d6b104db538a249dd74698f6abcdf75a4cb65bea91a4d1e9bc",
+    "spirit-motion.js": "22bdcc9b0c58b5a61587566c6579fa32ea7516fca5ff6e7d9a62524996b987d3"
+  }
+}

@@ -1,13 +1,15 @@
-# App Store handoff · 1.0 (18)
+# App Store handoff · 1.0 (19)
 
 ## App Review notes
 
-Jade Crown: Scarlet Skies is a portrait iPhone sword-flight shooter with 48 stages. Select Start from Beginning for the illustrated opening and S01, or use Campaign Map to open the first briefing. Drag to steer. Your character fires automatically. Pause is in the upper corner. Players can switch between English and Traditional Chinese in the game.
+Jade Crown: Scarlet Skies is a portrait iPhone sword-flight shooter with 48 stages. Select Start from Beginning to enter S01. The illustrated opening can be replayed from Prologue. Campaign Map opens available stage briefings. Drag to steer. Your character fires automatically. Pause is in the upper corner. Players can switch between English and Traditional Chinese in the game.
+
+On Campaign Map, Daily Sortie offers a seeded challenge using standard equipment. After clearing S48, the player can also enter the eight-guardian circuit. Replay scores and badges are stored on the device.
 
 All 48 stages, the full story and every earned item are included for free. Clear each route to open the next. After completing S06, tap Fly to proceed directly to S07. The complete campaign works offline. Progress and settings stay on the device.
 
 Bundle ID: `SY0227.Jade-Crown--Scarlet-Skies`  
-Marketing version: `1.0` · Build: `18`
+Marketing version: `1.0` · Build: `19`
 
 ## Suggested store copy
 
@@ -18,17 +20,25 @@ Marketing version: `1.0` · Build: `18`
 
 ### English description
 
+Drag to steer. Your sword fires automatically.
+
 Seven knocks ring from a ferry A-Ling's own seal declared empty. She leaps after a falling passenger ticket. Her sword catches her feet.
 
 Fly over river courts, cold mountain roads, and rooflines carrying the evidence of a missing crossing. Drag to steer, slip through spirits' attacks, and use the objects in each flight to change what happens to its guardian. Bring the weapons, companions, and relics you earn into the next stage.
+
+Replay an earned route in the Daily Sortie and save your best score. Clear the campaign to take on all eight regional guardians in succession.
 
 The journey spans 48 stages in eight regions. The entire story is free to play offline. Finish each route to open the next. English and Traditional Chinese are available in the game.
 
 ### 繁體中文簡介
 
+拖曳移動，飛劍會自動射擊。
+
 渡船上傳來七聲叩舷。阿翎認出舊令上自己的驛印，印旁卻寫著「無人」。一枚渡籤從欄間滑落。她縱身躍出，玉劍接住了她。
 
 御劍掠過水岸、雪道與屋脊，追查失落的渡船記錄。拖曳即可轉向，閃開精怪的攻勢，與沿途物件互動，改變守關者的命運。收下的裝備、夥伴與法器，都能帶往下一關。
+
+在每日挑戰重飛已解鎖的航線，留下自己的最高分。通關後可接連挑戰八位地域守關者。
 
 八個地域，共四十八關。完整旅程皆可免費離線遊玩，每次通關後即可前往下一關。遊戲內可隨時切換英文與繁體中文。
 
@@ -42,7 +52,7 @@ bash Tools/mac_qa.sh --archive
 
 Inspect the native test results and signed device archive in Xcode. On a physical iPhone, check portrait safe areas, the first-run sword flight, steering near the screen edges, a hit during a dense wave, pause and resume, speaker/headphone mix, and the saved loadout after relaunch. With network access disabled, play through the end of S06 and launch S07 from its results. Verify a previously earned late-stage checkpoint can continue without a sign-in.
 
-In App Store Connect, select the existing app record and confirm marketing version 1.0 and build 18. Complete the questionnaire and privacy fields, supply the public support and privacy-policy URLs, and use screenshots from this build. Verify the public privacy URL is reachable and matches the bundled page.
+In App Store Connect, select the existing app record and confirm marketing version 1.0 and build 19. Complete the questionnaire and privacy fields, supply the public support and privacy-policy URLs, and use screenshots from this build. Verify the public privacy URL is reachable and matches the bundled page.
 
 ### App Store account configuration
 

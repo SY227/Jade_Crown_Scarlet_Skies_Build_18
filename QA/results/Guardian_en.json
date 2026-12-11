@@ -1,0 +1,19 @@
+{
+  "locale": "en",
+  "stage": "S28",
+  "seed": 11,
+  "scope": "Player-facing WebKitGTK UI with accelerated normal simulation ticks and controlled seed. No health, outcome, gear or clock fields were set.",
+  "firstGuidance": "Stay beside the ring as it moves",
+  "warning": "Stay beside the ring as it moves · Guardian leaves in 14s",
+  "expired": {
+    "t": 246.5000000000883,
+    "state": "failed",
+    "remaining": 1,
+    "reason": "guardianEscaped"
+  },
+  "retryWithAssist": true,
+  "clearGranted": false,
+  "external": [],
+  "missing": [],
+  "jsFaults": []
+}

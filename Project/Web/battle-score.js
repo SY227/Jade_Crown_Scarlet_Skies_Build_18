@@ -19,8 +19,7 @@
     return entries[section];
   }
   function playbackLevel(cue) {
-    // Supplied masters share a reference level. The retained R08 guide recording reads 6.2 dB hotter.
-    return .60 * (cue.trim ?? (cue.id === 23 && cue.source === 'legacy' ? .49 : 1));
+    return .60 * (cue.trim ?? 1);
   }
   function playhead(voice, now) {
     const raw = voice.offset + Math.max(0, now - voice.at);
@@ -127,7 +126,7 @@
         this.active = voice;
         release(old, at, fade);
         // Decode only the single guardian/finale that can enter this sortie.
-        if (!wanted.guardian) {
+        if (cue.role === 'flight') {
           // Give the opening painting and weapon sounds the first few seconds of the load budget.
           clearTimeout(this.warmTimer);
           this.warmTimer = setTimeout(() => {
@@ -150,12 +149,15 @@
       const media = {cue, el};
       this.media = media;
       el.volume = playbackLevel(cue) * global.SkiesFlightSound.levels.music;
-      el.loop = cue.loopStart === 0;
+      el.loop = false;
       el.preload = 'auto';
       el.onloadedmetadata = () => {
         if (this.media !== media) return;
         el.currentTime = wanted.offset;
         el.play().catch(() => {});
+      };
+      el.ontimeupdate = () => {
+        if (this.media === media && el.currentTime >= cue.loopEnd) el.currentTime = cue.loopStart + (el.currentTime - cue.loopEnd);
       };
       el.onended = () => {
         if (this.media !== media || !this.allow) return;
@@ -168,7 +170,7 @@
       if (!this.media) return;
       const el = this.media.el;
       this.media = null;
-      el.onloadedmetadata = el.onended = null;
+      el.onloadedmetadata = el.ontimeupdate = el.onended = null;
       el.pause(); el.removeAttribute('src'); el.load();
     }
     stopVoices() {
@@ -204,4 +206,20 @@
     }
   }
   global.SkiesBattleScore = new BattleScore();
+  const menu = new BattleScore();
+  global.SkiesMenuScore = {
+    set(inMenu, audible) {
+      if (!inMenu) {
+        if (menu.wanted) menu.end();
+        return;
+      }
+      if (!audible && !menu.wanted) return;
+      if (!menu.wanted) {
+        menu.transport = new AbortController();
+        menu.wanted = {cue:global.SCARLET_BATTLE_SCORE.menu, offset:0};
+      }
+      menu.enable(audible);
+      menu.levelsChanged();
+    }
+  };
 })(window);

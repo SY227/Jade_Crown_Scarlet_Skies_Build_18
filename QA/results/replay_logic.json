@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "localCalendar": true,
+  "scoreAndMedalMerge": true,
+  "retainedDays": 31,
+  "duels": [
+    {
+      "stage": "S06",
+      "seed": 2273771546,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 28.77
+    },
+    {
+      "stage": "S12",
+      "seed": 2290549165,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 17.87
+    },
+    {
+      "stage": "S18",
+      "seed": 2240216308,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 20.62
+    },
+    {
+      "stage": "S24",
+      "seed": 2256993927,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 18.03
+    },
+    {
+      "stage": "S30",
+      "seed": 2206661070,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 20.97
+    },
+    {
+      "stage": "S36",
+      "seed": 2223438689,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 18.88
+    },
+    {
+      "stage": "S42",
+      "seed": 2173105832,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 16.77
+    },
+    {
+      "stage": "S48",
+      "seed": 2189883451,
+      "firstBoss": 2,
+      "result": "clear",
+      "time": 29.62
+    }
+  ]
+}

@@ -12,6 +12,7 @@
   const campaign = data.campaign || {};
   const gear = window.ScarletGear;
   const records = window.SkiesJourneyRecord;
+  const dispatch = window.ScarletDispatch;
   const gearByID = new Map((data.gear?.items||[]).map(it=>[it.id,it]));
   if(gearByID.size) gear.configure(data.gear);
   const regionData = Array.isArray(campaign.regions) ? campaign.regions : [];
@@ -28,13 +29,13 @@
   let engineReady = false;
   const state = {
     screen:'boot', stage:1, region:1, journalRegion:1, storyMode:'play', storyPage:0, endPage:0,
-    introPage:0, introMode:'replay', replayOrigin:'journal', endingOrigin:'home', endingChoice:null, galleryPlate:null, modal:null, modalTrigger:null, note:'',
+    introPage:0, replayOrigin:'journal', endingOrigin:'home', endingChoice:null, galleryPlate:null, modal:null, modalTrigger:null, note:'',
     collection:'folks', gearFilter:'all', detail:null, result:null, collectionOrigin:'gallery',
     armoryOrigin:'home',lastHome:'home', flightError:false
   };
 
   function mirrorsToNative(key) {
-    return !!native && (key===PROGRESS_KEY || key===SETTINGS_KEY);
+    return !!native && (key===PROGRESS_KEY || key===SETTINGS_KEY || key===dispatch.key);
   }
   function saveNative(key, serialized, localSaved) {
     if (!mirrorsToNative(key) || typeof native.save!=='function') {
@@ -111,6 +112,7 @@
     return merged;
   }
   let progress=cleanProgress(read(PROGRESS_KEY));
+  let dispatchLog=dispatch.merge(null,read(dispatch.key));
   function saveProgress(change) {
     const current=mergeProgress(progress,cleanProgress(read(PROGRESS_KEY)));
     change(current);current.touched=Math.max(Date.now(),current.touched+1);
@@ -154,7 +156,7 @@
   function region(n) {return regionData.find(x=>x.id===n)||{};}
   function stageArt(s) {return chapterImage(s.id);}
   const storyAsset=(name)=>'assets/story10/'+name+'.jpg';
-  const chapterImage=n=>'assets/campaign10/stage-'+String(n).padStart(2,'0')+'.jpg';
+  const chapterImage=n=>'assets/campaign10/stage-'+String(n).padStart(2,'0')+'.webp';
   const bridgeImage=n=>storyAsset('bridge-'+String(n).padStart(2,'0'));
   function guardianBeat(s,arrival){
     const route=campaign.stages?.[s.id-1],boss=data.roster?.bosses?.find(b=>b.id===route?.bossId);
@@ -198,7 +200,27 @@
     if (announcer) {announcer.textContent='';requestAnimationFrame(()=>{announcer.textContent=msg;});}
   }
 
+  const scoredMenus = new Set(['home','routes','journal','gallery','armory','help','collection','privacy','settings','challenges','challengeResult']);
+  let menuActivated = false, nativeActive = true;
+  function syncMenuMusic() {
+    const audible = menuActivated && nativeActive && !document.hidden && settings.sound && settings.musicVolume > 0;
+    window.SkiesMenuScore?.set(scoredMenus.has(state.screen), audible);
+  }
+  function activateMenuMusic(event) {
+    if (!event.isTrusted || !nativeActive || document.hidden) return;
+    menuActivated = true;
+    if (!settings.sound) return;
+    if (scoredMenus.has(state.screen)) {
+      window.SkiesFlightSound?.unlock();
+      syncMenuMusic();
+    }
+  }
+  document.addEventListener('pointerdown', activateMenuMusic, true);
+  document.addEventListener('click', activateMenuMusic, true);
+  document.addEventListener('keydown', activateMenuMusic, true);
+
   function applySettings() {
+    syncMenuMusic();
     window.SkiesFlight?.setAudioLevels?.(settings.musicVolume/100,settings.effectsVolume/100);
     document.documentElement.lang=settings.locale;
     document.documentElement.classList.toggle('reduce-motion',settings.reducedMotion);
@@ -207,6 +229,7 @@
     app.setAttribute('aria-label',word('title'));
   }
   function changeSettings(update,rerender) {
+    if (update.sound === true && menuActivated) window.SkiesFlightSound?.unlock();
     settings={...readSettings(),...settings,...update,version:1};
     write(SETTINGS_KEY,settings);applySettings();
     if (flight) {
@@ -231,6 +254,7 @@
     if(state.screen==='flight' && screen!=='flight')destroyFlight();
     if(state.screen==='intro' && screen!=='intro' && window.SkiesFlight && SkiesFlight.stopCue)SkiesFlight.stopCue();
     Object.assign(state,{screen,note:'',modal:null},changes);
+    syncMenuMusic();
     if(screen!=='flight'){
       paint();
       const title=app.querySelector('h1[tabindex]');
@@ -254,7 +278,7 @@
   function homeView() {
     const current=stage(nextContinue()), returning=hasCheckpoint();
     const checkpoint=journeyComplete()?tw('Epilogue · East Crossing','終章 · 東渡'):
-      current.stage_id+' · '+(returning&&!progress.introSeen&&!winCount()?word('prologue'):bil(current.title));
+      current.stage_id+' · '+bil(current.title);
     const painting='<picture class="tide-painting"><source media="(min-aspect-ratio: 11/10)" srcset="assets/brand/title-landscape.jpg">'+
       pic('assets/brand/title-portrait.jpg','tide-hero',tw('A-Ling rides her jade sword above the eastern ferry landing.','阿翎御劍掠過東渡碼頭。'))+'</picture>';
     const shelf=[['routes','atlas'],['armory','armory'],['how-to','howTo'],['journal','chronicle'],['watch-opening','prologue']];
@@ -281,27 +305,26 @@
       '<nav class="harbor-tabs" aria-label="'+h(word('nav'))+'">'+links+'</nav></section>';
   }
   function introBody(){
-    const n=state.introPage+1,replay=state.introMode==='replay',replayReturn=state.replayOrigin==='home'?word('backMenu'):state.replayOrigin==='gallery'?word('backGallery'):word('returnJournal');
+    const n=state.introPage+1;
+    const replayReturn=state.replayOrigin==='result'?tw('Back to flight results','返回航程結算'):state.replayOrigin==='home'?word('backMenu'):state.replayOrigin==='gallery'?word('backGallery'):word('returnJournal');
     const lead=[tw('The court called this ferry empty. A-Ling remembers those knocks. Last time, she flew on.','公堂說船上無人。上回聽見這叩船聲，阿翎沒有回頭。'),
       tw('Six smooth bamboo tickets. A seventh bears tiny tooth marks. The order bears A-Ling’s seal.','小滿數出六枚光滑的竹渡籤。第七枚留著小小的牙印。判令上，蓋著阿翎的印。'),
       tw('The bitten ticket falls. A-Ling jumps. Her jade sword catches her boots.','那枚帶牙印的渡籤掉了。阿翎躍出船欄，玉劍穩穩接住她的雙腳。')];
     return '<section class="folio-layout prologue10" data-beat="'+n+'">'+shot(storyAsset('prologue-'+n),word('beatArt'+n))+
       '<div class="folio-leaf"><p class="section-kicker">'+h(word('prologue'))+'<span></span>'+h(word('opening'))+'</p><h1 tabindex="-1">'+h(word('beat'+n))+'</h1><p class="folio-voice">'+h(lead[n-1])+'</p>'+
       '<div class="folio-actions"><div class="folio-running"><span aria-label="'+h(n+' / 3')+'">'+[1,2,3].map(i=>'<i class="'+(n===i?'here':'')+'"></i>').join('')+'</span><b>'+n+' / 3</b></div>'+
-      primary('advance',n===3?(replay?replayReturn:word('diveForFare')):n===1?word('followSound'):word('readSeal'))+
-      '<div class="folio-small">'+(n>1?textButton('previous',word('previous')):'')+(n<3?textButton('skip-opening',replay?replayReturn:word('skip')):'')+'</div></div></div></section>';
+      primary('advance',n===3?replayReturn:n===1?word('followSound'):word('readSeal'))+
+      '<div class="folio-small">'+(n>1?textButton('previous',word('previous')):'')+(n<3?textButton('skip-opening',replayReturn):'')+'</div></div></div></section>';
   }
   function warmOpening(frame){
     if(frame>=1&&frame<=3){const img=new Image();img.src=storyAsset('prologue-'+frame);}
   }
-  function openIntro(mode='replay'){
-    move('intro',{introPage:0,introMode:mode,replayOrigin:state.screen});
+  function openIntro(){
+    move('intro',{introPage:0,replayOrigin:state.screen});
     playCue('knocks');warmOpening(2);
   }
   function leaveOpening(){
-    if(state.introMode==='replay'){move(state.replayOrigin);return;}
-    if(window.SkiesFlight?.stopCue)SkiesFlight.stopCue();
-    startFlight(1,true);
+    move(state.replayOrigin);
   }
   function advanceOpening(){
     if(state.introPage===2){leaveOpening();return;}
@@ -320,9 +343,62 @@
     const r=region(n);return '<div class="route-head">'+pic(imageUrl('regions',rkey(n)),'art')+'<div class="route-head-text"><span class="eyebrow">'+h(word('region'))+' '+String(n).padStart(2,'0')+'</span><h2>'+h(bil(r))+'</h2></div></div>';
   }
   function marksText(w) {return w ? '◆ '+(w.formations?'◆':'◇')+' '+(w.noHit?'◆':'◇') : '';}
+  function challengeMedals(record) {
+    if(!record)return '';
+    const labels=[];
+    if(record.noHit)labels.push(tw('No hit','無傷通關'));
+    if(record.formations)labels.push(tw('Formation breaker','破陣達人'));
+    return labels.map(label=>'<span class="ribbon">'+h(label)+'</span>').join('');
+  }
+  function dispatchView() {
+    const day=dispatch.localDate(), routes=dispatch.dailyRoutes(progress.wins,day);
+    if(state.dispatchDay!==day || !routes.includes(state.dispatchStage))state.dispatchStage=routes[routes.length-1];
+    state.dispatchDay=day;
+    const stageId=keyFor(state.dispatchStage);
+    const score=dispatchLog.days[day]?.[stageId];
+    const options=routes.map(n=>'<option value="'+n+'"'+(n===state.dispatchStage?' selected':'')+'>'+h(keyFor(n)+' · '+bil(stage(n).title))+'</option>').join('');
+    const routeChoice=routes.length===1?'<p><b>'+h(stageId+' · '+bil(stage(state.dispatchStage).title))+'</b></p>':
+      '<label for="dispatch-route">'+h(tw('Available routes','可挑戰的航線'))+'</label><select id="dispatch-route">'+options+'</select>';
+    const daily='<section class="dispatch-panel"><h2>'+h(tw('Daily sortie','每日試飛'))+'</h2><p>'+h(day)+' · '+h(tw('One route per region rotates daily. Cleared routes and S01 are open. Each date and route share the same pattern, starter sword and Normal difficulty.','每區每天輪替一條航線，可挑戰已通關的航線及 S01。同日同航線採固定陣勢、初始佩劍與普通難度。'))+'</p>'+
+      routeChoice+(score?'<p>'+h(tw('Best today','今日最高分'))+' <b>'+h(score.score.toLocaleString(settings.locale))+'</b></p>'+challengeMedals(score):'')+
+      '<div class="buttonbar">'+chapterButton('dispatch-launch',tw('Fly daily sortie','開始每日試飛'),'primary')+'</div></section>';
+    const unlocked=progress.wins.S48?.clear===true;
+    const best=dispatchLog.circuit;
+    const rush='<section class="dispatch-panel"><h2>'+h(tw('Guardian circuit','八境守關試煉'))+'</h2><p>'+h(unlocked?
+      tw('Face the eight regional guardians in order. Your hull resets between duels. A defeat ends the circuit.','依序迎戰八境守關者。每戰開始時恢復體力，一旦落敗便結束此次試煉。'):
+      tw('Clear S48 to face all eight regional guardians in order.','通關 S48 後，即可依序挑戰八境守關者。'))+'</p>'+
+      (unlocked?'<p>'+h(tw('Personal best','最佳紀錄'))+' · '+best.cleared+'/8 · '+h(best.score.toLocaleString(settings.locale))+'</p>'+chapterButton('circuit-launch',tw('Start guardian circuit','開始八境試煉'),'primary'):'')+'</section>';
+    return pageBlock(heading(tw('Flight challenges','飛行挑戰'),tw('Scores stay on this device. Your campaign checkpoint and inventory stay separate.','成績儲存於此裝置，與主線存檔及裝備分開記錄。'))+statusNote()+daily+rush,'dispatch-page');
+  }
+  function challengeResultView() {
+    const run=state.challengeRun, result=state.challengeScore;
+    if(!run||!result)return dispatchView();
+    const daily=run.kind==='daily', best=daily?dispatchLog.days[run.day]?.[keyFor(run.stage)]:dispatchLog.circuit;
+    const cleared=result.cleared===true;
+    const total=(run.score||0)+safeInt(result.score);
+    const headline=daily?tw('Daily sortie','每日試飛'):tw('Guardian circuit','八境守關試煉');
+    const label=daily?run.day:tw('Duel','第')+' '+(run.leg+1)+' / 8';
+    const retry=chapterButton(daily?'dispatch-retry':'circuit-launch',daily?word('retry'):tw('Restart circuit','重新挑戰八境'),'secondary');
+    const next=!daily&&cleared&&run.leg<7?chapterButton('circuit-next',tw('Face next guardian','迎戰下一名守關者'),'primary'):'';
+    const outcome=cleared?(daily?word('stageClear'):run.leg===7?tw('Eight guardians cleared','八境試煉通過'):tw('Guardian cleared','守關試煉通過')):
+      result.failureReason==='guardianEscaped'?tw('The guardian withdrew','守關者已撤離'):word('stageFailed');
+    return pageBlock(heading(headline,label+' · '+keyFor(run.stage)+' · '+bil(stage(run.stage).title))+
+      '<section class="dispatch-panel"><h2>'+h(outcome)+'</h2><p class="run-summary">'+h(word('score'))+' <strong>'+h(total.toLocaleString(settings.locale))+'</strong></p>'+
+      '<p>'+h(daily?tw('Best today','今日最高分'):tw('Personal best','最佳紀錄'))+' · '+(daily?'':best.cleared+'/8 · ')+h((best?.score||0).toLocaleString(settings.locale))+'</p>'+
+      (daily?challengeMedals({noHit:cleared&&result.marks?.noHit,formations:cleared&&result.marks?.formations}):'')+
+      '<div class="buttonbar">'+next+retry+chapterButton('challenges',tw('Flight challenges','飛行挑戰'),'pale')+'</div></section>','dispatch-page');
+  }
+  function finishChallenge(run,result) {
+    const combined=dispatch.merge(dispatchLog,read(dispatch.key));
+    dispatchLog=dispatch.finish(combined,run,result);
+    write(dispatch.key,dispatchLog);
+    // Keep only the run receipt. Renderer snapshots also contain sprites and shots.
+    const receipt={cleared:result.cleared===true,score:safeInt(result.score),marks:result.marks,failureReason:result.failureReason};
+    move('challengeResult',{challengeRun:run,challengeScore:receipt});
+  }
   function routeView() {
     const n=state.region;
-    return pageBlock(heading(word('route'),'',winCount()+' / '+stages.length+' '+word('clearedCount'))+regionPicker(n)+regionBanner(n)+statusNote()+'<div class="missions">'+stages.filter(s=>s.region===n).map(s=>{
+    return pageBlock(heading(word('route'),'',winCount()+' / '+stages.length+' '+word('clearedCount'))+'<div class="replay-entry">'+chapterButton('challenges',tw('Daily sortie & flight challenges','每日試飛與飛行挑戰'),'secondary')+'</div>'+regionPicker(n)+regionBanner(n)+statusNote()+'<div class="missions">'+stages.filter(s=>s.region===n).map(s=>{
       const w=runWin(s.id)?win(s.id):null,locked=serialLocked(s.id);
       const condition=w?word('cleared'):serialLocked(s.id)?word('clearFirst')+' '+keyFor(s.id-1):word('ready');
       return '<button type="button" class="mission '+(locked?'locked':'')+'" data-action="select-stage" data-stage="'+s.id+'" aria-label="'+h(s.stage_id+' '+bil(s.title)+' · '+condition+approachMark(s.stage_id))+'">'+pic(stageArt(s),'thumb')+'<span class="stage-info"><span class="sno">'+s.stage_id+'</span><strong>'+h(bil(s.title))+'</strong><span class="condition">'+h(condition+approachMark(s.stage_id))+(w?' <span class="markstr" aria-hidden="true">'+marksText(w)+'</span>':'')+'</span></span></button>';
@@ -355,9 +431,7 @@
   function selectStage(n) {
     if (!validStage(n))return;
     if(serialLocked(n)){state.note=word('clearFirst')+' '+keyFor(n-1)+' · '+bil(stage(n-1).title);paint(true);announce(state.note);return;}
-    const firstLaunch=n===1&&!progress.introSeen&&!winCount();
     if(window.SkiesFlight&&SkiesFlight.stopCue)SkiesFlight.stopCue();
-    if(firstLaunch){openIntro('play');return;}
     move('brief',{stage:n,region:stage(n).region,storyPage:0,storyMode:'play'});
   }
   function prepareEngine() {
@@ -366,24 +440,26 @@
     SkiesEngine.configure({campaign:data.campaign,gear:data.gear,paths:data.paths});
     engineReady=true;return true;
   }
-  function startFlight(n,illustratedHandoff=false) {
+  function startFlight(n,challenge=null) {
     if(!validStage(n))return;
-    if(serialLocked(n)){selectStage(n);return;}
+    if(!challenge&&serialLocked(n)){selectStage(n);return;}
     destroyFlight();const token=++generation,runEpoch=progress.runEpoch;
     const recovered=new Set();
     state.stage=n;state.region=stage(n).region;state.screen='flight';state.result=null;state.note='';state.modal=null;
+    syncMenuMusic();
     app.dataset.screen='flight';
     app.innerHTML='<section class="flight-view"><div class="flight-host" id="flight-host"></div></section>';
     const host=document.getElementById('flight-host');
     const handoff=document.createElement('div'),mission=stage(n);
     handoff.className='launch-handoff';handoff.setAttribute('aria-hidden','true');
-    handoff.innerHTML=pic(illustratedHandoff?storyAsset('prologue-3'):stageScene(mission),'art')+
+    handoff.innerHTML=pic(stageScene(mission),'art')+
       '<div class="launch-location"><span>'+h(mission.stage_id+' · '+bil(mission.region_title))+'</span><strong>'+
       h(bil(mission.title))+'</strong></div>';
     host.after(handoff);
     function mountFailed() {
       if(token!==generation||state.screen!=='flight')return;
-      move('brief',{stage:n,storyPage:1,storyMode:'play',note:word('flightError')});
+      if(challenge)move('challenges',{note:word('flightError')});
+      else move('brief',{stage:n,storyPage:1,storyMode:'play',note:word('flightError')});
       announce(word('flightError'));
     }
     try{
@@ -391,9 +467,11 @@
       if(settings.sound)SkiesFlight.unlockAudio?.();
       const handle=SkiesFlight.mount(host,{
         stageId:keyFor(n),stageNumber:n,locale:settings.locale,language:settings.locale,sound:settings.sound,haptics:settings.haptics,
-        scrollTerrain:settings.scrollTerrain,reducedMotion:settings.reducedMotion,reducedFlash:settings.reducedFlash,assist:settings.assist,
-        loadout:{slots:{...progress.armory.slots},practice:progress.armory.practice},
+        scrollTerrain:settings.scrollTerrain,reducedMotion:settings.reducedMotion,reducedFlash:settings.reducedFlash,assist:challenge?false:settings.assist,
+        seed:challenge?.seed,guardianOnly:challenge?.kind==='circuit',
+        loadout:challenge?null:{slots:{...progress.armory.slots},practice:progress.armory.practice},
         onGearPickup:id=>{
+          if(challenge)return false;
           const item=gearByID.get(id);
           if(!item || token!==generation || state.screen!=='flight' || progress.runEpoch!==runEpoch)return false;
           if(progress.armory.owned.includes(id) && progress.armory.slots[item.slot]===id)return false;
@@ -406,8 +484,12 @@
         },
         onLanguageChange:(locale)=>{if(token===generation&&(locale==='en'||locale==='zh-Hant'))switchLang(locale);},
         onSettingsChange:(v)=>{if(token!==generation||!v)return;const patch={};for(const k of settingFlags)if(typeof v[k]==='boolean')patch[k]=v[k];if(Object.keys(patch).length)changeSettings(patch,false);},
-        onResult:(res)=>{if(token===generation&&state.screen==='flight')finishRun(n,res||{},runEpoch,recovered);},
-        onExit:()=>{if(token===generation&&state.screen==='flight')move('routes',{region:stage(n).region});}
+        onResult:(res)=>{
+          if(token!==generation||state.screen!=='flight')return;
+          if(challenge)finishChallenge(challenge,res||{});
+          else finishRun(n,res||{},runEpoch,recovered);
+        },
+        onExit:()=>{if(token===generation&&state.screen==='flight')move(challenge?'challenges':'routes',{region:stage(n).region});}
       });
       if(token===generation&&state.screen==='flight') {
         flight=handle||null;
@@ -415,6 +497,7 @@
         mounted.then(()=>{
           if(token!==generation||state.screen!=='flight')return;
           if(!handle||handle.error||!handle.getSnapshot()?.hero){mountFailed();return;}
+          if(challenge)return;
           saveProgress(p=>{if(p.runEpoch!==runEpoch)return;p.lastStage=n;if(n===1){p.introSeen=true;p.openingDiscovered=true;}});
         },mountFailed);
         // The controls and simulation are available as soon as decoding completes.
@@ -438,6 +521,7 @@
     const routeResults=Array.isArray(res.routeResults)?res.routeResults:[];
     summary.routeResults=routeResults;
     summary.counter=res.boss?.flowCue;
+    summary.guardianEscaped=res.failureReason==='guardianEscaped';
     summary.ending=cleared && n===48 && records.validEnding(res.objective?.resolution)?res.objective.resolution:null;
     saveProgress(p=>{
       if(p.runEpoch!==runEpoch)return;
@@ -471,7 +555,7 @@
     const totals='<details class="sortie-receipt"><summary>'+h(word('score'))+' <strong>'+h(r.score.toLocaleString(settings.locale))+'</strong><span>'+h(word('marks'))+'</span></summary><div><p>'+h(word('best'))+' '+h(safeInt(w.score).toLocaleString(settings.locale))+'</p>'+
       fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
     const route=campaign.stages[s.id-1];
-    const output=r.clear?crossing(s.id):(r.reachedGuardian?(bil(r.counter||window.SkiesBosses?.brief?.(route.id)||route.guardianCounter)):bil(route.flightObjective));
+    const output=r.guardianEscaped?tw('The guardian withdrew. On your next flight, follow the gold marker when its defense holds.','守關者已撤離。下次遇到久攻不下的局面，請跟著金色標記行動。'):r.clear?crossing(s.id):(r.reachedGuardian?(bil(r.counter||window.SkiesBosses?.brief?.(route.id)||route.guardianCounter)):bil(route.flightObjective));
     const learned=r.learned?gear.practices[r.learned]:null;
     const rewardItems=(r.earned||[]).map(id=>bil(gearByID.get(id))).filter(Boolean);
     const kept=(rewardItems.length?'<p class="discipline-line" data-result-gear><b>'+h(word('addedArmory'))+'</b> · '+h(rewardItems.join(isZh()?'、':', '))+'</p>':'')+
@@ -489,7 +573,7 @@
     return '<section class="folio-layout crossed10">'+shot(r.clear?bridgeImage(s.id):stageScene(s),r.clear?bil(s.bridge.last_frame):bil(s.title),r.clear?bil(s.bridge.last_frame):bil(s.region_title))+
       '<div class="folio-leaf"><p class="section-kicker">'+h(s.stage_id)+'<span></span>'+h(word(r.clear?'stageClear':'stageFailed'))+'</p><h1 tabindex="-1">'+h(bil(s.title))+
       '</h1><p class="folio-voice">'+h(output)+'</p>'+kept+onward+'<div class="folio-actions">'+
-      (r.clear?primary('next-stage',label):primary('retry',word('retry')))+'<div class="folio-small">'+briefing+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
+      (r.clear?primary('next-stage',label):primary('retry',word('retry')))+'<div class="folio-small">'+briefing+(s.id===1?textButton('watch-opening',word('prologue')):'')+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
       (r.clear?textButton('retry',word('flyAgain')):'')+'</div>'+assistRetry+'</div>'+(r.clear?guardianBeat(s,false):'')+log+totals+'</div></section>';
   }
   function endingView(){
@@ -520,6 +604,11 @@
     const roster=data.roster||{};
     if(state.collection==='props')return dict.props;
     if(state.collection==='gear')return (data.gear.items||[]).filter(it=>state.gearFilter==='all'||it.slot===state.gearFilter);
+    const availableStage=id=>{
+      const n=Number(String(id).slice(1));
+      return validStage(n)&&(n===1||!!win(n)||!!win(n-1));
+    };
+    if(state.collection==='bosses')return (roster.bosses||[]).filter(it=>availableStage(it.stage));
     if(state.collection==='enemies'){
       const route=campaign.stages[nextContinue()-1],scene=window.SkiesEncounterCast?.scene(route.id);
       const local=new Set([scene?.lead]);
@@ -529,11 +618,12 @@
           if(id)local.add(scene?.appearance(id));
         }
       }
-      const crew=roster.regularEnemies||[];
+      const crew=(roster.regularEnemies||[]).filter(it=>local.has(it.id)||
+        (it.stage?availableStage(it.stage):(it.scheduledStages||[]).some(availableStage)));
       return [...crew.filter(it=>it.id===scene?.lead),...crew.filter(it=>it.id!==scene?.lead&&local.has(it.id)),
         ...crew.filter(it=>it.stage&&!local.has(it.id)),...crew.filter(it=>!it.stage&&!local.has(it.id))];
     }
-    return (state.collection==='folks'?roster.cast:roster.bosses)||[];
+    return roster.cast||[];
   }
   function catalogArt(it,detail) {
     if(state.collection==='props'){
@@ -571,7 +661,9 @@
   function collectionView() {
     const entries=catalogEntries(),active=entries.find(x=>x.id===state.detail);
     const categories=['folks','enemies','bosses','gear','props'],slots=['all','weapon','modifier','companion','relic'];
-    return pageBlock(heading(word('collection'),word('collectionHint'))+categoryChips(categories,state.collection,'category')+
+    const guide=state.collectionOrigin==='home';
+    const note=['enemies','bosses'].includes(state.collection)?tw('Clear routes to discover more spirits and read their tells.','沿航線通關，即可查閱更多精怪與牠們的出招動作。'):word('collectionHint');
+    return pageBlock(heading(guide?tw('Spirit Guide','精怪圖鑑'):word('collection'),note)+categoryChips(categories,state.collection,'category')+
       (state.collection==='gear'?categoryChips(slots,state.gearFilter,'slot'):'')+
       (active?catalogDetail(active):'')+'<div class="catalog">'+entries.map(it=>'<button data-action="item" data-key="'+h(it.id)+'" aria-label="'+h(bil(it))+'">'+pic(catalogArt(it,false),'art catalog-image')+'<b>'+h(bil(it))+'</b></button>').join('')+'</div>');
   }
@@ -683,7 +775,7 @@
   }
   function hasCheckpoint(){return progress.introSeen||winCount()>0||progress.runEpoch>0;}
   function startFromBeginning(){
-    if(!hasCheckpoint()){openIntro('play');return;}
+    if(!hasCheckpoint()){startFlight(1);return;}
     state.modal='restart';state.modalTrigger='new-run';paint(true);
   }
   function confirmRestart(){
@@ -692,7 +784,7 @@
       p.lastStage=1;p.introSeen=false;p.runClears=[];
     });
     state.result=null;state.stage=1;state.region=1;
-    openIntro('play');
+    startFlight(1);
   }
   function closeModal(){
     const trigger=state.modalTrigger;
@@ -703,7 +795,7 @@
     if(state.modal==='restart')return '<div class="dialog-back"><section class="dialog-box restart-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="restart-explain"><h2 id="dialog-title">'+h(word('restartTitle'))+'</h2><p id="restart-explain">'+h(word('restartExplain'))+'</p><div class="btnrow">'+button('cancel-modal','cancel','pale')+button('confirm-restart','newRun','primary')+'</div></section></div>';
     return '';
   }
-  const screens={home:homeView,intro:introBody,routes:routeView,brief:storyView,result:resultView,ending:endingView,journal:journalView,collection:collectionView,gallery:galleryView,armory:armoryView,help:howToView,privacy:privacyView,settings:settingsView};
+  const screens={home:homeView,challenges:dispatchView,challengeResult:challengeResultView,intro:introBody,routes:routeView,brief:storyView,result:resultView,ending:endingView,journal:journalView,collection:collectionView,gallery:galleryView,armory:armoryView,help:howToView,privacy:privacyView,settings:settingsView};
   function paint(retainScroll=false) {
     if(state.screen==='flight')return;
     const savedY=retainScroll ? (window.scrollY||0) : 0;
@@ -733,6 +825,8 @@
   function back() {
     if(state.modal){closeModal();return;}
     switch(state.screen){
+      case 'challengeResult':move('challenges');break;
+      case 'challenges':move('routes');break;
       case 'flight':if(flight&&flight.pause)flight.pause();break;
       case 'privacy':move('settings');break;
       case 'settings':move(state.lastHome&&screens[state.lastHome]?state.lastHome:'home');break;
@@ -745,7 +839,7 @@
         if(state.introPage>0){
           state.introPage--;paint();
           app.querySelector('.folio-leaf h1')?.focus({preventScroll:true});
-        }else move(state.introMode==='play'?'home':state.replayOrigin);
+        }else move(state.replayOrigin);
         break;
       default:move('home');
     }
@@ -762,6 +856,7 @@
     slider.setAttribute('aria-valuetext',value+'%');
     slider.parentElement.querySelector('.volume-value').textContent=value+'%';
     window.SkiesFlight?.setAudioLevels?.(settings.musicVolume/100,settings.effectsVolume/100);
+    if (key === 'musicVolume') syncMenuMusic();
     if (event.type==='change') write(SETTINGS_KEY,settings);
   }
   app.addEventListener('input',setMixerVolume);
@@ -780,10 +875,34 @@
       case 'settings':openSettings();break;
       case 'back-settings':back();break;
       case 'privacy-back':move('settings');break;
-      case 'continue':if(journeyComplete()){openEnding(null,'home');}else{selectStage(nextContinue());}break;
+      case 'continue':
+        if(journeyComplete())openEnding(null,'home');
+        else if(!hasCheckpoint()||(!progress.introSeen&&winCount()===0))startFlight(1);
+        else selectStage(nextContinue());
+        break;
       case 'new-run':startFromBeginning();break;
       case 'confirm-restart':if(state.modal==='restart')confirmRestart();break;
       case 'routes':move('routes',{region:state.screen==='result'?stage(state.stage).region:stage(nextContinue()).region});break;
+      case 'challenges':move('challenges');break;
+      case 'dispatch-launch':
+      case 'dispatch-retry':{
+        const retry=action==='dispatch-retry';
+        if(retry?state.screen!=='challengeResult'||state.challengeRun?.kind!=='daily':state.screen!=='challenges')break;
+        const today=dispatch.localDate(), day=retry?state.challengeRun.day:state.dispatchDay;
+        const stageNumber=retry?state.challengeRun.stage:state.dispatchStage;
+        if(day!==today||!dispatch.dailyRoutes(progress.wins,today).includes(stageNumber)){move('challenges');break;}
+        startFlight(stageNumber,dispatch.daily(today,stageNumber));break;
+      }
+      case 'circuit-launch':{
+        if(!['challenges','challengeResult'].includes(state.screen)||!win(48)?.clear)break;
+        const run=dispatch.circuitLeg();startFlight(run.stage,run);break;
+      }
+      case 'circuit-next':{
+        const previous=state.challengeRun;
+        if(state.screen!=='challengeResult'||previous?.kind!=='circuit'||!state.challengeScore?.cleared||previous.leg>=7)break;
+        const run=dispatch.circuitLeg(previous.leg+1,previous.score+state.challengeScore.score);
+        startFlight(run.stage,run);break;
+      }
       case 'region':if(r>=1&&r<=regionCount)move('routes',{region:r});break;
       case 'select-stage':selectStage(n);break;
       case 'retry-assist':
@@ -793,7 +912,7 @@
         break;
       case 'start-stage':case 'retry':startFlight(state.stage);break;
       case 'skip-opening':leaveOpening();break;
-      case 'watch-opening':openIntro('replay');break;
+      case 'watch-opening':openIntro();break;
       case 'advance':advance();break;
       case 'previous':back();break;
       case 'next-stage':case 'next-briefing':{
@@ -842,7 +961,18 @@
       if(choices.length&&((e.shiftKey&&i<=0)||(!e.shiftKey&&i===choices.length-1))){e.preventDefault();choices[e.shiftKey?choices.length-1:0].focus();}
     }
   });
+  app.addEventListener('change',event=>{
+    if(state.screen!=='challenges'||event.target.id!=='dispatch-route')return;
+    state.dispatchStage=Number(event.target.value);paint(true);
+    app.querySelector('#dispatch-route')?.focus({preventScroll:true});
+  });
   window.addEventListener('storage',e=>{
+    if(e.key===dispatch.key){
+      const fromDisk=dispatch.merge(null,read(dispatch.key));
+      dispatchLog=dispatch.merge(dispatchLog,fromDisk);
+      if(JSON.stringify(dispatchLog)!==JSON.stringify(fromDisk))write(dispatch.key,dispatchLog);
+      if(state.screen==='challenges'||state.screen==='challengeResult')paint(true);
+    }
     if(e.key===PROGRESS_KEY){
       const stored=cleanProgress(read(PROGRESS_KEY));
       const merged=mergeProgress(progress,stored);
@@ -861,9 +991,10 @@
     if(e.key===SETTINGS_KEY){settings=readSettings();applySettings();if(flight&&flight.setLocale)flight.setLocale(settings.locale);if(flight&&flight.setSettings)flight.setSettings(settings);if(state.screen!=='flight')paint(true);}
   });
   function inactive(){if(flight&&typeof flight.pause==='function')flight.pause();if(window.SkiesFlight&&SkiesFlight.stopCue)SkiesFlight.stopCue();}
-  window.addEventListener('skies:lifecycle',e=>{if(e.detail?.active===false)inactive();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive();});
-  window.addEventListener('pagehide',inactive);
+  window.addEventListener('skies:lifecycle',e=>{nativeActive=e.detail?.active!==false;if(!nativeActive)inactive();syncMenuMusic();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)inactive();syncMenuMusic();});
+  window.addEventListener('pagehide',()=>{inactive();window.SkiesMenuScore?.set(false,false);});
+  window.addEventListener('pageshow',syncMenuMusic);
   applySettings();
   if(!dict||!stages.length||!regionData.length){
     app.dataset.screen='error';app.innerHTML='<div class="boot-screen"><h1>Jade Crown</h1><p>'+h(word('failLoad')||'The local game data could not be loaded.')+'</p><button class="btn" id="reload-local">'+h(word('reload')||'Reload')+'</button></div>';

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "M00_lanterns_at_the_ferry.m4a",
+    "LUFS": "-20.01",
+    "truePeakDB": "-4.76",
+    "bytes": 833455
+  },
+  {
+    "file": "R08_guardian.m4a",
+    "LUFS": "-18.01",
+    "truePeakDB": "-1.89",
+    "bytes": 1513637
+  },
+  {
+    "file": "cue_falling_seal.wav",
+    "LUFS": "-20.02",
+    "truePeakDB": "-8.00",
+    "bytes": 333990
+  }
+]

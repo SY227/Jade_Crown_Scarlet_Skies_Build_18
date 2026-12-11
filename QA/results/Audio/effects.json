@@ -1,0 +1,252 @@
+{
+  "part": "effects",
+  "elapsed_s": 8.563,
+  "requests": 34,
+  "missing": [],
+  "result": {
+    "sampleRate": 44100,
+    "events": [
+      "lacquerTap1",
+      "lacquerTap2",
+      "lacquerTap3",
+      "lacquerFall1",
+      "lacquerFall2",
+      "lacquerFall3",
+      "bronzeTap1",
+      "bronzeTap2",
+      "bronzeTap3",
+      "bronzeFall1",
+      "bronzeFall2",
+      "bronzeFall3",
+      "silkTap1",
+      "silkTap2",
+      "silkTap3",
+      "silkFall1",
+      "silkFall2",
+      "silkFall3",
+      "bronzeTap1",
+      "skinBeat",
+      "skinBeat",
+      "skinBeat",
+      "skinBeat",
+      "skinBeat",
+      "skinBeat",
+      "gearClasp",
+      "wardLift",
+      "wardBreak",
+      "featherLift",
+      "bow",
+      "bow",
+      "skinBeat"
+    ],
+    "armor": "bronzeTap1",
+    "guardBeats": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "campaignRests": [
+      {
+        "stage": "S14",
+        "guardian": "B26",
+        "tool": "binding",
+        "source": "restBeat",
+        "receipts": [
+          {
+            "count": 1,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 2,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 3,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 4,
+            "projectiles": 0,
+            "drum": 0
+          },
+          {
+            "count": 5,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 6,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 7,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 8,
+            "projectiles": 0,
+            "drum": 0
+          }
+        ]
+      },
+      {
+        "stage": "S15",
+        "guardian": "B05",
+        "tool": "drumRim",
+        "source": "restBeat",
+        "receipts": [
+          {
+            "count": 1,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 2,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 3,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 4,
+            "projectiles": 0,
+            "drum": 0
+          },
+          {
+            "count": 5,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 6,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 7,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 8,
+            "projectiles": 0,
+            "drum": 0
+          }
+        ]
+      },
+      {
+        "stage": "S17",
+        "guardian": "B28",
+        "tool": "binding",
+        "source": "restBeat",
+        "receipts": [
+          {
+            "count": 1,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 2,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 3,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 4,
+            "projectiles": 0,
+            "drum": 0
+          },
+          {
+            "count": 5,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 6,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 7,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 8,
+            "projectiles": 0,
+            "drum": 0
+          }
+        ]
+      },
+      {
+        "stage": "S44",
+        "guardian": "B46",
+        "tool": "binding",
+        "source": "restBeat",
+        "receipts": [
+          {
+            "count": 1,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 2,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 3,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 4,
+            "projectiles": 0,
+            "drum": 0
+          },
+          {
+            "count": 5,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 6,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 7,
+            "projectiles": 3,
+            "drum": 1
+          },
+          {
+            "count": 8,
+            "projectiles": 0,
+            "drum": 0
+          }
+        ]
+      }
+    ],
+    "phoneBusPeakDB": -5.21,
+    "mutedPeak": 0,
+    "voiceCap": 5,
+    "priorityBeatSurvived": true
+  }
+}

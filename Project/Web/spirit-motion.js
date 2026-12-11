@@ -25,7 +25,7 @@
   for (const [family, ids] of Object.entries(families)) {
     for (const id of ids.split(' ')) {
       sprites.set(id, {
-        url:'assets/spirit-motion/'+id+'.png', family,
+        url:'assets/spirit-motion/'+id+'.webp', family,
         // Redrawn actors use square, pre-registered key art.
         scale:(registeredSquare.has(id)?1:(tallPaintings[id]||1)) / artFraction
       });

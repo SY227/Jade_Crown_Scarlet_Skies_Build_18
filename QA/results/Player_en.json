@@ -1,0 +1,42 @@
+{
+  "locale": "en",
+  "viewport": [
+    390,
+    844
+  ],
+  "desktopHost": "WebKitGTK 4.1 with production JS bridge and test storage transport",
+  "checks": {
+    "primaryDirectToS01": true,
+    "flightReadyFromTitleTapSeconds": 2.67,
+    "initialGoal": "Drag to steer your sword",
+    "steeringMovement": 40,
+    "steerFromTitleTapSeconds": 5.33,
+    "nextGoal": "Fly over the falling ferry ticket",
+    "pauseResume": true,
+    "optionalPrologue": [
+      "Seven knocks",
+      "The seventh ticket",
+      "Over the rail"
+    ],
+    "homeNavigation": [
+      "settings",
+      "routes",
+      "armory",
+      "gallery"
+    ],
+    "legacySaveLaunchStages": [
+      7,
+      48
+    ]
+  },
+  "bundledRequests": 210,
+  "externalRequests": [],
+  "missing": [],
+  "jsFaults": [],
+  "sha256": {
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "index.html": "21c22239a5814d5beece0464fe95d6382d4829ac92539d0821cd4d54df7722fd"
+  }
+}

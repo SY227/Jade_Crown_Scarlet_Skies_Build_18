@@ -1,0 +1,47 @@
+{
+  "scope": "XCTest JavaScript in WebKitGTK with the shipping host bootstrap and simulated native storage. Actual XCTest, signing, and device QA must be verified on macOS and iPhone.",
+  "checks": [
+    {
+      "case": "privacyPage",
+      "locale": "en",
+      "expected": "true/true/settings",
+      "actual": "true/true/settings",
+      "scriptSHA256": "479eec063faf6ddf5919574f88bc58888d3268186535afae7adc0a7b077d0cb9",
+      "passed": true
+    },
+    {
+      "case": "outcome",
+      "locale": "en",
+      "expected": "en/3/playing/S01",
+      "actual": "en/3/playing/S01",
+      "scriptSHA256": "be27c3f0d7cadf089aca9be12443ed6da0c7bb05eb568922e3eb96b236d51813",
+      "passed": true
+    },
+    {
+      "case": "outcome",
+      "locale": "zh-Hant",
+      "expected": "zh-Hant/3/playing/S01",
+      "actual": "zh-Hant/3/playing/S01",
+      "scriptSHA256": "be27c3f0d7cadf089aca9be12443ed6da0c7bb05eb568922e3eb96b236d51813",
+      "passed": true
+    },
+    {
+      "case": "endingReplay",
+      "locale": "en",
+      "expected": "A place left empty/留下的空位/zh-Hant",
+      "actual": "A place left empty/留下的空位/zh-Hant",
+      "scriptSHA256": "92ef5e0b9522b003d9a023da40e44175513f810338ec2841ce6796a49aa6594c",
+      "passed": true
+    },
+    {
+      "case": "firstSign",
+      "locale": "zh-Hant",
+      "expected": "S01/zh-Hant/1",
+      "actual": "S01/zh-Hant/1",
+      "scriptSHA256": "d73837b0ce704169c10559932e302d24e866b7474665ad04dedc44e2b7fef3e5",
+      "passed": true
+    }
+  ],
+  "resourcesMissing": [],
+  "jsErrors": []
+}

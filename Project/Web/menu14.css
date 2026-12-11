@@ -80,3 +80,11 @@ html:lang(zh-Hant) .harbor-title .tide-name {font-size:clamp(40px,10vw,70px);}
  .harbor-tab .tab-full {display:none;}
  .harbor-tab .tab-compact {display:inline;}
 }
+
+@media (min-aspect-ratio:11/10) {
+  .harbor-title .tide-night{
+    background:linear-gradient(90deg,#10242b 0%,#10242bf5 26%,#10242bcc 39%,#10242b40 55%,transparent 68%);
+  }
+  .harbor-actions{background:linear-gradient(90deg,#10242bf5,#10242be6 88%,#10242bcc);border-radius:5px;padding:3px 6px;}
+  .harbor-start:disabled,.harbor-start small{color:#eee5d6;}
+}

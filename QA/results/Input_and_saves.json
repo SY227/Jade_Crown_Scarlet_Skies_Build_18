@@ -1,0 +1,2450 @@
+{
+  "scope": "WebKitGTK display in Xorg with genuine XTest input and explicitly identified synthetic touch cancellation, save corruption and native lifecycle fixtures. Desktop timing only. OS keyboard Back uses Escape.",
+  "sourceSHA256": {
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "gear.js": "b5d7539aade9ec5bf9b7f4c1e9c3676cf2b2fb8cc059a00d1b48b268f2779869",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "index.html": "21c22239a5814d5beece0464fe95d6382d4829ac92539d0821cd4d54df7722fd",
+    "battle-score.js": "819604315f3a67ee5f88d1f7a930950aa91988c7a57fde2f49a637142ab1a42a",
+    "bosses.js": "3cbd310f208c7e3b2bb1733d7d353c2a126f5d885b181d27d206bbda53cc8187",
+    "dispatch.js": "5fd3d73448bc5b7a65ff82d918db7cf421eb16055066a41a4a6ad8db127185a6",
+    "flight-foley-bank.js": "d4c4b0f86c7c45b54296aa1848a31f0caf6c6b7ee1eda0abb1e1485185f47451",
+    "flight-impact.js": "0d345570243be4d1d945f2b7f365760de4c04b1c458c345b769db50b92e992b1",
+    "flight-sound.js": "b1a50c681059eca3c6594c971b10aad4b5ed9c6a1cd522ec6ed3d429c4406ba4",
+    "flyover.js": "6d4f6afe424c19a189fd588c24c80c082f499d3ae618df3baa9d1d22c27289f8",
+    "guardian-motion.js": "691ba1803800b8d6b104db538a249dd74698f6abcdf75a4cb65bea91a4d1e9bc",
+    "journey-record.js": "6a785e35a002dd8d03ebce586171027f087448904f70be560389154398d86420",
+    "locales.js": "75a19e91b425d04d9e94810e12cf4c3a0efc2b9aecfaae502806b11c666597d1",
+    "spirit-motion.js": "22bdcc9b0c58b5a61587566c6579fa32ea7516fca5ff6e7d9a62524996b987d3",
+    "court.css": "2c73fcfd580b868bbad406a786298399823a95eae0234142b3927cb72bead7b8",
+    "dispatch.css": "196db38a9c49b049947ae72a40052ed0a87cff4b56997cb657cab24bc90d6285",
+    "flight.css": "88d502abae945843cd6f2ce06362f61e26e3badc681655e6825d9cdac65af96f",
+    "menu14.css": "b368feca383894bb93b0e7b66141b8b449fd6d63de6122df469018548b607add",
+    "storybook.css": "2514b9eef9d185f4c1321a7e2fd3cc6e245449ef92b57e3099c0c9508b723e3c",
+    "ui.css": "fe846facc6851e5606e007d2d989e797dcdb9938aaca48c4fcb455d1924b74ce",
+    "data/assets.js": "e46081d8a11a29fc44a2a57ea0c21fc5fd588c19b84c2b9f5c2576f4f00a5469",
+    "data/battle-score16.js": "7c91337dba260ca0f59f9bc77dcd9e52b3991a76becbdc7a92c96c6de55a702c",
+    "data/cast10.js": "dd8b6365dde4a0bc9d5f8aebaaa0f8051e3ad3a6d2bf8550f110beb056e26f5d",
+    "data/content.js": "6957e8665f665418a93bbc7c788c6619d8c5b1369156d07bc57e3f679d138df3",
+    "data/encounters18.js": "a924aea0c82530194c077410850da14728355e3e47a7ebb064183ea5b2a97661",
+    "data/guardian-atlas13.js": "5df295ee2d36ccef376544dbc142d282c70b7b64407fdd848c6ed98b60f63242",
+    "data/quest10.js": "973f13b071a9518bb71870b0b604e70a6b50815e2f4c0a3732ab05857581fb4c",
+    "data/route-actions17.js": "496e87b61183f6ad72a60a8086985d3441e495a2a11fef6acdb2971f76438e29",
+    "data/routes10.js": "3ef4880d5b9c7178fa79760c2fdb04c9b3e7cb9028d37612fc05cb30ca149308"
+  },
+  "failures": [],
+  "missingResources": [],
+  "suites": {
+    "saveRecovery": [
+      {
+        "case": "bad-json",
+        "open": "home",
+        "locale": "en",
+        "events": {
+          "counts": {},
+          "actions": {},
+          "screens": {},
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "wrong-root",
+        "open": "home",
+        "locale": "en",
+        "events": {
+          "counts": {},
+          "actions": {},
+          "screens": {},
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "legacy-partial",
+        "open": "home",
+        "locale": "en",
+        "events": {
+          "counts": {},
+          "actions": {},
+          "screens": {},
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "typed-junk",
+        "open": "home",
+        "locale": "en",
+        "volumeBounds": [],
+        "events": {
+          "counts": {
+            "pointermove:trusted": 2,
+            "pointerdown:trusted": 1,
+            "pointerup:trusted": 1,
+            "click:trusted": 1
+          },
+          "actions": {
+            "settings": 1
+          },
+          "screens": {
+            "settings": 1
+          },
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "oversized-epoch",
+        "open": "home",
+        "locale": "en",
+        "restartScreen": "flight",
+        "storedEpoch": 1797030802633,
+        "storedClears": [],
+        "retainedWins": [
+          "S01"
+        ],
+        "epochUsable": true,
+        "afterOldCopy": [],
+        "oldCopyResurrectedStage1": false,
+        "events": {
+          "counts": {
+            "pointermove:trusted": 2,
+            "pointerdown:trusted": 2,
+            "pointerup:trusted": 2,
+            "click:trusted": 2
+          },
+          "actions": {
+            "new-run": 1,
+            "confirm-restart": 1
+          },
+          "screens": {
+            "home": 1,
+            "flight": 1
+          },
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "safe-integer-edge",
+        "open": "home",
+        "locale": "zh-Hant",
+        "restartScreen": "flight",
+        "storedEpoch": 1797030806716,
+        "storedClears": [],
+        "retainedWins": [
+          "S01"
+        ],
+        "epochUsable": true,
+        "events": {
+          "counts": {
+            "pointermove:trusted": 2,
+            "pointerdown:trusted": 2,
+            "pointerup:trusted": 2,
+            "click:trusted": 2
+          },
+          "actions": {
+            "new-run": 1,
+            "confirm-restart": 1
+          },
+          "screens": {
+            "home": 1,
+            "flight": 1
+          },
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "sparse-future",
+        "open": "home",
+        "locale": "en",
+        "events": {
+          "counts": {},
+          "actions": {},
+          "screens": {},
+          "crashes": [],
+          "errors": []
+        }
+      },
+      {
+        "case": "two-window-route-merge",
+        "persistedRouteMask": 3,
+        "expected": 3,
+        "afterRelaunch": "home"
+      }
+    ],
+    "controlEdges": {
+      "tabCycles": 25,
+      "outsideModalTaps": 11,
+      "tabStayedInDialog": true,
+      "outsideTapKeptDialog": true,
+      "clearAfterCancelAndTwelveBacks": [
+        "S01"
+      ],
+      "volumeEndpoints": [
+        {
+          "control": "musicVolume",
+          "target": 0,
+          "visible": 0,
+          "persisted": 0
+        },
+        {
+          "control": "musicVolume",
+          "target": 100,
+          "visible": 100,
+          "persisted": 100
+        },
+        {
+          "control": "effectsVolume",
+          "target": 0,
+          "visible": 0,
+          "persisted": 0
+        },
+        {
+          "control": "effectsVolume",
+          "target": 100,
+          "visible": 100,
+          "persisted": 100
+        }
+      ],
+      "disabledStage": {
+        "id": "3",
+        "x": 103.5,
+        "y": 515.140625
+      },
+      "afterDisabledBurst": "routes",
+      "events": {
+        "counts": {
+          "pointermove:trusted": 17,
+          "pointerdown:trusted": 23,
+          "pointerup:trusted": 22,
+          "click:trusted": 22,
+          "keydown:trusted": 41,
+          "input:trusted": 8,
+          "wheel:trusted": 4
+        },
+        "actions": {
+          "new-run": 1,
+          "settings": 1,
+          "back-settings": 1,
+          "routes": 1,
+          "select-stage": 3
+        },
+        "screens": {
+          "home": 14,
+          "settings": 1,
+          "routes": 4
+        },
+        "crashes": [],
+        "errors": []
+      }
+    },
+    "menu-4471": {
+      "iterations": 100,
+      "trace": [
+        [
+          0,
+          "home",
+          "settings×1",
+          "home"
+        ],
+        [
+          1,
+          "settings",
+          "setting-reducedMotion×1",
+          "settings"
+        ],
+        [
+          2,
+          "settings",
+          "scroll",
+          "settings"
+        ],
+        [
+          3,
+          "settings",
+          "home×1",
+          "home"
+        ],
+        [
+          4,
+          "home",
+          "gallery×1",
+          "home"
+        ],
+        [
+          5,
+          "gallery",
+          "blind-tap×9",
+          "gallery"
+        ],
+        [
+          6,
+          "gallery",
+          "blind-tap×9",
+          "gallery"
+        ],
+        [
+          7,
+          "gallery",
+          "blind-tap×2",
+          "gallery"
+        ],
+        [
+          8,
+          "gallery",
+          "language×5",
+          "gallery"
+        ],
+        [
+          9,
+          "gallery",
+          "settings×1",
+          "gallery"
+        ],
+        [
+          10,
+          "gallery",
+          "scroll",
+          "gallery"
+        ],
+        [
+          11,
+          "gallery",
+          "close-art×5",
+          "gallery"
+        ],
+        [
+          12,
+          "gallery",
+          "home×5",
+          "gallery"
+        ],
+        [
+          13,
+          "gallery",
+          "close-art×2",
+          "gallery"
+        ],
+        [
+          14,
+          "gallery",
+          "escape×1",
+          "gallery"
+        ],
+        [
+          15,
+          "gallery",
+          "settings×1",
+          "settings"
+        ],
+        [
+          16,
+          "settings",
+          "blind-tap×1",
+          "settings"
+        ],
+        [
+          17,
+          "settings",
+          "scroll",
+          "settings"
+        ],
+        [
+          18,
+          "settings",
+          "blind-tap×2",
+          "home"
+        ],
+        [
+          19,
+          "home",
+          "how-to×1",
+          "home"
+        ],
+        [
+          20,
+          "home",
+          "armory×1",
+          "settings"
+        ],
+        [
+          21,
+          "settings",
+          "blind-tap×9",
+          "settings"
+        ],
+        [
+          22,
+          "settings",
+          "back-settings×1",
+          "settings"
+        ],
+        [
+          23,
+          "settings",
+          "blind-tap×2",
+          "settings"
+        ],
+        [
+          24,
+          "settings",
+          "new-run×1",
+          "settings"
+        ],
+        [
+          25,
+          "settings",
+          "musicVolume×2",
+          "settings"
+        ],
+        [
+          26,
+          "settings",
+          "settings×1",
+          "settings"
+        ],
+        [
+          27,
+          "settings",
+          "blind-tap×1",
+          "settings"
+        ],
+        [
+          28,
+          "settings",
+          "setting-sound×1",
+          "settings"
+        ],
+        [
+          29,
+          "settings",
+          "setting-assist×1",
+          "settings"
+        ],
+        [
+          30,
+          "settings",
+          "effectsVolume×1",
+          "settings"
+        ],
+        [
+          31,
+          "settings",
+          "setting-reducedFlash×2",
+          "settings"
+        ],
+        [
+          32,
+          "settings",
+          "blind-tap×3",
+          "settings"
+        ],
+        [
+          33,
+          "settings",
+          "setting-scrollTerrain×1",
+          "settings"
+        ],
+        [
+          34,
+          "settings",
+          "setting-haptics×1",
+          "settings"
+        ],
+        [
+          35,
+          "settings",
+          "escape×2",
+          "home"
+        ],
+        [
+          36,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          37,
+          "home",
+          "journal×2",
+          "home"
+        ],
+        [
+          38,
+          "journal",
+          "settings×2",
+          "journal"
+        ],
+        [
+          39,
+          "journal",
+          "journal-region×5",
+          "settings"
+        ],
+        [
+          40,
+          "settings",
+          "blind-tap×3",
+          "settings"
+        ],
+        [
+          41,
+          "settings",
+          "privacy-link×2",
+          "settings"
+        ],
+        [
+          42,
+          "settings",
+          "blind-tap×1",
+          "settings"
+        ],
+        [
+          43,
+          "settings",
+          "setting-scrollTerrain×5",
+          "settings"
+        ],
+        [
+          44,
+          "settings",
+          "language×5",
+          "settings"
+        ],
+        [
+          45,
+          "settings",
+          "escape×2",
+          "journal"
+        ],
+        [
+          46,
+          "home",
+          "watch-opening×1",
+          "home"
+        ],
+        [
+          47,
+          "home",
+          "spirit-guide×5",
+          "home"
+        ],
+        [
+          48,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          49,
+          "home",
+          "spirit-guide×1",
+          "home"
+        ],
+        [
+          50,
+          "settings",
+          "settings×1",
+          "settings"
+        ],
+        [
+          51,
+          "settings",
+          "setting-assist×1",
+          "settings"
+        ],
+        [
+          52,
+          "settings",
+          "setting-sound×2",
+          "settings"
+        ],
+        [
+          53,
+          "settings",
+          "setting-reducedFlash×1",
+          "settings"
+        ],
+        [
+          54,
+          "settings",
+          "escape×6",
+          "home"
+        ],
+        [
+          55,
+          "home",
+          "continue×1",
+          "home"
+        ],
+        [
+          56,
+          "home",
+          "blind-tap×3",
+          "home"
+        ],
+        [
+          57,
+          "home",
+          "language×1",
+          "home"
+        ],
+        [
+          58,
+          "home",
+          "blind-tap×1",
+          "home"
+        ],
+        [
+          59,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          60,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          61,
+          "flight",
+          "flight-terrain×1",
+          "flight"
+        ],
+        [
+          62,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          63,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          64,
+          "flight",
+          "flight-language×1",
+          "flight"
+        ],
+        [
+          65,
+          "flight",
+          "flight-inspect-modifier×2",
+          "flight"
+        ],
+        [
+          66,
+          "flight",
+          "blind-tap×2",
+          "flight"
+        ],
+        [
+          67,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          68,
+          "flight",
+          "escape×6",
+          "flight"
+        ],
+        [
+          69,
+          "flight",
+          "escape×6",
+          "flight"
+        ],
+        [
+          70,
+          "flight",
+          "flight-pause×1",
+          "flight"
+        ],
+        [
+          71,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          72,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          73,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          74,
+          "flight",
+          "blind-tap×9",
+          "flight"
+        ],
+        [
+          75,
+          "flight",
+          "blind-tap×2",
+          "flight"
+        ],
+        [
+          76,
+          "flight",
+          "flight-inspect-weapon×1",
+          "flight"
+        ],
+        [
+          77,
+          "flight",
+          "flight-sound×5",
+          "flight"
+        ],
+        [
+          78,
+          "flight",
+          "flight-flash×1",
+          "flight"
+        ],
+        [
+          79,
+          "flight",
+          "flight-motion×1",
+          "flight"
+        ],
+        [
+          80,
+          "flight",
+          "flight-resume×5",
+          "flight"
+        ],
+        [
+          81,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          82,
+          "flight",
+          "flight-inspect-weapon×5",
+          "flight"
+        ],
+        [
+          83,
+          "flight",
+          "flight-inspect-weapon×1",
+          "flight"
+        ],
+        [
+          84,
+          "flight",
+          "flight-inspect-relic×5",
+          "flight"
+        ],
+        [
+          85,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          86,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          87,
+          "flight",
+          "flight-inspect-relic×2",
+          "flight"
+        ],
+        [
+          88,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          89,
+          "flight",
+          "escape×6",
+          "flight"
+        ],
+        [
+          91,
+          "flight",
+          "escape×1",
+          "flight"
+        ],
+        [
+          92,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          93,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          94,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          95,
+          "flight",
+          "flight-inspect-weapon×2",
+          "flight"
+        ],
+        [
+          96,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          97,
+          "flight",
+          "flight-inspect-weapon×1",
+          "flight"
+        ],
+        [
+          98,
+          "flight",
+          "flight-inspect-companion×2",
+          "flight"
+        ],
+        [
+          99,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ]
+      ],
+      "receipts": {
+        "counts": {
+          "pointermove:trusted": 81,
+          "pointerdown:trusted": 175,
+          "pointerup:trusted": 175,
+          "click:trusted": 165,
+          "wheel:trusted": 7,
+          "keydown:trusted": 40,
+          "input:trusted": 1,
+          "lostpointercapture:trusted": 7
+        },
+        "actions": {
+          "settings": 8,
+          "setting-reducedMotion": 1,
+          "home": 2,
+          "gallery": 1,
+          "open-art": 1,
+          "language": 7,
+          "setting-sound": 1,
+          "setting-assist": 2,
+          "setting-scrollTerrain": 1,
+          "journal": 1,
+          "continue": 1,
+          "flight-terrain": 1,
+          "flight-language": 1,
+          "flight-flash": 3,
+          "flight-sound": 5,
+          "flight-motion": 1,
+          "flight-resume": 2,
+          "flight-inspect-weapon": 2
+        },
+        "screens": {
+          "settings": 13,
+          "home": 14,
+          "gallery": 8,
+          "journal": 2,
+          "flight": 1
+        },
+        "crashes": [],
+        "errors": []
+      },
+      "final": {
+        "screen": "flight",
+        "mode": "paused",
+        "stage": "S01",
+        "hero": [
+          195,
+          582
+        ],
+        "time": 2.066666666666664,
+        "canvas": 1,
+        "lang": "en",
+        "modal": false,
+        "width": 390,
+        "height": 844,
+        "scroll": 390
+      }
+    },
+    "menu-30761": {
+      "iterations": 100,
+      "trace": [
+        [
+          0,
+          "home",
+          "blind-tap×3",
+          "home"
+        ],
+        [
+          1,
+          "home",
+          "continue×1",
+          "home"
+        ],
+        [
+          2,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          3,
+          "flight",
+          "escape×1",
+          "flight"
+        ],
+        [
+          4,
+          "flight",
+          "flight-inspect-weapon×5",
+          "flight"
+        ],
+        [
+          5,
+          "flight",
+          "flight-inspect-companion×5",
+          "flight"
+        ],
+        [
+          6,
+          "flight",
+          "flight-pause×2",
+          "flight"
+        ],
+        [
+          7,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          8,
+          "flight",
+          "flight-resume×5",
+          "flight"
+        ],
+        [
+          9,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          10,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          11,
+          "flight",
+          "flight-flash×1",
+          "flight"
+        ],
+        [
+          12,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          13,
+          "flight",
+          "flight-language×1",
+          "flight"
+        ],
+        [
+          14,
+          "flight",
+          "flight-exit×5",
+          "flight"
+        ],
+        [
+          15,
+          "flight",
+          "flight-exit×5",
+          "flight"
+        ],
+        [
+          16,
+          "routes",
+          "scroll",
+          "routes"
+        ],
+        [
+          17,
+          "routes",
+          "select-stage×1",
+          "routes"
+        ],
+        [
+          18,
+          "routes",
+          "region×1",
+          "routes"
+        ],
+        [
+          19,
+          "routes",
+          "escape×6",
+          "home"
+        ],
+        [
+          20,
+          "home",
+          "gallery×5",
+          "home"
+        ],
+        [
+          21,
+          "home",
+          "blind-tap×2",
+          "home"
+        ],
+        [
+          22,
+          "home",
+          "blind-tap×1",
+          "home"
+        ],
+        [
+          23,
+          "gallery",
+          "open-art×2",
+          "gallery"
+        ],
+        [
+          24,
+          "gallery",
+          "escape×2",
+          "home"
+        ],
+        [
+          25,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          26,
+          "home",
+          "escape×1",
+          "home"
+        ],
+        [
+          27,
+          "home",
+          "escape×6",
+          "home"
+        ],
+        [
+          28,
+          "home",
+          "routes×1",
+          "home"
+        ],
+        [
+          29,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          30,
+          "home",
+          "blind-tap×9",
+          "home"
+        ],
+        [
+          31,
+          "home",
+          "escape×2",
+          "routes"
+        ],
+        [
+          32,
+          "routes",
+          "blind-tap×3",
+          "home"
+        ],
+        [
+          33,
+          "home",
+          "blind-tap×1",
+          "brief"
+        ],
+        [
+          34,
+          "brief",
+          "start-stage×5",
+          "brief"
+        ],
+        [
+          35,
+          "brief",
+          "settings×5",
+          "brief"
+        ],
+        [
+          36,
+          "brief",
+          "home×1",
+          "brief"
+        ],
+        [
+          37,
+          "brief",
+          "language×1",
+          "brief"
+        ],
+        [
+          38,
+          "brief",
+          "settings×2",
+          "brief"
+        ],
+        [
+          39,
+          "settings",
+          "setting-assist×5",
+          "settings"
+        ],
+        [
+          40,
+          "settings",
+          "setting-haptics×1",
+          "settings"
+        ],
+        [
+          41,
+          "settings",
+          "settings×1",
+          "settings"
+        ],
+        [
+          42,
+          "settings",
+          "escape×6",
+          "brief"
+        ],
+        [
+          43,
+          "brief",
+          "start-stage×2",
+          "routes"
+        ],
+        [
+          44,
+          "routes",
+          "escape×6",
+          "home"
+        ],
+        [
+          45,
+          "home",
+          "spirit-guide×1",
+          "home"
+        ],
+        [
+          46,
+          "home",
+          "settings×1",
+          "home"
+        ],
+        [
+          47,
+          "home",
+          "armory×5",
+          "home"
+        ],
+        [
+          48,
+          "settings",
+          "blind-tap×9",
+          "home"
+        ],
+        [
+          49,
+          "home",
+          "continue×1",
+          "home"
+        ],
+        [
+          50,
+          "home",
+          "language×1",
+          "collection"
+        ],
+        [
+          51,
+          "collection",
+          "item×1",
+          "privacy"
+        ],
+        [
+          52,
+          "privacy",
+          "privacy-back×1",
+          "privacy"
+        ],
+        [
+          53,
+          "privacy",
+          "settings×1",
+          "privacy"
+        ],
+        [
+          54,
+          "privacy",
+          "language×1",
+          "privacy"
+        ],
+        [
+          55,
+          "privacy",
+          "escape×1",
+          "privacy"
+        ],
+        [
+          56,
+          "privacy",
+          "privacy-back×1",
+          "privacy"
+        ],
+        [
+          57,
+          "privacy",
+          "blind-tap×9",
+          "privacy"
+        ],
+        [
+          58,
+          "privacy",
+          "blind-tap×3",
+          "settings"
+        ],
+        [
+          59,
+          "settings",
+          "back-settings×2",
+          "settings"
+        ],
+        [
+          60,
+          "settings",
+          "scroll",
+          "settings"
+        ],
+        [
+          61,
+          "settings",
+          "escape×2",
+          "collection"
+        ],
+        [
+          62,
+          "collection",
+          "blind-tap×9",
+          "home"
+        ],
+        [
+          63,
+          "home",
+          "new-run×5",
+          "home"
+        ],
+        [
+          64,
+          "home",
+          "how-to×2",
+          "home"
+        ],
+        [
+          65,
+          "home",
+          "journal×2",
+          "home"
+        ],
+        [
+          66,
+          "collection",
+          "home×1",
+          "collection"
+        ],
+        [
+          67,
+          "collection",
+          "blind-tap×9",
+          "collection"
+        ],
+        [
+          68,
+          "collection",
+          "category×1",
+          "collection"
+        ],
+        [
+          69,
+          "collection",
+          "escape×6",
+          "collection"
+        ],
+        [
+          70,
+          "home",
+          "blind-tap×3",
+          "home"
+        ],
+        [
+          71,
+          "home",
+          "watch-opening×5",
+          "home"
+        ],
+        [
+          72,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          73,
+          "home",
+          "armory×5",
+          "home"
+        ],
+        [
+          74,
+          "home",
+          "routes×2",
+          "home"
+        ],
+        [
+          75,
+          "home",
+          "confirm-restart×1",
+          "home"
+        ],
+        [
+          76,
+          "home",
+          "cancel-modal×5",
+          "home"
+        ],
+        [
+          77,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          78,
+          "home",
+          "language×1",
+          "home"
+        ],
+        [
+          79,
+          "home",
+          "escape×6",
+          "home"
+        ],
+        [
+          80,
+          "home",
+          "how-to×1",
+          "home"
+        ],
+        [
+          81,
+          "home",
+          "escape×1",
+          "home"
+        ],
+        [
+          82,
+          "home",
+          "routes×2",
+          "home"
+        ],
+        [
+          83,
+          "home",
+          "watch-opening×1",
+          "home"
+        ],
+        [
+          84,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          85,
+          "home",
+          "journal×1",
+          "intro"
+        ],
+        [
+          86,
+          "intro",
+          "blind-tap×2",
+          "intro"
+        ],
+        [
+          87,
+          "intro",
+          "advance×1",
+          "intro"
+        ],
+        [
+          88,
+          "intro",
+          "home×2",
+          "intro"
+        ],
+        [
+          89,
+          "intro",
+          "home×1",
+          "intro"
+        ],
+        [
+          90,
+          "intro",
+          "escape×2",
+          "home"
+        ],
+        [
+          91,
+          "home",
+          "routes×1",
+          "home"
+        ],
+        [
+          92,
+          "brief",
+          "blind-tap×2",
+          "brief"
+        ],
+        [
+          93,
+          "brief",
+          "escape×1",
+          "routes"
+        ],
+        [
+          94,
+          "routes",
+          "settings×1",
+          "routes"
+        ],
+        [
+          95,
+          "routes",
+          "challenges×1",
+          "routes"
+        ],
+        [
+          96,
+          "routes",
+          "language×2",
+          "routes"
+        ],
+        [
+          97,
+          "routes",
+          "scroll",
+          "brief"
+        ],
+        [
+          98,
+          "brief",
+          "settings×1",
+          "brief"
+        ],
+        [
+          99,
+          "brief",
+          "home×1",
+          "brief"
+        ]
+      ],
+      "receipts": {
+        "counts": {
+          "pointermove:trusted": 64,
+          "pointerdown:trusted": 166,
+          "pointerup:trusted": 166,
+          "click:trusted": 142,
+          "keydown:trusted": 58,
+          "lostpointercapture:trusted": 5,
+          "wheel:trusted": 5
+        },
+        "actions": {
+          "continue": 4,
+          "flight-inspect-weapon": 1,
+          "flight-resume": 1,
+          "flight-language": 1,
+          "flight-exit": 2,
+          "gallery": 1,
+          "open-art": 1,
+          "settings": 5,
+          "setting-scrollTerrain": 2,
+          "language": 2,
+          "region": 1,
+          "spirit-guide": 2,
+          "privacy-back": 1,
+          "item": 1,
+          "new-run": 1,
+          "watch-opening": 1,
+          "select-stage": 1
+        },
+        "screens": {
+          "flight": 1,
+          "routes": 5,
+          "home": 46,
+          "gallery": 3,
+          "brief": 6,
+          "settings": 8,
+          "collection": 5,
+          "privacy": 2,
+          "intro": 1
+        },
+        "crashes": [],
+        "errors": []
+      },
+      "final": {
+        "screen": "brief",
+        "mode": null,
+        "stage": null,
+        "time": null,
+        "canvas": 0,
+        "lang": "en",
+        "modal": false,
+        "width": 320,
+        "height": 568,
+        "scroll": 320
+      }
+    },
+    "menu-54109": {
+      "iterations": 100,
+      "trace": [
+        [
+          0,
+          "home",
+          "blind-tap×9",
+          "home"
+        ],
+        [
+          1,
+          "home",
+          "blind-tap×1",
+          "home"
+        ],
+        [
+          2,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          3,
+          "home",
+          "continue×5",
+          "home"
+        ],
+        [
+          4,
+          "home",
+          "escape×1",
+          "home"
+        ],
+        [
+          5,
+          "home",
+          "escape×1",
+          "home"
+        ],
+        [
+          6,
+          "home",
+          "watch-opening×5",
+          "home"
+        ],
+        [
+          7,
+          "home",
+          "language×2",
+          "home"
+        ],
+        [
+          8,
+          "home",
+          "language×1",
+          "gallery"
+        ],
+        [
+          9,
+          "gallery",
+          "escape×1",
+          "gallery"
+        ],
+        [
+          10,
+          "gallery",
+          "close-art×5",
+          "gallery"
+        ],
+        [
+          11,
+          "gallery",
+          "scroll",
+          "gallery"
+        ],
+        [
+          12,
+          "gallery",
+          "escape×6",
+          "home"
+        ],
+        [
+          13,
+          "home",
+          "blind-tap×1",
+          "home"
+        ],
+        [
+          14,
+          "home",
+          "blind-tap×1",
+          "home"
+        ],
+        [
+          15,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          16,
+          "home",
+          "language×1",
+          "home"
+        ],
+        [
+          17,
+          "intro",
+          "blind-tap×3",
+          "intro"
+        ],
+        [
+          18,
+          "intro",
+          "advance×5",
+          "intro"
+        ],
+        [
+          19,
+          "intro",
+          "settings×1",
+          "intro"
+        ],
+        [
+          20,
+          "intro",
+          "escape×6",
+          "home"
+        ],
+        [
+          21,
+          "home",
+          "settings×5",
+          "home"
+        ],
+        [
+          22,
+          "home",
+          "blind-tap×9",
+          "home"
+        ],
+        [
+          23,
+          "home",
+          "continue×5",
+          "home"
+        ],
+        [
+          24,
+          "home",
+          "scroll",
+          "home"
+        ],
+        [
+          25,
+          "home",
+          "armory×1",
+          "home"
+        ],
+        [
+          26,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          27,
+          "home",
+          "routes×1",
+          "home"
+        ],
+        [
+          28,
+          "home",
+          "spirit-guide×1",
+          "home"
+        ],
+        [
+          29,
+          "home",
+          "escape×2",
+          "home"
+        ],
+        [
+          30,
+          "home",
+          "how-to×1",
+          "settings"
+        ],
+        [
+          31,
+          "settings",
+          "setting-sound×1",
+          "settings"
+        ],
+        [
+          32,
+          "settings",
+          "setting-assist×5",
+          "settings"
+        ],
+        [
+          33,
+          "settings",
+          "blind-tap×1",
+          "settings"
+        ],
+        [
+          34,
+          "settings",
+          "language×5",
+          "settings"
+        ],
+        [
+          35,
+          "settings",
+          "escape×6",
+          "home"
+        ],
+        [
+          36,
+          "home",
+          "journal×1",
+          "home"
+        ],
+        [
+          37,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          38,
+          "flight",
+          "flight-pause×2",
+          "flight"
+        ],
+        [
+          39,
+          "flight",
+          "flight-inspect-relic×2",
+          "flight"
+        ],
+        [
+          40,
+          "flight",
+          "flight-inspect-weapon×1",
+          "flight"
+        ],
+        [
+          41,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          42,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          43,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          44,
+          "flight",
+          "flight-motion×2",
+          "flight"
+        ],
+        [
+          45,
+          "flight",
+          "flight-resume×2",
+          "flight"
+        ],
+        [
+          46,
+          "flight",
+          "flight-inspect-modifier×5",
+          "flight"
+        ],
+        [
+          47,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          48,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          49,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          50,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          51,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          52,
+          "flight",
+          "blind-tap×2",
+          "flight"
+        ],
+        [
+          53,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          54,
+          "flight",
+          "blind-tap×1",
+          "flight"
+        ],
+        [
+          55,
+          "flight",
+          "blind-tap×1",
+          "flight"
+        ],
+        [
+          56,
+          "flight",
+          "flight-terrain×1",
+          "flight"
+        ],
+        [
+          57,
+          "flight",
+          "escape×6",
+          "flight"
+        ],
+        [
+          58,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          60,
+          "flight",
+          "escape×1",
+          "flight"
+        ],
+        [
+          61,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          62,
+          "flight",
+          "flight-exit×2",
+          "flight"
+        ],
+        [
+          63,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          64,
+          "flight",
+          "blind-tap×9",
+          "flight"
+        ],
+        [
+          65,
+          "flight",
+          "flight-inspect-modifier×2",
+          "flight"
+        ],
+        [
+          66,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          67,
+          "flight",
+          "flight-language×2",
+          "flight"
+        ],
+        [
+          68,
+          "flight",
+          "flight-pause×1",
+          "flight"
+        ],
+        [
+          69,
+          "flight",
+          "flight-sound×1",
+          "flight"
+        ],
+        [
+          70,
+          "flight",
+          "blind-tap×1",
+          "flight"
+        ],
+        [
+          71,
+          "flight",
+          "flight-motion×1",
+          "flight"
+        ],
+        [
+          72,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          73,
+          "flight",
+          "flight-flash×1",
+          "flight"
+        ],
+        [
+          74,
+          "flight",
+          "flight-language×1",
+          "flight"
+        ],
+        [
+          75,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          76,
+          "flight",
+          "flight-resume×2",
+          "flight"
+        ],
+        [
+          77,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          78,
+          "flight",
+          "flight-inspect-relic×1",
+          "flight"
+        ],
+        [
+          79,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          80,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          81,
+          "flight",
+          "flight-inspect-weapon×1",
+          "flight"
+        ],
+        [
+          82,
+          "flight",
+          "blind-tap×2",
+          "flight"
+        ],
+        [
+          83,
+          "flight",
+          "blind-tap×1",
+          "flight"
+        ],
+        [
+          84,
+          "flight",
+          "flight-resume×1",
+          "flight"
+        ],
+        [
+          85,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          86,
+          "flight",
+          "flight-resume×1",
+          "flight"
+        ],
+        [
+          87,
+          "flight",
+          "keyboard-pause",
+          "flight"
+        ],
+        [
+          88,
+          "flight",
+          "blind-tap×9",
+          "flight"
+        ],
+        [
+          89,
+          "flight",
+          "flight-inspect-modifier×1",
+          "flight"
+        ],
+        [
+          90,
+          "flight",
+          "flight-motion×2",
+          "flight"
+        ],
+        [
+          91,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          92,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          93,
+          "flight",
+          "flight-exit×1",
+          "flight"
+        ],
+        [
+          94,
+          "flight",
+          "flight-inspect-companion×1",
+          "flight"
+        ],
+        [
+          95,
+          "flight",
+          "flight-inspect-weapon×5",
+          "flight"
+        ],
+        [
+          96,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          97,
+          "flight",
+          "escape×2",
+          "flight"
+        ],
+        [
+          98,
+          "flight",
+          "scroll",
+          "flight"
+        ],
+        [
+          99,
+          "flight",
+          "escape×6",
+          "flight"
+        ]
+      ],
+      "receipts": {
+        "counts": {
+          "pointerdown:trusted": 162,
+          "pointerup:trusted": 162,
+          "click:trusted": 148,
+          "pointermove:trusted": 73,
+          "wheel:trusted": 7,
+          "keydown:trusted": 59,
+          "lostpointercapture:trusted": 10
+        },
+        "actions": {
+          "gallery": 1,
+          "open-art": 2,
+          "watch-opening": 1,
+          "language": 1,
+          "settings": 1,
+          "continue": 1,
+          "flight-inspect-companion": 3,
+          "flight-resume": 5,
+          "flight-exit": 4,
+          "flight-inspect-relic": 2,
+          "flight-inspect-weapon": 1,
+          "flight-motion": 4,
+          "flight-terrain": 2,
+          "flight-flash": 2,
+          "flight-language": 3,
+          "flight-sound": 1,
+          "flight-inspect-modifier": 1
+        },
+        "screens": {
+          "home": 21,
+          "gallery": 5,
+          "intro": 2,
+          "settings": 1,
+          "flight": 1
+        },
+        "crashes": [],
+        "errors": []
+      },
+      "final": {
+        "screen": "flight",
+        "mode": "paused",
+        "stage": "S01",
+        "hero": [
+          195,
+          582
+        ],
+        "time": 2.8666666666666614,
+        "canvas": 1,
+        "lang": "zh-Hant",
+        "modal": false,
+        "width": 844,
+        "height": 390,
+        "scroll": 844
+      }
+    },
+    "realTimeFlight": {
+      "bounds": [
+        0,
+        62,
+        390,
+        720
+      ],
+      "syntheticTouches": {
+        "emitted": 288,
+        "hero": {
+          "x": 195,
+          "y": 582,
+          "lean": 0,
+          "inv": 0,
+          "hp": 3
+        },
+        "pointerReleased": true
+      },
+      "pauseResume": [
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        },
+        {
+          "frozen": true,
+          "oneCanvas": true,
+          "resumed": true
+        }
+      ],
+      "modeAfter8PauseOriginSwipes": "playing",
+      "frame": {
+        "n": 120,
+        "p50ms": 43,
+        "p95ms": 151,
+        "maxms": 446,
+        "over50ms": 18,
+        "renderer": "software WebKitGTK and Xorg, real-time requestAnimationFrame; no game time acceleration"
+      },
+      "sizes": [
+        {
+          "viewport": [
+            320,
+            568
+          ],
+          "surface": [
+            6.171875,
+            0,
+            307.65625,
+            568
+          ],
+          "pause": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "inViewport": true,
+          "pauseHittable": true,
+          "failedAssets": [],
+          "pauseTouchesObjective": false
+        },
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "surface": [
+            0,
+            62,
+            390,
+            720
+          ],
+          "pause": [
+            334,
+            8,
+            44,
+            44
+          ],
+          "inViewport": true,
+          "pauseHittable": true,
+          "failedAssets": [],
+          "pauseTouchesObjective": false
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "surface": [
+            316.375,
+            0,
+            211.25,
+            390
+          ],
+          "pause": [
+            788,
+            8,
+            44,
+            44
+          ],
+          "inViewport": true,
+          "pauseHittable": true,
+          "failedAssets": [],
+          "pauseTouchesObjective": false
+        },
+        {
+          "viewport": [
+            430,
+            932
+          ],
+          "surface": [
+            0,
+            69.078125,
+            430,
+            793.84375
+          ],
+          "pause": [
+            374,
+            8,
+            44,
+            44
+          ],
+          "inViewport": true,
+          "pauseHittable": true,
+          "failedAssets": [],
+          "pauseTouchesObjective": false
+        },
+        {
+          "viewport": [
+            320,
+            568
+          ],
+          "surface": [
+            6.171875,
+            0,
+            307.65625,
+            568
+          ],
+          "pause": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "inViewport": true,
+          "pauseHittable": true,
+          "failedAssets": [],
+          "pauseTouchesObjective": false
+        }
+      ],
+      "exitChoices": [
+        [
+          "flight-resume",
+          "Keep flying"
+        ],
+        [
+          "flight-exit",
+          "Leave sortie"
+        ]
+      ],
+      "afterExit": {
+        "screen": "routes",
+        "mode": null,
+        "stage": null,
+        "time": null,
+        "canvas": 0,
+        "lang": "en",
+        "modal": false,
+        "width": 390,
+        "height": 844,
+        "scroll": 390
+      },
+      "events": {
+        "counts": {
+          "pointermove:trusted": 63,
+          "pointerdown:trusted": 38,
+          "pointerup:trusted": 38,
+          "click:trusted": 33,
+          "dragstart:trusted": 5,
+          "pointerdown:synthetic": 72,
+          "pointermove:synthetic": 72,
+          "pointercancel:synthetic": 72,
+          "pointerup:synthetic": 72,
+          "lostpointercapture:trusted": 18
+        },
+        "actions": {
+          "continue": 1,
+          "flight-resume": 9,
+          "flight-pause": 2,
+          "flight-exit": 3
+        },
+        "screens": {
+          "flight": 1,
+          "routes": 1
+        },
+        "crashes": [],
+        "errors": []
+      }
+    }
+  },
+  "nativeHostSHA256": "a25aacf80cff50797f7c50edbdc1f42c1023873290563aa63986c8f0031e69d8",
+  "externalRequests": [],
+  "schemeRequests": 176,
+  "invariantFailures": []
+}

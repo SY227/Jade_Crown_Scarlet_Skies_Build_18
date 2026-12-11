@@ -1,0 +1,1709 @@
+{
+  "locale": "en",
+  "initialSHA256": {
+    "battle-score.js": "819604315f3a67ee5f88d1f7a930950aa91988c7a57fde2f49a637142ab1a42a",
+    "bosses.js": "3cbd310f208c7e3b2bb1733d7d353c2a126f5d885b181d27d206bbda53cc8187",
+    "court.css": "2c73fcfd580b868bbad406a786298399823a95eae0234142b3927cb72bead7b8",
+    "data/assets.js": "e46081d8a11a29fc44a2a57ea0c21fc5fd588c19b84c2b9f5c2576f4f00a5469",
+    "data/battle-score16.js": "7c91337dba260ca0f59f9bc77dcd9e52b3991a76becbdc7a92c96c6de55a702c",
+    "data/cast10.js": "dd8b6365dde4a0bc9d5f8aebaaa0f8051e3ad3a6d2bf8550f110beb056e26f5d",
+    "data/content.js": "6957e8665f665418a93bbc7c788c6619d8c5b1369156d07bc57e3f679d138df3",
+    "data/encounters18.js": "a924aea0c82530194c077410850da14728355e3e47a7ebb064183ea5b2a97661",
+    "data/guardian-atlas13.js": "5df295ee2d36ccef376544dbc142d282c70b7b64407fdd848c6ed98b60f63242",
+    "data/quest10.js": "973f13b071a9518bb71870b0b604e70a6b50815e2f4c0a3732ab05857581fb4c",
+    "data/route-actions17.js": "496e87b61183f6ad72a60a8086985d3441e495a2a11fef6acdb2971f76438e29",
+    "data/routes10.js": "3ef4880d5b9c7178fa79760c2fdb04c9b3e7cb9028d37612fc05cb30ca149308",
+    "dispatch.css": "196db38a9c49b049947ae72a40052ed0a87cff4b56997cb657cab24bc90d6285",
+    "dispatch.js": "5fd3d73448bc5b7a65ff82d918db7cf421eb16055066a41a4a6ad8db127185a6",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "flight-foley-bank.js": "d4c4b0f86c7c45b54296aa1848a31f0caf6c6b7ee1eda0abb1e1485185f47451",
+    "flight-impact.js": "0d345570243be4d1d945f2b7f365760de4c04b1c458c345b769db50b92e992b1",
+    "flight-sound.js": "b1a50c681059eca3c6594c971b10aad4b5ed9c6a1cd522ec6ed3d429c4406ba4",
+    "flight.css": "88d502abae945843cd6f2ce06362f61e26e3badc681655e6825d9cdac65af96f",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "flyover.js": "6d4f6afe424c19a189fd588c24c80c082f499d3ae618df3baa9d1d22c27289f8",
+    "gear.js": "b5d7539aade9ec5bf9b7f4c1e9c3676cf2b2fb8cc059a00d1b48b268f2779869",
+    "guardian-motion.js": "691ba1803800b8d6b104db538a249dd74698f6abcdf75a4cb65bea91a4d1e9bc",
+    "index.html": "21c22239a5814d5beece0464fe95d6382d4829ac92539d0821cd4d54df7722fd",
+    "journey-record.js": "6a785e35a002dd8d03ebce586171027f087448904f70be560389154398d86420",
+    "locales.js": "75a19e91b425d04d9e94810e12cf4c3a0efc2b9aecfaae502806b11c666597d1",
+    "menu14.css": "b368feca383894bb93b0e7b66141b8b449fd6d63de6122df469018548b607add",
+    "privacy.html": "bfe0bd6855a16e0fd7053e4ec073fb2cb5c41908f748791ae2a861edda65418a",
+    "spirit-motion.js": "22bdcc9b0c58b5a61587566c6579fa32ea7516fca5ff6e7d9a62524996b987d3",
+    "storybook.css": "2514b9eef9d185f4c1321a7e2fd3cc6e245449ef92b57e3099c0c9508b723e3c",
+    "ui.css": "fe846facc6851e5606e007d2d989e797dcdb9938aaca48c4fcb455d1924b74ce",
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a"
+  },
+  "initialWeb": {
+    "files": 817,
+    "digest": "1d3aeab28e78693ff7be586ecb664cab66fb5599731877679d25b1c644ca7ae2"
+  },
+  "stageReports": [
+    [
+      {
+        "outcome": "clear",
+        "stage": "S01",
+        "seconds": 83.4,
+        "opening": {
+          "weapon": "G01",
+          "modifier": null,
+          "companion": null,
+          "relic": null
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": null,
+          "relic": null
+        },
+        "seed": 4165829579,
+        "route": [
+          {
+            "id": "S01.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S01.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S02",
+        "seconds": 91.25,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": null,
+          "relic": null
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": "G17",
+          "relic": null
+        },
+        "seed": 3951684589,
+        "route": [
+          {
+            "id": "S02.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S02.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S03",
+        "seconds": 64.58,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": "G17",
+          "relic": null
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G35",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "seed": 3439258204,
+        "route": [
+          {
+            "id": "S03.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S03.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S04",
+        "seconds": 96.53,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G35",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G35",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "seed": 2492250674,
+        "route": [
+          {
+            "id": "S04.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S04.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S05",
+        "seconds": 75.63,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G35",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "seed": 1537632983,
+        "route": [
+          {
+            "id": "S05.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S05.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S06",
+        "seconds": 99.23,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G36",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "seed": 186813757,
+        "route": [
+          {
+            "id": "S06.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S06.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S07",
+        "seconds": 100.17,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G36",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G36",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "seed": 613215556,
+        "route": [
+          {
+            "id": "S07.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S07.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S08",
+        "seconds": 76.03,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G36",
+          "companion": "G17",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G36",
+          "companion": "G38",
+          "relic": "G26"
+        },
+        "seed": 3895701407,
+        "route": [
+          {
+            "id": "S08.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S08.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S09",
+        "seconds": 68.43,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G36",
+          "companion": "G38",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G38",
+          "relic": "G25"
+        },
+        "seed": 1079427932,
+        "route": [
+          {
+            "id": "S09.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S09.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S10",
+        "seconds": 107.53,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G38",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G38",
+          "relic": "G26"
+        },
+        "seed": 2897258458,
+        "route": [
+          {
+            "id": "S10.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S10.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S11",
+        "seconds": 90.87,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G38",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "seed": 3429004857,
+        "route": [
+          {
+            "id": "S11.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S11.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S12",
+        "seconds": 85.83,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "seed": 678863862,
+        "route": [
+          {
+            "id": "S12.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S12.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S13",
+        "seconds": 84.67,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "seed": 924254009,
+        "route": [
+          {
+            "id": "S13.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S13.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S14",
+        "seconds": 66.83,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "seed": 3007522933,
+        "route": [
+          {
+            "id": "S14.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S14.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S15",
+        "seconds": 70.8,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G07",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G25"
+        },
+        "seed": 869911584,
+        "route": [
+          {
+            "id": "S15.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S15.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S16",
+        "seconds": 98.25,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "seed": 2840846785,
+        "route": [
+          {
+            "id": "S16.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S16.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S17",
+        "seconds": 83.72,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "seed": 739020142,
+        "route": [
+          {
+            "id": "S17.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S17.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S18",
+        "seconds": 79.65,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G07",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G11",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "seed": 3793654134,
+        "route": [
+          {
+            "id": "S18.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S18.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S19",
+        "seconds": 102.6,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G11",
+          "companion": "G20",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "seed": 2286395582,
+        "route": [
+          {
+            "id": "S19.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S19.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "failed",
+        "stage": "S20",
+        "seconds": 87.67,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "seed": 1063076879,
+        "route": [
+          {
+            "id": "S20.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S20.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      },
+      {
+        "outcome": "clear",
+        "stage": "S20",
+        "seconds": 94.28,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "seed": 120577909,
+        "route": [
+          {
+            "id": "S20.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S20.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S21",
+        "seconds": 100.5,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G18",
+          "relic": "G39"
+        },
+        "seed": 2047038066,
+        "route": [
+          {
+            "id": "S21.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S21.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S22",
+        "seconds": 100,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G18",
+          "relic": "G39"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "seed": 4160739086,
+        "route": [
+          {
+            "id": "S22.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S22.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S23",
+        "seconds": 86.15,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G12",
+          "companion": "G19",
+          "relic": "G29"
+        },
+        "seed": 940225160,
+        "route": [
+          {
+            "id": "S23.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S23.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S24",
+        "seconds": 75.1,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G12",
+          "companion": "G19",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G34",
+          "modifier": "G12",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "seed": 1333399838,
+        "route": [
+          {
+            "id": "S24.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S24.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S25",
+        "seconds": 94.87,
+        "opening": {
+          "weapon": "G34",
+          "modifier": "G12",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G34",
+          "modifier": "G12",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "seed": 180477030,
+        "route": [
+          {
+            "id": "S25.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S25.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S26",
+        "seconds": 102.52,
+        "opening": {
+          "weapon": "G34",
+          "modifier": "G12",
+          "companion": "G18",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G29"
+        },
+        "seed": 561047320,
+        "route": [
+          {
+            "id": "S26.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S26.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S27",
+        "seconds": 116.98,
+        "opening": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G30"
+        },
+        "seed": 2824924103,
+        "route": [
+          {
+            "id": "S27.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S27.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S28",
+        "seconds": 96.63,
+        "opening": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G30"
+        },
+        "closing": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G28"
+        },
+        "seed": 3689558392,
+        "route": [
+          {
+            "id": "S28.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S28.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S29",
+        "seconds": 80.63,
+        "opening": {
+          "weapon": "G06",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G34",
+          "modifier": "G09",
+          "companion": "G21",
+          "relic": "G26"
+        },
+        "seed": 2195957345,
+        "route": [
+          {
+            "id": "S29.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S29.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S30",
+        "seconds": 80.82,
+        "opening": {
+          "weapon": "G34",
+          "modifier": "G09",
+          "companion": "G21",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G14",
+          "companion": "G22",
+          "relic": "G28"
+        },
+        "seed": 318522961,
+        "route": [
+          {
+            "id": "S30.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S30.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S31",
+        "seconds": 100.72,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G14",
+          "companion": "G22",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G14",
+          "companion": "G19",
+          "relic": "G27"
+        },
+        "seed": 98385895,
+        "route": [
+          {
+            "id": "S31.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S31.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S32",
+        "seconds": 81.75,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G14",
+          "companion": "G19",
+          "relic": "G27"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G09",
+          "companion": "G22",
+          "relic": "G27"
+        },
+        "seed": 1955607595,
+        "route": [
+          {
+            "id": "S32.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S32.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S33",
+        "seconds": 75.13,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G09",
+          "companion": "G22",
+          "relic": "G27"
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G08",
+          "companion": "G21",
+          "relic": "G27"
+        },
+        "seed": 725764001,
+        "route": [
+          {
+            "id": "S33.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S33.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S34",
+        "seconds": 98.2,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G08",
+          "companion": "G21",
+          "relic": "G27"
+        },
+        "closing": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": "G21",
+          "relic": "G30"
+        },
+        "seed": 2607129972,
+        "route": [
+          {
+            "id": "S34.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S34.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S35",
+        "seconds": 88.55,
+        "opening": {
+          "weapon": "G01",
+          "modifier": "G07",
+          "companion": "G21",
+          "relic": "G30"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G21",
+          "relic": "G25"
+        },
+        "seed": 3826915308,
+        "route": [
+          {
+            "id": "S35.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S35.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S36",
+        "seconds": 88.95,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G10",
+          "companion": "G21",
+          "relic": "G25"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G08",
+          "companion": "G24",
+          "relic": "G28"
+        },
+        "seed": 774181386,
+        "route": [
+          {
+            "id": "S36.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S36.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S37",
+        "seconds": 93.33,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G08",
+          "companion": "G24",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G20",
+          "relic": "G27"
+        },
+        "seed": 1092452406,
+        "route": [
+          {
+            "id": "S37.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S37.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S38",
+        "seconds": 91.08,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G09",
+          "companion": "G20",
+          "relic": "G27"
+        },
+        "closing": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "seed": 1715948271,
+        "route": [
+          {
+            "id": "S38.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S38.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S39",
+        "seconds": 75.13,
+        "opening": {
+          "weapon": "G02",
+          "modifier": "G08",
+          "companion": "G19",
+          "relic": "G26"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G13",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "seed": 752321340,
+        "route": [
+          {
+            "id": "S39.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S39.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S40",
+        "seconds": 118.43,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G13",
+          "companion": "G19",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G04",
+          "modifier": "G12",
+          "companion": "G19",
+          "relic": "G29"
+        },
+        "seed": 3723825037,
+        "route": [
+          {
+            "id": "S40.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S40.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S41",
+        "seconds": 85.62,
+        "opening": {
+          "weapon": "G04",
+          "modifier": "G12",
+          "companion": "G19",
+          "relic": "G29"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G32"
+        },
+        "seed": 3946756850,
+        "route": [
+          {
+            "id": "S41.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S41.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S42",
+        "seconds": 83.75,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G11",
+          "companion": "G17",
+          "relic": "G32"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G16",
+          "companion": "G22",
+          "relic": "G31"
+        },
+        "seed": 938570336,
+        "route": [
+          {
+            "id": "S42.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S42.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S43",
+        "seconds": 96.97,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G16",
+          "companion": "G22",
+          "relic": "G31"
+        },
+        "closing": {
+          "weapon": "G06",
+          "modifier": "G13",
+          "companion": "G37",
+          "relic": "G27"
+        },
+        "seed": 1297651886,
+        "route": [
+          {
+            "id": "S43.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S43.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S44",
+        "seconds": 90.57,
+        "opening": {
+          "weapon": "G06",
+          "modifier": "G13",
+          "companion": "G37",
+          "relic": "G27"
+        },
+        "closing": {
+          "weapon": "G06",
+          "modifier": "G09",
+          "companion": "G21",
+          "relic": "G32"
+        },
+        "seed": 2295320409,
+        "route": [
+          {
+            "id": "S44.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S44.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S45",
+        "seconds": 88.6,
+        "opening": {
+          "weapon": "G06",
+          "modifier": "G09",
+          "companion": "G21",
+          "relic": "G32"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G12",
+          "companion": "G17",
+          "relic": "G32"
+        },
+        "seed": 3817578300,
+        "route": [
+          {
+            "id": "S45.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S45.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S46",
+        "seconds": 102.68,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G12",
+          "companion": "G17",
+          "relic": "G32"
+        },
+        "closing": {
+          "weapon": "G03",
+          "modifier": "G15",
+          "companion": "G17",
+          "relic": "G28"
+        },
+        "seed": 1647516709,
+        "route": [
+          {
+            "id": "S46.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S46.route.2",
+            "success": true,
+            "reward": "ward"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S47",
+        "seconds": 104.73,
+        "opening": {
+          "weapon": "G03",
+          "modifier": "G15",
+          "companion": "G17",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G05",
+          "modifier": "G07",
+          "companion": "G18",
+          "relic": "G28"
+        },
+        "seed": 1107482975,
+        "route": [
+          {
+            "id": "S47.route.1",
+            "success": true,
+            "reward": "charge"
+          },
+          {
+            "id": "S47.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": null
+      }
+    ],
+    [
+      {
+        "outcome": "clear",
+        "stage": "S48",
+        "seconds": 99.37,
+        "opening": {
+          "weapon": "G05",
+          "modifier": "G07",
+          "companion": "G18",
+          "relic": "G28"
+        },
+        "closing": {
+          "weapon": "G34",
+          "modifier": "G35",
+          "companion": "G18",
+          "relic": "G28"
+        },
+        "seed": 1385242572,
+        "route": [
+          {
+            "id": "S48.route.1",
+            "success": true,
+            "reward": "ward"
+          },
+          {
+            "id": "S48.route.2",
+            "success": true,
+            "reward": "charge"
+          }
+        ],
+        "ending": "crossedSeam"
+      }
+    ]
+  ],
+  "scope": "Shipping gameplay in WebKitGTK. Menus and saves use the shipping Swift JS bootstrap with an offline host. No paid entitlement. Normal-speed touches are checked in separate receipts. Accelerated steering at the public fixed simulation ticks, no forced wins. Real device timings require iOS.",
+  "stage6To7DirectFreeFlight": true,
+  "finale": "A place left empty",
+  "earnedGalleryArt": "assets/story10/ending-fare-returned.jpg",
+  "cleared": 48,
+  "gearOwned": 40,
+  "endingKeptAfterRelaunch": true,
+  "signsRemembered": 96,
+  "faults": [],
+  "missing": [],
+  "finalSHA256": {
+    "battle-score.js": "819604315f3a67ee5f88d1f7a930950aa91988c7a57fde2f49a637142ab1a42a",
+    "bosses.js": "3cbd310f208c7e3b2bb1733d7d353c2a126f5d885b181d27d206bbda53cc8187",
+    "court.css": "2c73fcfd580b868bbad406a786298399823a95eae0234142b3927cb72bead7b8",
+    "data/assets.js": "e46081d8a11a29fc44a2a57ea0c21fc5fd588c19b84c2b9f5c2576f4f00a5469",
+    "data/battle-score16.js": "7c91337dba260ca0f59f9bc77dcd9e52b3991a76becbdc7a92c96c6de55a702c",
+    "data/cast10.js": "dd8b6365dde4a0bc9d5f8aebaaa0f8051e3ad3a6d2bf8550f110beb056e26f5d",
+    "data/content.js": "6957e8665f665418a93bbc7c788c6619d8c5b1369156d07bc57e3f679d138df3",
+    "data/encounters18.js": "a924aea0c82530194c077410850da14728355e3e47a7ebb064183ea5b2a97661",
+    "data/guardian-atlas13.js": "5df295ee2d36ccef376544dbc142d282c70b7b64407fdd848c6ed98b60f63242",
+    "data/quest10.js": "973f13b071a9518bb71870b0b604e70a6b50815e2f4c0a3732ab05857581fb4c",
+    "data/route-actions17.js": "496e87b61183f6ad72a60a8086985d3441e495a2a11fef6acdb2971f76438e29",
+    "data/routes10.js": "3ef4880d5b9c7178fa79760c2fdb04c9b3e7cb9028d37612fc05cb30ca149308",
+    "dispatch.css": "196db38a9c49b049947ae72a40052ed0a87cff4b56997cb657cab24bc90d6285",
+    "dispatch.js": "5fd3d73448bc5b7a65ff82d918db7cf421eb16055066a41a4a6ad8db127185a6",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "flight-foley-bank.js": "d4c4b0f86c7c45b54296aa1848a31f0caf6c6b7ee1eda0abb1e1485185f47451",
+    "flight-impact.js": "0d345570243be4d1d945f2b7f365760de4c04b1c458c345b769db50b92e992b1",
+    "flight-sound.js": "b1a50c681059eca3c6594c971b10aad4b5ed9c6a1cd522ec6ed3d429c4406ba4",
+    "flight.css": "88d502abae945843cd6f2ce06362f61e26e3badc681655e6825d9cdac65af96f",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "flyover.js": "6d4f6afe424c19a189fd588c24c80c082f499d3ae618df3baa9d1d22c27289f8",
+    "gear.js": "b5d7539aade9ec5bf9b7f4c1e9c3676cf2b2fb8cc059a00d1b48b268f2779869",
+    "guardian-motion.js": "691ba1803800b8d6b104db538a249dd74698f6abcdf75a4cb65bea91a4d1e9bc",
+    "index.html": "21c22239a5814d5beece0464fe95d6382d4829ac92539d0821cd4d54df7722fd",
+    "journey-record.js": "6a785e35a002dd8d03ebce586171027f087448904f70be560389154398d86420",
+    "locales.js": "75a19e91b425d04d9e94810e12cf4c3a0efc2b9aecfaae502806b11c666597d1",
+    "menu14.css": "b368feca383894bb93b0e7b66141b8b449fd6d63de6122df469018548b607add",
+    "privacy.html": "bfe0bd6855a16e0fd7053e4ec073fb2cb5c41908f748791ae2a861edda65418a",
+    "spirit-motion.js": "22bdcc9b0c58b5a61587566c6579fa32ea7516fca5ff6e7d9a62524996b987d3",
+    "storybook.css": "2514b9eef9d185f4c1321a7e2fd3cc6e245449ef92b57e3099c0c9508b723e3c",
+    "ui.css": "fe846facc6851e5606e007d2d989e797dcdb9938aaca48c4fcb455d1924b74ce",
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a"
+  },
+  "finalWeb": {
+    "files": 817,
+    "digest": "1d3aeab28e78693ff7be586ecb664cab66fb5599731877679d25b1c644ca7ae2"
+  },
+  "externalRequests": [],
+  "purchaseMessages": [],
+  "passed": true
+}

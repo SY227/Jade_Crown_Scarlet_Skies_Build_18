@@ -1,0 +1,24 @@
+{
+  "part": "first",
+  "elapsed_s": 17.514,
+  "requests": 45,
+  "missing": [],
+  "result": {
+    "nativeJSBodySha256": "aa5847b0399ff5006aa0b1872840549f4d4f3b326b9e5042d4d031deae37c5fb",
+    "cues": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "result": "pass"
+  }
+}

@@ -159,33 +159,57 @@ def jpeg_size(path):
     raise ValueError('Missing JPEG frame header: '+path.name)
 
 
+def webp_info(path):
+    """Validate the still WebP container and read its encoded dimensions and alpha."""
+    data = path.read_bytes()
+    need(len(data) >= 20 and data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+         and int.from_bytes(data[4:8], 'little') == len(data) - 8, 'Invalid WebP container: '+path.name)
+    canvas = None
+    pixels = None
+    alpha = False
+    pos = 12
+    while pos < len(data):
+        need(pos + 8 <= len(data), 'Truncated WebP header: '+path.name)
+        kind = data[pos:pos+4]
+        length = int.from_bytes(data[pos+4:pos+8], 'little')
+        off = pos + 8
+        pos = off + length + (length & 1)
+        need(pos <= len(data), 'Truncated WebP chunk: '+path.name)
+        if kind == b'VP8X':
+            need(length == 10 and not (data[off] & 2), 'Expected still WebP: '+path.name)
+            canvas = tuple(1 + int.from_bytes(data[n:n+3], 'little') for n in (off+4,off+7))
+        elif kind == b'ALPH':
+            alpha = length > 1
+        elif kind == b'VP8 ':
+            need(length >= 10 and data[off+3:off+6] == bytes.fromhex('9d012a'), 'Invalid VP8 frame: '+path.name)
+            pixels = tuple(v & 0x3fff for v in struct.unpack_from('<HH',data,off+6))
+        elif kind == b'VP8L':
+            need(length >= 5 and data[off] == 0x2f, 'Invalid lossless WebP frame: '+path.name)
+            hdr = int.from_bytes(data[off+1:off+5],'little')
+            pixels = (1 + (hdr & 0x3fff), 1 + ((hdr >> 14) & 0x3fff))
+            alpha = bool(hdr & (1 << 28))
+    need(pixels and all(pixels) and (canvas is None or canvas == pixels), 'WebP canvas differs from its frame: '+path.name)
+    return pixels, alpha
+
+
 def motion_size(path):
-    with path.open('rb') as src:
-        header = src.read(26)
-    need(len(header) == 26 and header[:8] == bytes.fromhex('89504e470d0a1a0a')
-         and header[8:16] == bytes.fromhex('0000000d49484452') and header[24:26] == bytes((8, 6)),
-         'Motion sheet must be an 8-bit RGBA PNG: ' + path.name)
-    return struct.unpack('>II', header[16:24])
+    size, alpha = webp_info(path)
+    need(alpha, 'Missing alpha channel in motion sheet: '+path.name)
+    return size
 
 
 def validate_motion(game, ordinary_ids, paths):
     atlas = assignment(game/'data/guardian-atlas13.js', 'SkiesGuardianAtlases')
     need(set(atlas) == {f'B{i:02}' for i in range(1,49)}, 'Incomplete guardian motion registry')
-    images = {f'assets/spirit-motion/{actor}.png' for actor in ordinary_ids}
+    images = {f'assets/spirit-motion/{actor}.webp' for actor in ordinary_ids}
     for actor, entry in atlas.items():
-        expected = f'assets/guardian-motion/{actor}.png'
+        expected = f'assets/guardian-motion/{actor}.webp'
         need(entry['url'] == expected, 'Wrong guardian sheet: '+actor)
         tile_w,tile_h = entry['tile']
         need(motion_size(game/expected) == (tile_w*6, tile_h*7), 'Guardian animation grid differs from its frames: '+actor)
         images.add(expected)
     motion_folders = [game/'assets/spirit-motion', game/'assets/guardian-motion']
     shipped = {p.relative_to(game).as_posix() for folder in motion_folders for p in folder.iterdir() if p.is_file()}
-    for asset in (game/'assets').rglob('*'):
-        if asset.is_file():
-            with asset.open('rb') as src:
-                signature = src.read(12)
-            need(not (signature[:4] == b'RIFF' and signature[8:] == b'WEBP'),
-                 'Unexpected legacy WebP payload in the game bundle: ' + str(asset.relative_to(game)))
     need(shipped == images, 'Unexpected or missing deployed motion sheet: '+', '.join(sorted(shipped ^ images)))
     hashes = set()
     for image in sorted(images):
@@ -223,7 +247,10 @@ def validate_game_art(game, paths):
         still = row['path']
         need((game / still).is_file() and (game / still).name == row['file']
              and Path(row['turntablePath']).name == row['turntableFile'], 'Invalid gallery image links for ' + row['id'])
-    return len(pngs), len(turns)
+    webps = sorted(assets.rglob('*.webp'))
+    for image in webps:
+        webp_info(image)
+    return len(pngs), len(webps), len(turns)
 
 
 def score_info(path):
@@ -236,6 +263,34 @@ def score_info(path):
     rate, channels, bits, frames = info >> 44, ((info >> 41) & 7) + 1, ((info >> 36) & 31) + 1, info & ((1 << 36) - 1)
     need(frames > 0 and rate > 0 and any(head[26:42]), 'Missing PCM length or digest: ' + path.name)
     return rate, channels, bits, frames
+
+
+def aac_duration(path):
+    # Standard-library check so macOS users can run QA with Xcode alone. The encoded
+    # presentation has a 4096-frame loop extension after the musical endpoint.
+    data = path.read_bytes()
+    def box(start, stop, kind):
+        while start + 8 <= stop:
+            size, tag = struct.unpack_from('>I4s', data, start)
+            need(size >= 8 and start + size <= stop, 'Invalid MP4 box in '+path.name)
+            if tag == kind:
+                return start+8, start+size
+            start += size
+        raise ValueError('Missing '+repr(kind)+' in '+path.name)
+    need(data[4:8] == b'ftyp', 'Invalid M4A header: '+path.name)
+    movie = box(0,len(data),b'moov')
+    movie_header, _ = box(*movie,b'mvhd')
+    need(data[movie_header] == 0,'Unexpected movie header version')
+    scale, duration = struct.unpack_from('>II',data,movie_header+12)
+    track = box(*movie,b'trak')
+    media = box(*track,b'mdia')
+    sample_table = box(*box(*media,b'minf'),b'stbl')
+    sample_entry = box(*sample_table,b'stsd')[0]+8
+    need(data[sample_entry+4:sample_entry+8] == b'mp4a' and scale > 0,'Invalid AAC sample description: '+path.name)
+    channels = struct.unpack_from('>H',data,sample_entry+24)[0]
+    rate = struct.unpack_from('>I',data,sample_entry+32)[0] >> 16
+    need(channels == 2 and rate == 32000,'Expected stereo 32 kHz AAC: '+path.name)
+    return duration/scale
 
 
 def verify_battle_score(game, assets, paths):
@@ -252,29 +307,32 @@ def verify_battle_score(game, assets, paths):
         need(cue['id']==i and cue['region']==region and cue['role']==role, 'Unexpected cue assignment at '+str(i))
         need(isinstance(cue['title'], str) and cue['title'].strip() and isinstance(cue['zhHant'], str) and cue['zhHant'].strip(),
              'Missing bilingual cue title '+str(i))
-        need(isinstance(url,str) and re.fullmatch(r'assets/score/[A-Za-z0-9_]+\.flac',url) and url not in unique,'Duplicate/invalid cue '+str(i))
+        need(isinstance(url,str) and re.fullmatch(r'assets/score/[A-Za-z0-9_]+\.m4a',url) and url not in unique,'Duplicate/invalid cue '+str(i))
         unique.add(url)
-        rate, channels, bits, frames = score_info(game/url)
-        need((rate,channels,bits) == (32000,2,16), 'Expected 32 kHz, stereo 16-bit lossless recording: '+url)
-        duration = frames / rate
-        need(abs(duration-cue['duration'])<=1/rate and 0<=cue['loopStart']<cue['loopEnd']<=duration+1e-9,
-             'Invalid playable loop region for '+url)
+        duration = cue['duration']
+        need(abs(aac_duration(game/url) - duration - 4096/32000) <= .00101
+             and 0 <= cue['loopStart'] < cue['loopEnd'] <= duration, 'Invalid playable loop or AAC padding: '+url)
         need(len(cue['entries'])==6 and cue['entries'][0]==0 and len(set(cue['entries']))==6
              and all(0<=entry<duration for entry in cue['entries']),'Invalid regional cue entrance offsets: '+url)
         if cue['source']=='supplied':
             supplied+=1
         else:
-            need(cue['source']=='legacy' and i==23, 'Unrecognized soundtrack source: '+url)
+            need(cue['source']=='original' and i==23 and duration>=80, 'Unrecognized soundtrack source: '+url)
         paths.add(url)
     transitions = set(assets['bridges'].values())
     need(len(transitions) == 8 and all(leaf.endswith('.flac') for leaf in transitions),
          'Expected eight regional transition recordings')
     for leaf in transitions:
         score_info(game/leaf)
-    need((unique | transitions) == {p.relative_to(game).as_posix() for p in (game/'assets/score').iterdir() if p.is_file()},
+    menu = score['menu']
+    need(menu['role']=='menu' and menu['loopStart']==0 and menu['loopEnd']==menu['duration']
+         and abs(aac_duration(game/menu['url']) - menu['duration']-4096/32000)<.00101, 'Invalid harbor menu loop')
+    paths.add(menu['url'])
+    need(assets['audio'].get('cue_falling_seal') == 'assets/sound/cue_falling_seal.wav','Missing defeat cue')
+    need((unique | transitions | {menu['url']}) == {p.relative_to(game).as_posix() for p in (game/'assets/score').iterdir() if p.is_file()},
          'Additional or missing deployed score recordings')
     need('assets/score/X08_first_ferry_dawn.flac' in paths and 23<=supplied<=24,'Missing first-ferry ending or incomplete submitted score')
-    print(f'Checked {supplied} supplied battle masters, {24-supplied} retained regional cues, and 24 playable loop regions.')
+    print(f'Checked {supplied} supplied battle masters, {24-supplied} new guardian master, 24 playable battle loops and the harbor menu theme.')
 
 
 def validate(root):
@@ -299,8 +357,8 @@ def validate(root):
     resources = build_refs['PBXResourcesBuildPhase']
     need(any(x.get('path')=='Web' and x.get('lastKnownFileType')=='folder' for x in resources),'Web must be copied as a folder reference')
     need(any(x.get('path')=='App/PrivacyInfo.xcprivacy' for x in resources),'Missing privacy resource')
-    need(all(s.get('CURRENT_PROJECT_VERSION') == '18' and s.get('INFOPLIST_KEY_UILaunchStoryboardName') == 'FlightLaunch' for s in configs),
-         'Expected Build 18 with the painted launch screen in both app configurations')
+    need(all(s.get('CURRENT_PROJECT_VERSION') == '19' and s.get('INFOPLIST_KEY_UILaunchStoryboardName') == 'FlightLaunch' for s in configs),
+         'Expected Build 19 with the painted launch screen in both app configurations')
     need(any(x.get('path') == 'App/FlightLaunch.storyboard' for x in resources),'Missing compiled launch screen resource')
     launch = ET.parse(root/'App/FlightLaunch.storyboard')
     launch_art = launch.find('.//imageView[@image="LaunchSky"]')
@@ -419,8 +477,8 @@ def validate(root):
         route, quest, actors = route_atlas[stage_id], quests[stage_id], cast[stage_id]
         for label in (route['location'],route['landmark'],quest['action'],quest['name']):
             need(all(label.get(locale,'').strip() for locale in ('en','zh_hant')), 'Missing translation in '+stage_id)
-        need(route['art'].endswith(f'stage-{i+1:02}.jpg') and route['surface'].endswith(f'floor-{i+1:02}.jpg')
-             and route['edge'].endswith(f'edge-{i+1:02}.png') and quest['art'].endswith(stage_id+'.png'),
+        need(route['art'].endswith(f'stage-{i+1:02}.webp') and route['surface'].endswith(f'floor-{i+1:02}.webp')
+             and route['edge'].endswith(f'edge-{i+1:02}.webp') and quest['art'].endswith(stage_id+'.png'),
              'Location, foreground and objective registrations disagree in '+stage_id)
         need(manifest['bosses'].get(st['bossId'])==actors['boss']['art']
              and manifest['enemies'].get(st['leadEnemyId'])==actors['minion']['art'],
@@ -429,17 +487,11 @@ def validate(root):
              any(e['kind']=='boss' and e['actor']==st['bossId'] for e in st['events']) and
              any(e['kind']=='formation' and e['actor']==st['leadEnemyId'] for e in st['events']),
              'Unique principal actors must actually appear in '+st['id'])
-    for pat in ('assets/overhead11/S{:02}.jpg','assets/campaign10/stage-{:02}.jpg','assets/campaign10/floor-{:02}.jpg','assets/campaign10/edge-{:02}.png','assets/story10/bridge-{:02}.jpg','assets/quest10/S{:02}.png'):
+    for pat in ('assets/overhead11/S{:02}.webp','assets/campaign10/stage-{:02}.webp','assets/campaign10/floor-{:02}.webp','assets/campaign10/edge-{:02}.webp','assets/story10/bridge-{:02}.jpg','assets/quest10/S{:02}.png'):
         group = [pat.format(i) for i in range(1,49)]
         need(all((game/item).is_file() for item in group),'Missing stage-linked painting for '+pat)
         need(len({hashlib.sha256((game/item).read_bytes()).digest() for item in group})==48,
              'Repeated stage-linked image for '+pat)
-        if pat.startswith('assets/overhead11/'):
-            for item in group:
-                with (game/item).open('rb') as painting:
-                    valid_header = painting.read(3) == b'\xff\xd8\xff'
-                    painting.seek(-2,2)
-                    need(valid_header and painting.read()==b'\xff\xd9', 'Unreadable full-field route painting: '+item)
         paths.update(group)
     for name in ('title.jpg','prologue-1.jpg','prologue-2.jpg','prologue-3.jpg','epilogue.jpg','bamboo.wav','paper.wav'):
         url='assets/story10/'+name
@@ -466,20 +518,21 @@ def validate(root):
         image = (game / manifest['bosses'][boss]).read_bytes()
         need(hashlib.sha256(image).hexdigest() == rig['sourceSha256'], 'Guardian registration is stale: ' + boss)
         for part, geometry in rig['parts'].items():
-            layer = (game / manifest['bossParts'][boss][part]).read_bytes()
-            need(list(struct.unpack_from('>II', layer, 16)) == geometry['sizePx'],
+            layer = game / manifest['bossParts'][boss][part]
+            need(list(webp_info(layer)[0]) == geometry['sizePx'],
                  'Guardian layer dimensions disagree with registration: ' + boss + '/' + part)
     need(set(route_atlas) == set(wanted) and all((game/route['art']).is_file() for route in route_atlas.values()),
          'Active stage illustrations are incomplete')
     paths.add('assets/brand/title-landscape.jpg')
     emblems = {'assets/route17/'+name+'.png' for name in ('relay','shelter','cut','escort','cross','fork','ward','charge')}
-    need(all(motion_size(game/file)==(96,96) for file in emblems),'Missing RGBA route emblem at flight resolution')
+    need(all(inspect_png(game/file)[0]==(96,96) and (game/file).read_bytes()[24:26] == bytes((8,6))
+             for file in emblems),'Missing RGBA route emblem at flight resolution')
     need(len({hashlib.sha256((game/file).read_bytes()).digest() for file in emblems}) == len(emblems), 'Duplicate route emblems')
     paths.update(emblems)
     validate_motion(game, ordinary_ids, paths)
     verify_battle_score(game, manifest, paths)
-    pngs, animations = validate_game_art(game, paths)
-    print(f'Checked {pngs} PNG image headers and checksums, including {animations} animated gallery objects.')
+    pngs, webps, animations = validate_game_art(game, paths)
+    print(f'Checked {webps} WebP image containers and {pngs} PNG headers and checksums, including {animations} animated gallery objects.')
     print('Validated 3 Xcode targets, 1 scheme, 48 stages, 48 distinct overhead route paintings, 48 animated guardians, 48 animated lead spirits, 24 animated supporting spirits, 40 items, 7 cast and '+str(len(paths))+' linked offline assets.')
 
 

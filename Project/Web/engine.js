@@ -73,6 +73,22 @@ for(const [role,ids] of Object.entries({
   for(const id of ids.split(" "))spiritTactics.set(id,role);
 }
 const smoothStep=t=>t*t*(3-2*t);
+// Every new sortie opens with a quiet approach. Region openings give the player
+// a little longer after a chapter guardian. S01 reserves its opening for steering.
+function quietApproach(stage){
+  if(stage.ordinal===1)return 12;
+  if(stage.ordinal===3)return 8;
+  return stage.ordinal%6===1?6:3;
+}
+function volleySpacing(stage){
+  if(stage.ordinal===3)return 1.24;
+  if(stage.ordinal===5||stage.ordinal===6)return 1.22;
+  if(stage.regionId===4)return 1.27;
+  if(stage.regionId===6)return 1.23;
+  return 1;
+}
+const GUARDIAN_HINT_SEC=45,GUARDIAN_ESCAPE_SEC=90;
+const GUARDIAN_LATE_HINT_SEC=105,GUARDIAN_LIMIT_SEC=165;
 // Flight physics and combat always use elapsed seconds. Only the director's score
 // of authored entrances, equipment and story signals uses the shorter route clock.
 function arrangeRoute(stage){
@@ -111,7 +127,8 @@ class Flight{
     this.seed=this.opts.seed==null?freshSeed():this.opts.seed>>>0;
     this.random=rng(this.seed);this.timingRandom=rng(this.seed^0x9e3779b9);
     this.tacticsRandom=rng((this.seed^0x736b7963)>>>0);this.assist=!!this.opts.assist;
-    this.mode="playing";this.t=0;this.bank=0;this.g=global.ScarletGear.fresh(this.opts.loadout);this.refresh();
+    this.mode="playing";this.failureReason=null;
+    this.safeUntil=quietApproach(this.stage);this.volleySpacing=volleySpacing(this.stage);this.t=0;this.bank=0;this.g=global.ScarletGear.fresh(this.opts.loadout);this.refresh();
     this.hero={x:195,y:582,lean:0,inv:0,hp:3};this.tx=195;this.ty=582;this.lastHero={x:195,y:582};
     this.actors=[];this.shots=[];this.friendly=[];this.drops=[];this.petals=[];this.bursts=[];this.markers=[];this.beams=[];
     this.warned=new Set();this.groups=new Map();this.pending=[];this.events=[];this.boss=null;this.guardianResolved=false;this.formations=0;this.hits=0;
@@ -122,6 +139,13 @@ class Flight{
     // Separate decisions from weapon randomness so density tuning never changes drop or shot rolls.
     this.scouts={at:this.stage.ordinal===1?8:4,serial:0,recoverUntil:0,palette:[],
       random:rng(this.seed^Math.imul(this.stage.ordinal,0x85ebca6b))};
+    if(this.opts.guardianOnly && this.stage.ordinal%6===0){
+      // The eight regional finales use boss-driven objectives. Keep their authored
+      // counters, source slots and rescue steps; only the approach is skipped.
+      const guardian=this.route.events.find(e=>e.kind==="boss");
+      this.safeUntil=2;
+      this.route={events:[{...guardian,atSec:2}],plan:null,dropTimes:[],objectiveTimes:[],rest:null};
+    }
     this.finalSceneAt=this.route.events[this.route.events.length-1].atSec;
     this.completedObjectives=new Set();this.exitAt=null;this.totalFormations=this.stage.events.filter(e=>e.kind==="formation"&&e.creditable!==false).length;
     this.objective={...this.stage.objectiveSpec,done:0,need:this.objNeed,exitReady:false};
@@ -144,15 +168,17 @@ class Flight{
   }
   marks(){return {clear:this.mode==="clear",formations:this.mode==="clear"&&this.formations>=this.stage.formationMinimum,noHit:this.mode==="clear"&&this.hits===0};}
   snapshot(){
-    return {stageId:this.stage.id,seed:this.seed,mode:this.mode,t:this.t,hero:this.hero,hp:this.g.hp,rank:this.g.rank,charge:this.g.charge,
+    return {stageId:this.stage.id,seed:this.seed,mode:this.mode,failureReason:this.failureReason,t:this.t,hero:this.hero,hp:this.g.hp,rank:this.g.rank,charge:this.g.charge,
       score:this.g.score,formations:this.formations,formationMinimum:this.stage.formationMinimum,totalFormations:this.totalFormations,marks:this.marks(),
       practice:this.g.practice,slots:this.g.slots,actors:this.actors,shots:this.shots,friendly:this.friendly,drops:this.drops,petals:this.petals,bursts:this.bursts,
-      markers:this.markers.filter(m=>!m.locked),beams:this.beams,guardianResolved:this.guardianResolved,boss:this.boss&&!this.boss.dead?{id:this.boss.kind,en:this.boss.meta.en,zhHant:this.boss.meta.zhHant,hp:this.boss.hp,maxHp:this.boss.maxHp,phase:this.boss.phase,flowCue:this.boss.flowCue||null,flowProgress:this.boss.flowProgress||null}:null,
+      markers:this.markers.filter(m=>!m.locked),beams:this.beams,guardianResolved:this.guardianResolved,boss:this.boss&&!this.boss.dead?{id:this.boss.kind,en:this.boss.meta.en,zhHant:this.boss.meta.zhHant,hp:this.boss.hp,maxHp:this.boss.maxHp,phase:this.boss.phase,guidance:this.boss.guidance||null,flowCue:this.boss.guidance||this.boss.flowCue||null,flowProgress:this.boss.flowProgress||null}:null,
       objective:this.objective,events:this.events,hits:this.hits,assist:this.assist,
       routeAction:this.routeAction,routeResults:this.routeResults,routeWard:this.routeWard};
   }
-  finish(mode){if(this.mode!=="playing")return;this.mode=mode;if(mode==="clear")this.g.score+=500+100*this.g.hp;
-    this.emit(mode==="clear"?"clear":"fail",{score:this.g.score,marks:this.marks(),reason:mode==="clear"?(this.boss?.fate||"route"):"hull",bossId:this.boss?.kind||null});}
+  finish(mode,reason="hull"){if(this.mode!=="playing")return;this.mode=mode;
+    if(mode==="clear")this.g.score+=500+100*this.g.hp;
+    else this.failureReason=reason;
+    this.emit(mode==="clear"?"clear":"fail",{score:this.g.score,marks:this.marks(),reason:mode==="clear"?(this.boss?.fate||"route"):this.failureReason,bossId:this.boss?.kind||null});}
   tick(){
     const d=FIXED;this.t+=d;this.releaseArmed=this.g.charge===3;this.releaseUsed=false;
     const h=this.hero,dx=this.tx-h.x,dy=this.ty-h.y,len=Math.hypot(dx,dy),f=len?Math.min(1,960*d/len):0;
@@ -161,6 +187,7 @@ class Flight{
     this.routeWard=Math.max(0,this.routeWard-d);
     this.schedule();this.updateRouteAction();this.advanceActors();this.updateMarkers();this.spawnDueShots();this.shootWeapons();this.advanceFriendly();this.resolveBeams();
     if(this.mode==="playing"){this.advanceHostiles();this.bodyContacts();this.updateDrops();this.creditFormations();}
+    if(this.mode==="playing"&&this.boss&&!this.boss.dead)this.updateGuardianGuidance(this.boss);
     this.actors=this.actors.filter(a=>!a.dead);this.petals=this.petals.filter(e=>{e.life-=d;e.x+=e.vx*d;e.y+=e.vy*d;return e.life>0;});
     this.bursts=this.bursts.filter(e=>(e.life-=d)>0);
     if(this.mode==="playing"&&this.exitAt!==null&&this.t>=this.exitAt){
@@ -334,14 +361,14 @@ class Flight{
   }
   slot(a,id,hp,pattern,interval,warn,first){
     return {id,owner:this.run+'/'+a.id+'/'+id+'/1',generation:1,hp,maxHp:hp,active:true,breakable:hp>0,pattern,
-      interval:interval*(this.assist?1.20:1),warnSec:warn,next:this.t+first,warning:0,locked:false,eligible:false,tellId:0,angle:0,count:0,x:a.x,y:a.y,r:hp?12:0};
+      interval:interval*this.volleySpacing*(this.assist?1.20:1),warnSec:warn+(this.volleySpacing-1),next:this.t+first,warning:0,locked:false,eligible:false,tellId:0,angle:0,count:0,x:a.x,y:a.y,r:hp?12:0};
   }
   makeBoss(e){
     const meta=data.bosses.get(e.actor),spec=meta.script||global.SkiesBosses.choreography[e.actor];
     const width=meta.kind==="routeGuardian"?144:(e.actor==="B01"?276:e.actor==="B02"?266:248);
     const reg=global.SkiesBosses.registration(e.actor,width,meta.registration),a={id:this.id(e.actor),kind:e.actor,meta,spec,reg,width,height:reg.height,
       x:195,y:150,rotation:0,core:{x:195,y:150,r:29},r:29,hp:e.bodyHP,maxHp:e.bodyHP,born:this.t,visible:true,carrier:false,
-      boss:true,phase:e.actor==="B02"?"clamped":"guarded",slots:[],stagger:0,handed:false,fate:meta.fate};
+      boss:true,watch:{nextCheck:this.t,lastProgress:this.t,signature:""},guidance:null,phase:e.actor==="B02"?"clamped":"guarded",slots:[],stagger:0,handed:false,fate:meta.fate};
     if(meta.kind==="routeGuardian"){
       const first=this.stage.ordinal===1;
       a.slots=[
@@ -525,7 +552,7 @@ class Flight{
         a.core.x=a.x;a.core.y=a.y;for(const s of a.slots){s.x=a.x+(s.breakable?12:0);s.y=a.y+(s.breakable?10:4);}
       }
       const moving=a.maneuver&&this.t<a.maneuver.arrive;
-      const eligible=a.visible&&(a.boss||(!resting&&!moving&&a.y<=this.hero.y-38&&a.y>=28))&&!(this.t<a.stagger);
+      const eligible=this.t>=this.safeUntil&&a.visible&&(a.boss||(!resting&&!moving&&a.y<=this.hero.y-38&&a.y>=28))&&!(this.t<a.stagger);
       for(const s of a.slots){
         if(!s.active)continue;
         if(!eligible){s.eligible=false;s.locked=false;s.warning=0;continue;}
@@ -534,7 +561,7 @@ class Flight{
           s.eligible=true;s.next=Math.max(s.next,this.t+s.warnSec);
         }
         this.updateSlot(a,s);
-        if(s.listening)s.beatOpen=s.count>0&&s.count%4===0;
+        if(s.listening)s.beatOpen=!!a.guidance||(s.count>0&&s.count%4===0);
       }
     }
   }
@@ -544,7 +571,7 @@ class Flight{
     s.warning=clamp(1-(s.next-this.t)/s.warnSec,.01,1);
     if(this.t+1e-6<s.next)return;
     // Ordinary crossfire gives assisted steering a little more time to react.
-    const speedScale=this.assist?(a.boss ? .80 : .78):1;
+    const speedScale=(this.assist?(a.boss ? .80 : .78):1)*(a.guidance ? .78 : 1)/Math.sqrt(this.volleySpacing);
     const send=(ang,speed,delay,ox,oy,kind)=>{this.pending.push({at:this.t+delay,owner:s.owner,x:s.x+ox,y:s.y+oy,angle:ang,speed:speed*speedScale,kind});};
     if(a.boss){if(s.pattern==="knot")global.SkiesBosses.volley("paw",s.count,s.angle,send);
       else global.SkiesBosses.volley(s.pattern,s.count,s.angle,send);}
@@ -555,7 +582,7 @@ class Flight{
       angles.forEach((spread,i)=>send(s.angle+spread*DEG,speed,idx===2||idx===5?i*.23:0,0,0,main));
     }
     s.firedAt=this.t;
-    s.count++;s.warning=0;s.locked=false;s.next=this.t+s.interval*((a.boss&&a.phase==="exposed")?.86:1);
+    s.count++;s.warning=0;s.locked=false;s.next=this.t+s.interval*(a.guidance?1.5:(a.boss&&a.phase==="exposed")?.86:1);
   }
   spawnDueShots(){
     const later=[];for(const p of this.pending){
@@ -729,6 +756,49 @@ class Flight{
     const floor=rescued?Math.ceil(a.maxHp*(a.kind==="B16"?.42:.32)):bound||missingSource?1:0;
     a.hp=Math.max(floor,a.hp-amount);
     if(a.hp<=0)this.destroy(a);
+  }
+  // Sample simulation time, so backgrounding or pausing costs no rescue time.
+  // Health and rescue milestones are monotonic inside a phase. Ordinary movement,
+  // shots hitting an invulnerable core and a drum's repeating beat are not progress.
+  updateGuardianGuidance(a){
+    const watch=a.watch;
+    if(this.t<watch.nextCheck)return;
+    watch.nextCheck=this.t+.2;
+    const markers=this.markers.filter(m=>m.active&&!m.locked);
+    const progress=[a.phase,Math.ceil(a.hp),this.objDone,a.rescue?.index,
+      ...a.slots.map(slot=>Math.ceil(slot.hp)),
+      ...markers.map(m=>m.id+":"+Math.floor((m.progress||0)*10)+":"+Math.ceil(m.hp||0))].join("|");
+    if(progress!==watch.signature){watch.signature=progress;watch.lastProgress=this.t;}
+    const idle=this.t-watch.lastProgress,age=this.t-a.born;
+    // Small incidental hits from a rider circling the edge must not reset the whole encounter forever.
+    const remaining=Math.min(GUARDIAN_ESCAPE_SEC-idle,GUARDIAN_LIMIT_SEC-age);
+    if(remaining<=0){
+      this.finish("failed","guardianEscaped");
+      return;
+    }
+    if(!a.guidance&&idle<GUARDIAN_HINT_SEC&&age<GUARDIAN_LATE_HINT_SEC)return;
+    if(!a.guidance){
+      for(const slot of a.slots){
+        if(slot.breakable)slot.r+=6;
+        // Restore a complete visible warning before the slower guided volleys begin.
+        slot.locked=false;slot.warning=0;slot.next=Math.max(slot.next,this.t+slot.warnSec+1);
+      }
+      this.emit("guardianGuidance",{id:a.kind});
+    }
+    const mark=markers.find(m=>m.kind==="guardianTask"||m.kind==="post"||m.kind==="seam") ||
+      (this.objDone<this.objNeed&&markers.find(m=>m.kind==="objective"||m.kind==="fare"));
+    const tool=a.slots.find(slot=>slot.active&&slot.breakable&&!slot.wardLocked&&
+      (slot.id===a.meta.tool||a.kind==="B02"||a.kind==="B01"));
+    const aim=mark?!!mark.destructible:true;
+    const point=mark||tool||a.core;
+    let en=aim?"Line up below the ring and keep firing":"Fly into the ring";
+    let zhHant=aim?"飛到光圈下方，持續射擊":"飛進光圈";
+    if(mark?.verb==="escort"||mark?.verb==="holdRoute"||mark?.verb==="trackSource"){
+      en="Stay beside the ring as it moves";zhHant="跟著光圈移動，留在圈內";
+    }
+    const secondsLeft=Math.ceil(remaining);
+    if(secondsLeft<=15){en+=" · Guardian leaves in "+secondsLeft+"s";zhHant+="・守關者將於 "+secondsLeft+" 秒後撤離";}
+    a.guidance={x:point.x,y:point.y,r:point.r,kind:aim?"aim":"move",en,zhHant,secondsLeft};
   }
   nextGuardianTask(a){
     const flow=a.rescue;
@@ -951,7 +1021,7 @@ class Flight{
       this.emit("formation",{id:f.id,charge:this.g.charge,formations:this.formations});}
   }
   hurt(){
-    if(this.mode!=="playing"||this.hero.inv>0)return;
+    if(this.mode!=="playing"||this.t<this.safeUntil||this.hero.inv>0)return;
     if(this.routeWard>0){
       this.routeWard=0;this.hero.inv=.85;this.emit("routeWardBreak");return;
     }
@@ -1030,7 +1100,7 @@ class Flight{
       else if(m.verb==="crossWake")m.x=m.bx+35*Math.sin(m.age*.56);
       else if(m.verb==="crossGap")m.x=m.bx+24*Math.sin(m.age*.72);
       if(m.destructible){
-        if(!this.objective.exitReady&&this.t>=m.nextShot){m.nextShot=this.t+3.7;const angle=Math.atan2(this.hero.x-m.x,this.hero.y-m.y);
+        if(this.t>=this.safeUntil&&!this.objective.exitReady&&this.t>=m.nextShot){m.nextShot=this.t+3.7;const angle=Math.atan2(this.hero.x-m.x,this.hero.y-m.y);
           this.pending.push({at:this.t+.5,owner:m.owner,x:m.x,y:m.y,angle,speed:101,kind:"shot_seed"});}
       }else if(nearSegment(this.lastHero.x,this.lastHero.y,this.hero.x,this.hero.y,m.x,m.y,m.r+3)!==Infinity){
         m.held+=FIXED;if(m.verb!=="holdRoute"&&m.verb!=="escort"&&m.verb!=="trackSource"||m.held>=.42)this.completeMarker(m);

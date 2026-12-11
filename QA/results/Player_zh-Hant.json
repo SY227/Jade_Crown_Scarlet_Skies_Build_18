@@ -1,0 +1,42 @@
+{
+  "locale": "zh-Hant",
+  "viewport": [
+    320,
+    568
+  ],
+  "desktopHost": "WebKitGTK 4.1 with production JS bridge and test storage transport",
+  "checks": {
+    "primaryDirectToS01": true,
+    "flightReadyFromTitleTapSeconds": 2.57,
+    "initialGoal": "拖曳操控飛劍",
+    "steeringMovement": 50.7,
+    "steerFromTitleTapSeconds": 4.81,
+    "nextGoal": "飛向掉落的渡籤",
+    "pauseResume": true,
+    "optionalPrologue": [
+      "七聲叩舷",
+      "第七枚渡籤",
+      "一躍出欄"
+    ],
+    "homeNavigation": [
+      "settings",
+      "routes",
+      "armory",
+      "gallery"
+    ],
+    "legacySaveLaunchStages": [
+      7,
+      48
+    ]
+  },
+  "bundledRequests": 206,
+  "externalRequests": [],
+  "missing": [],
+  "jsFaults": [],
+  "sha256": {
+    "ui.js": "2dbb2cd20a1bd4d28c6930dabd82ddcba45baf95778d42ed5db987513b3eb09a",
+    "engine.js": "1569de56a5a734b52b4419d95c1ecb11fab659c9541a82cda140bcecee1a3e06",
+    "flight.js": "401cfc310c1372dbb0ae10bdc228c143a67fc6b3b40e3744b0e6b8c2c43a1fa6",
+    "index.html": "21c22239a5814d5beece0464fe95d6382d4829ac92539d0821cd4d54df7722fd"
+  }
+}
