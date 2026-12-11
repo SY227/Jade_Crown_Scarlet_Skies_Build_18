@@ -1,0 +1,154 @@
+{
+  "formatVersion": 1,
+  "renderEngine": "Blender 4.3.2 Cycles",
+  "items": [
+    {
+      "id": "jade_flight_sword",
+      "nameEn": "Phoenix-Jade Flight Sword",
+      "nameZhHant": "鳳紋御風劍",
+      "region": "South Gate / Crown and First Ferry",
+      "description": "A-Ling’s sword has a gilt phoenix wing guard, ridged nephrite blade and red flight cord. The return to the first ferry restores the matching gilt-and-jade detail.",
+      "file": "jade_flight_sword.png",
+      "path": "assets/blender/jade_flight_sword.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "jade_flight_sword_turntable.png",
+      "turntablePath": "assets/blender/jade_flight_sword_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "bitten_bamboo_fare",
+      "nameEn": "The Bitten Bamboo Fare",
+      "nameZhHant": "咬痕竹渡籤",
+      "region": "Reed Ferry",
+      "description": "Two distinct notches interrupt the upper edge. The raised ferry mark and the seven cut marks sit below a threaded, open cord hole.",
+      "file": "bitten_bamboo_fare.png",
+      "path": "assets/blender/bitten_bamboo_fare.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "bitten_bamboo_fare_turntable.png",
+      "turntablePath": "assets/blender/bitten_bamboo_fare_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "service_bell",
+      "nameEn": "Western Service Bell",
+      "nameZhHant": "西岸急救鐘",
+      "region": "Bell-Salt Coast",
+      "description": "The salt-stair bell carries raised wave marks and a removable jade clapper. The supplied animation rings and settles around the suspension point.",
+      "file": "service_bell.png",
+      "path": "assets/blender/service_bell.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "service_bell_turntable.png",
+      "turntablePath": "assets/blender/service_bell_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "seven_sluice",
+      "nameEn": "Seven-Sluice Regulator",
+      "nameZhHant": "七閘調水儀",
+      "region": "Seven-Sluice Straits",
+      "description": "Seven shutter assemblies retain separate pivots and lift tracks; each gate carries its own raised crest above the green channel.",
+      "file": "seven_sluice.png",
+      "path": "assets/blender/seven_sluice.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "seven_sluice_turntable.png",
+      "turntablePath": "assets/blender/seven_sluice_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "kiln_gate",
+      "nameEn": "South Gate Dispatch Kiln",
+      "nameZhHant": "宮驛南門詔窯",
+      "region": "South Gate Dispatch",
+      "description": "Turned-up roofs, banked embers and two ceramic chimneys mark the kiln where damp fare slips risk being fired into tiles.",
+      "file": "kiln_gate.png",
+      "path": "assets/blender/kiln_gate.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "kiln_gate_turntable.png",
+      "turntablePath": "assets/blender/kiln_gate_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "court_crown",
+      "nameEn": "Vacant Court Crown",
+      "nameZhHant": "空位玉冠",
+      "region": "Crown and First Ferry",
+      "description": "A hollow circlet holds six independent gilt leaves. A vacancy remains visible through the center behind the jade and garnet inlays.",
+      "file": "court_crown.png",
+      "path": "assets/blender/court_crown.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "court_crown_turntable.png",
+      "turntablePath": "assets/blender/court_crown_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    },
+    {
+      "id": "tide_drum",
+      "nameEn": "Ren’s Tide Drum",
+      "nameZhHant": "蓮的潮鼓",
+      "region": "Bell-Salt Coast",
+      "description": "Ren’s portable red-lacquer drum has two skins, tension lacing, a tidal emblem and two crossed sticks.",
+      "file": "tide_drum.png",
+      "path": "assets/blender/tide_drum.png",
+      "size": [
+        512,
+        512
+      ],
+      "turntableFile": "tide_drum_turntable.png",
+      "turntablePath": "assets/blender/tide_drum_turntable.png",
+      "turntableSize": [
+        256,
+        256
+      ],
+      "turntableFrames": 24,
+      "turntableDurationMs": 3120
+    }
+  ],
+  "artEdition": "Chibi pocket relics"
+}

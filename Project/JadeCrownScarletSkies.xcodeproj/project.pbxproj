@@ -1,0 +1,586 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+
+	};
+	"objectVersion" = "56";
+	"objects" = {
+		"E25CA107D01A254A12000001" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "file.storyboard";
+			"path" = "App/FlightLaunch.storyboard";
+			"sourceTree" = "<group>";
+		};
+		"E25CA107D01A254A12000002" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E25CA107D01A254A12000001";
+		};
+		"6D5AC4400D4B2F2BE86B702C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/ScarletSkiesApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"FF5C21453308A375955418EB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/GameHost.swift";
+			"sourceTree" = "<group>";
+		};
+		"F14E0ECD41F65D484B25CCFA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/GameResource.swift";
+			"sourceTree" = "<group>";
+		};
+		"29571C07A37BB68322FAA31B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "App/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"8E89E2E9C3BF90440B5B73A5" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "App/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"80F3F373DE4E953F24E4DC7F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "App/en.lproj/InfoPlist.strings";
+			"sourceTree" = "<group>";
+			"name" = "en";
+		};
+		"58A33316E696D0CED66D49AA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"path" = "App/zh-Hant.lproj/InfoPlist.strings";
+			"sourceTree" = "<group>";
+			"name" = "zh-Hant";
+		};
+		"8C7815F6C9019CB936885453" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"path" = "Web";
+			"sourceTree" = "<group>";
+		};
+		"C90D270A0B50E0524E807C89" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Tests/CampaignTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"E271A443FC19A9986A606372" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "UITests/GameLaunchUITests.swift";
+			"sourceTree" = "<group>";
+		};
+		"05B01F9614EB0255458FBBD7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/GameSave.swift";
+			"sourceTree" = "<group>";
+		};
+		"01464BD868B1E2119DD92510" = {
+			"isa" = "PBXVariantGroup";
+			"children" = (
+				"80F3F373DE4E953F24E4DC7F",
+				"58A33316E696D0CED66D49AA",
+			);
+			"name" = "InfoPlist.strings";
+			"sourceTree" = "<group>";
+		};
+		"82D0A5D130C773F000A989D1" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = "0";
+			"path" = "JadeCrownScarletSkies.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"82D0A5E030C773F200A989D1" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = "0";
+			"path" = "JadeCrownScarletSkiesTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"82D0A5EA30C773F200A989D1" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = "0";
+			"path" = "JadeCrownScarletSkiesUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"6D8C08BEDF3C2BC93C158343" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"82D0A5D130C773F000A989D1",
+				"82D0A5E030C773F200A989D1",
+				"82D0A5EA30C773F200A989D1",
+			);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"6F7A24E08B65E9FD33FF0C45" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"6D5AC4400D4B2F2BE86B702C",
+				"FF5C21453308A375955418EB",
+				"F14E0ECD41F65D484B25CCFA",
+				"29571C07A37BB68322FAA31B",
+				"E25CA107D01A254A12000001",
+				"8E89E2E9C3BF90440B5B73A5",
+				"01464BD868B1E2119DD92510",
+				"8C7815F6C9019CB936885453",
+				"C90D270A0B50E0524E807C89",
+				"E271A443FC19A9986A606372",
+				"05B01F9614EB0255458FBBD7",
+				"6D8C08BEDF3C2BC93C158343",
+			);
+			"sourceTree" = "<group>";
+		};
+		"1AB6EC546066BD036136E218" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"DEVELOPMENT_TEAM" = "G6LPGF3534";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu17";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ONLY_ACTIVE_ARCH" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"EBE6FCE3448A8C2B3A47DC4E" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"DEVELOPMENT_TEAM" = "G6LPGF3534";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"GCC_C_LANGUAGE_STANDARD" = "gnu17";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"VALIDATE_PRODUCT" = "YES";
+			};
+			"name" = "Release";
+		};
+		"0568C609B54F809640852E56" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"1AB6EC546066BD036136E218",
+				"EBE6FCE3448A8C2B3A47DC4E",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"846B56472CFF5779DCA4A73E" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-Skies";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Scarlet Skies";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.games";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchStoryboardName" = "FlightLaunch";
+				"INFOPLIST_KEY_UIRequiresFullScreen" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait";
+			};
+			"name" = "Debug";
+		};
+		"E7718AB14FF92AB721CE5B6C" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-Skies";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Scarlet Skies";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.games";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchStoryboardName" = "FlightLaunch";
+				"INFOPLIST_KEY_UIRequiresFullScreen" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait";
+			};
+			"name" = "Release";
+		};
+		"A2FCAC823A2A54C6ABF7645C" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"846B56472CFF5779DCA4A73E",
+				"E7718AB14FF92AB721CE5B6C",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"1ED5EC2846E34490D74850C8" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-SkiesTests";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/JadeCrownScarletSkies.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JadeCrownScarletSkies";
+			};
+			"name" = "Debug";
+		};
+		"8348876D9250BBCB1B1E1C59" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-SkiesTests";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/JadeCrownScarletSkies.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JadeCrownScarletSkies";
+			};
+			"name" = "Release";
+		};
+		"0F6560F8ABD0854C8EBEA72D" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"1ED5EC2846E34490D74850C8",
+				"8348876D9250BBCB1B1E1C59",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"1CDCFE39D2C06344470F6B48" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-SkiesUITests";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_TARGET_NAME" = "JadeCrownScarletSkies";
+			};
+			"name" = "Debug";
+		};
+		"42410C42748B5B65D1A64DDE" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-SkiesUITests";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "18";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_TARGET_NAME" = "JadeCrownScarletSkies";
+			};
+			"name" = "Release";
+		};
+		"59FD75525E0D0B1446EBA44B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"1CDCFE39D2C06344470F6B48",
+				"42410C42748B5B65D1A64DDE",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+		};
+		"06E3CD732339EAB406D42D39" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6D5AC4400D4B2F2BE86B702C";
+		};
+		"E9A276011F7421214CF411AE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FF5C21453308A375955418EB";
+		};
+		"D8FF81A35728C34F7E43D6EC" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F14E0ECD41F65D484B25CCFA";
+		};
+		"691E7A5334449E14581B6303" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "05B01F9614EB0255458FBBD7";
+		};
+		"87F8D305F53DFBC8E63CC0BB" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"06E3CD732339EAB406D42D39",
+				"E9A276011F7421214CF411AE",
+				"D8FF81A35728C34F7E43D6EC",
+				"691E7A5334449E14581B6303",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"F286D20C4FF5113B78BEE652" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"94A4E2524954FD371C2674A2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "29571C07A37BB68322FAA31B";
+		};
+		"0A8A95431EC048FB7C7C6EBE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8E89E2E9C3BF90440B5B73A5";
+		};
+		"1C5357EF53AE7B12E74C5619" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "01464BD868B1E2119DD92510";
+		};
+		"946B59035BED87227B5B5638" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8C7815F6C9019CB936885453";
+		};
+		"99B9D28A8BF63FA39682ACA8" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"94A4E2524954FD371C2674A2",
+				"0A8A95431EC048FB7C7C6EBE",
+				"1C5357EF53AE7B12E74C5619",
+				"946B59035BED87227B5B5638",
+				"E25CA107D01A254A12000002",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"82D0A5D030C773F000A989D1" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "A2FCAC823A2A54C6ABF7645C";
+			"buildPhases" = (
+				"87F8D305F53DFBC8E63CC0BB",
+				"F286D20C4FF5113B78BEE652",
+				"99B9D28A8BF63FA39682ACA8",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"name" = "JadeCrownScarletSkies";
+			"productName" = "JadeCrownScarletSkies";
+			"productReference" = "82D0A5D130C773F000A989D1";
+			"productType" = "com.apple.product-type.application";
+		};
+		"F7A0E9BEA2508D768C094AE6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C90D270A0B50E0524E807C89";
+		};
+		"F0D79769FF41895784C41E91" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"F7A0E9BEA2508D768C094AE6",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"7206FA7BC7D18AB6331DF4B9" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"69A2CF224D7E5D7BA7060CBC" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"8D7034D1368A5D0AC9673B60" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "8DE9077CD10C6BD0CC5E2D45";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "82D0A5D030C773F000A989D1";
+			"remoteInfo" = "JadeCrownScarletSkies";
+		};
+		"DA380CD43880F40D0E6E358C" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "82D0A5D030C773F000A989D1";
+			"targetProxy" = "8D7034D1368A5D0AC9673B60";
+		};
+		"82D0A5DF30C773F200A989D1" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "0F6560F8ABD0854C8EBEA72D";
+			"buildPhases" = (
+				"F0D79769FF41895784C41E91",
+				"7206FA7BC7D18AB6331DF4B9",
+				"69A2CF224D7E5D7BA7060CBC",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"DA380CD43880F40D0E6E358C",
+			);
+			"name" = "JadeCrownScarletSkiesTests";
+			"productName" = "JadeCrownScarletSkiesTests";
+			"productReference" = "82D0A5E030C773F200A989D1";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+		};
+		"DCF42A250456431730A1F28C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E271A443FC19A9986A606372";
+		};
+		"05FCA161DA4AAE301DCA8EBC" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"DCF42A250456431730A1F28C",
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"6CB88D61BB41F56D2E94928E" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"A111A5A0305BF5E2CB375F90" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"B6D6414DFE782F80F28BBCBD" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "8DE9077CD10C6BD0CC5E2D45";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "82D0A5D030C773F000A989D1";
+			"remoteInfo" = "JadeCrownScarletSkies";
+		};
+		"CCBE590567E5ABE63D9AA6DB" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "82D0A5D030C773F000A989D1";
+			"targetProxy" = "B6D6414DFE782F80F28BBCBD";
+		};
+		"82D0A5E930C773F200A989D1" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "59FD75525E0D0B1446EBA44B";
+			"buildPhases" = (
+				"05FCA161DA4AAE301DCA8EBC",
+				"6CB88D61BB41F56D2E94928E",
+				"A111A5A0305BF5E2CB375F90",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"CCBE590567E5ABE63D9AA6DB",
+			);
+			"name" = "JadeCrownScarletSkiesUITests";
+			"productName" = "JadeCrownScarletSkiesUITests";
+			"productReference" = "82D0A5EA30C773F200A989D1";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+		};
+		"8DE9077CD10C6BD0CC5E2D45" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "YES";
+				"LastUpgradeCheck" = "1600";
+				"LastSwiftUpdateCheck" = "1600";
+				"TargetAttributes" = {
+					"82D0A5D030C773F000A989D1" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+					"82D0A5DF30C773F200A989D1" = {
+						"CreatedOnToolsVersion" = "16.0";
+						"TestTargetID" = "82D0A5D030C773F000A989D1";
+					};
+					"82D0A5E930C773F200A989D1" = {
+						"CreatedOnToolsVersion" = "16.0";
+						"TestTargetID" = "82D0A5D030C773F000A989D1";
+					};
+				};
+			};
+			"buildConfigurationList" = "0568C609B54F809640852E56";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = "0";
+			"knownRegions" = (
+				"en",
+				"zh-Hant",
+				"Base",
+			);
+			"mainGroup" = "6F7A24E08B65E9FD33FF0C45";
+			"productRefGroup" = "6D8C08BEDF3C2BC93C158343";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"82D0A5D030C773F000A989D1",
+				"82D0A5DF30C773F200A989D1",
+				"82D0A5E930C773F200A989D1",
+			);
+		};
+	};
+	"rootObject" = "8DE9077CD10C6BD0CC5E2D45";
+}
