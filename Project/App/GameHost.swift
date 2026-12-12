@@ -8,6 +8,7 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
     private let save: GameSave
     private let websiteDataStore: WKWebsiteDataStore
     private let assets = BundledGameScheme()
+    private let leaderboards = CircuitLeaderboard()
     private var active = true
     private var hasLoaded = false
     private var recoveryAttempts = 0
@@ -64,6 +65,7 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
               values[key]=raw;
               return send('save',{key,raw});
             },
+            leaderboard:(immortal, score=null)=>send('leaderboard',{immortal:immortal===true,score}),
             feedback:kind=>['hit','seal','equip'].includes(kind) ? send('feedback',{kind}) : Promise.resolve(false)
           })});
         })();
@@ -113,6 +115,21 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
             let ok = save.save(raw, for: key)
             if ok { updateBootstrap(in: webView.configuration.userContentController) }
             return (ok, nil)
+        }
+        if action == "leaderboard" {
+            guard active, let presenter = webView.window?.rootViewController,
+                  let immortal = args["immortal"] as? Bool else { return ("unavailable", nil) }
+            let score: Int?
+            if args["score"] is NSNull {
+                score = nil
+            } else {
+                guard let points = args["score"] as? Int, (1...2_147_483_647).contains(points) else {
+                    return ("unavailable", nil)
+                }
+                score = points
+            }
+            let status = await leaderboards.open(from: presenter, immortal: immortal, score: score)
+            return (status, nil)
         }
         if action == "feedback" {
             return (feedback(args["kind"] as? String ?? ""), nil)

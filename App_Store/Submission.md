@@ -1,15 +1,15 @@
-# App Store handoff · 1.0 (19)
+# App Store handoff · 1.0 (20)
 
 ## App Review notes
 
 Jade Crown: Scarlet Skies is a portrait iPhone sword-flight shooter with 48 stages. Select Start from Beginning to enter S01. The illustrated opening can be replayed from Prologue. Campaign Map opens available stage briefings. Drag to steer. Your character fires automatically. Pause is in the upper corner. Players can switch between English and Traditional Chinese in the game.
 
-On Campaign Map, Daily Sortie offers a seeded challenge using standard equipment. After clearing S48, the player can also enter the eight-guardian circuit. Replay scores and badges are stored on the device.
+On Campaign Map, Daily Sortie offers a seeded challenge using standard equipment. After clearing S48, the player can also enter the eight-guardian circuit. Replay scores and badges are stored on the device. On iPhone, players can choose to share a completed eight-guardian circuit score through Game Center. Each regional finale also unlocks a local two-guardian rush.
 
 All 48 stages, the full story and every earned item are included for free. Clear each route to open the next. After completing S06, tap Fly to proceed directly to S07. The complete campaign works offline. Progress and settings stay on the device.
 
 Bundle ID: `SY0227.Jade-Crown--Scarlet-Skies`  
-Marketing version: `1.0` · Build: `19`
+Marketing version: `1.0` · Build: `20`
 
 ## Suggested store copy
 
@@ -42,6 +42,17 @@ The journey spans 48 stages in eight regions. The entire story is free to play o
 
 八個地域，共四十八關。完整旅程皆可免費離線遊玩，每次通關後即可前往下一關。遊戲內可隨時切換英文與繁體中文。
 
+## Game Center setup
+
+Enable Game Center for the app ID and include these two classic leaderboards in the submitted version. Both use the best integer score, with higher scores first. The iPhone game prompts for Game Center only when a player opens a board or shares a completed eight-duel run.
+
+| Leaderboard ID | English | 繁體中文 |
+| --- | --- | --- |
+| `scarlet.circuit.normal` | Guardian Circuit | 八境連戰 |
+| `scarlet.circuit.immortal` | Immortal Cultivator Circuit | 登仙境八境連戰 |
+
+Use a sandbox account to check both leaderboard views and a score submission before distribution. [Apple’s Game Center leaderboard guide](https://developer.apple.com/documentation/gamekit/gkleaderboard)
+
 ## Native release evidence
 
 On a signing Mac, open the installed Project folder and run:
@@ -52,7 +63,7 @@ bash Tools/mac_qa.sh --archive
 
 Inspect the native test results and signed device archive in Xcode. On a physical iPhone, check portrait safe areas, the first-run sword flight, steering near the screen edges, a hit during a dense wave, pause and resume, speaker/headphone mix, and the saved loadout after relaunch. With network access disabled, play through the end of S06 and launch S07 from its results. Verify a previously earned late-stage checkpoint can continue without a sign-in.
 
-In App Store Connect, select the existing app record and confirm marketing version 1.0 and build 19. Complete the questionnaire and privacy fields, supply the public support and privacy-policy URLs, and use screenshots from this build. Verify the public privacy URL is reachable and matches the bundled page.
+In App Store Connect, select the existing app record and confirm marketing version 1.0 and build 20. Complete the questionnaire and privacy fields, supply the public support and privacy-policy URLs, and use screenshots from this build. Verify the public privacy URL is reachable and matches the bundled page.
 
 ### App Store account configuration
 

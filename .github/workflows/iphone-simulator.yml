@@ -1,0 +1,20 @@
+name: iPhone simulator
+on:
+  pull_request:
+    paths:
+      - 'Project/**'
+      - 'Run_Scarlet_Skies_Build_*_QA.sh'
+      - '.github/workflows/iphone-simulator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test on iPhone simulator
+        run: bash Project/Tools/mac_qa.sh

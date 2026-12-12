@@ -16,7 +16,7 @@ import tempfile
 
 
 APP = "JadeCrownScarletSkies"
-INSTALL_NAME = "Jade_Crown_Scarlet_Skies_Build_19"
+INSTALL_NAME = "Jade_Crown_Scarlet_Skies_Build_20"
 BOOT_ERROR = re.compile(
     r"data migration failed|failed to boot (?:the |an? )?(?:cloned )?(?:device|simulator)|"
     r"unable to boot (?:the |an? )?(?:cloned )?(?:device|simulator)|simulator device failed to boot|"
@@ -43,7 +43,7 @@ def project_root(path):
     pbx = path / (APP + ".xcodeproj") / "project.pbxproj"
     if pbx.is_file():
         builds = re.findall(r'"?CURRENT_PROJECT_VERSION"?\s*=\s*"?(\d+)"?\s*;', pbx.read_text())
-        if builds and set(builds) == {"19"}:
+        if builds and set(builds) == {"20"}:
             return path.resolve()
     return None
 
@@ -52,7 +52,7 @@ def locate(given):
     if given is not None:
         found = project_root(given)
         if found is None:
-            raise ValueError("The specified folder does not contain Scarlet Skies build 19: " + str(given))
+            raise ValueError("The specified folder does not contain Scarlet Skies build 20: " + str(given))
         return found
     beside_runner = project_root(Path(os.environ["SCARLET_QA_ROOT"]))
     if beside_runner is not None:
@@ -65,7 +65,7 @@ def locate(given):
         found = project_root(candidate)
         if found is not None:
             return found
-    raise ValueError("Build 19 was not found on Desktop. Pass --project '/path/to/Project'.")
+    raise ValueError("Build 20 was not found on Desktop. Pass --project '/path/to/Project'.")
 
 
 def record(run, message):
@@ -245,7 +245,7 @@ def attempt(run, number, device, base, root):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="Run_Scarlet_Skies_Build_19_QA.sh", description="Run both build configurations and all native build 19 tests on the installed Mac project.")
+    parser = argparse.ArgumentParser(prog="Run_Scarlet_Skies_Build_20_QA.sh", description="Run both build configurations and all native build 20 tests on the installed Mac project.")
     parser.add_argument("--project", type=Path, help="Project folder, installation folder, or Xcode project")
     parser.add_argument("--archive", action="store_true", help="also build and verify a signed Release archive for iPhone")
     parser.add_argument("--simulator", help="use this available iPhone UDID only")
@@ -260,7 +260,7 @@ def main():
         root = locate(opt.project)
         record(run, "Project: " + str(root))
         project = str(root / (APP + ".xcodeproj"))
-        code = phase(run, "Build 19 project integrity", [sys.executable, "-I", str(root / "Tools/check_project.py")],
+        code = phase(run, "Build 20 project integrity", [sys.executable, "-I", str(root / "Tools/check_project.py")],
                      run / "project.log", 120)
         if code:
             return code

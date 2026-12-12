@@ -357,9 +357,13 @@ def validate(root):
     resources = build_refs['PBXResourcesBuildPhase']
     need(any(x.get('path')=='Web' and x.get('lastKnownFileType')=='folder' for x in resources),'Web must be copied as a folder reference')
     need(any(x.get('path')=='App/PrivacyInfo.xcprivacy' for x in resources),'Missing privacy resource')
-    need(all(s.get('CURRENT_PROJECT_VERSION') == '19' and s.get('INFOPLIST_KEY_UILaunchStoryboardName') == 'FlightLaunch' for s in configs),
-         'Expected Build 19 with the painted launch screen in both app configurations')
+    need(all(s.get('CURRENT_PROJECT_VERSION') == '20' and s.get('INFOPLIST_KEY_UILaunchStoryboardName') == 'FlightLaunch' for s in configs),
+         'Expected Build 20 with the painted launch screen in both app configurations')
     need(any(x.get('path') == 'App/FlightLaunch.storyboard' for x in resources),'Missing compiled launch screen resource')
+    need(all(plistlib.loads((root / s['CODE_SIGN_ENTITLEMENTS']).read_bytes()).get('com.apple.developer.game-center') is True for s in configs),
+         'Game Center entitlement missing from application configuration')
+    need(any(x.get('path') == 'App/CircuitLeaderboard.swift' for x in build_refs['PBXSourcesBuildPhase']),
+         'Native circuit leaderboard code missing from app target')
     launch = ET.parse(root/'App/FlightLaunch.storyboard')
     launch_art = launch.find('.//imageView[@image="LaunchSky"]')
     need(launch_art is not None and launch_art.get('contentMode') == 'scaleAspectFill', 'Unexpected native launch art framing')

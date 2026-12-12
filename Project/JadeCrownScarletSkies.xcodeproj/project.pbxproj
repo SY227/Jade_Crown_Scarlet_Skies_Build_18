@@ -6,6 +6,22 @@
 	};
 	"objectVersion" = "56";
 	"objects" = {
+        "B02000000000000000000001" = {
+            "isa" = "PBXFileReference";
+            "lastKnownFileType" = "sourcecode.swift";
+            "path" = "App/CircuitLeaderboard.swift";
+            "sourceTree" = "<group>";
+        };
+        "B02000000000000000000002" = {
+            "isa" = "PBXBuildFile";
+            "fileRef" = "B02000000000000000000001";
+        };
+        "B02000000000000000000003" = {
+            "isa" = "PBXFileReference";
+            "lastKnownFileType" = "text.plist.entitlements";
+            "path" = "App/ScarletSkies.entitlements";
+            "sourceTree" = "<group>";
+        };
 		"E25CA107D01A254A12000001" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "file.storyboard";
@@ -129,6 +145,8 @@
 			"children" = (
 				"6D5AC4400D4B2F2BE86B702C",
 				"FF5C21453308A375955418EB",
+				"B02000000000000000000001",
+				"B02000000000000000000003",
 				"F14E0ECD41F65D484B25CCFA",
 				"29571C07A37BB68322FAA31B",
 				"E25CA107D01A254A12000001",
@@ -196,9 +214,10 @@
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
 				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-Skies";
+				"CODE_SIGN_ENTITLEMENTS" = "App/ScarletSkies.entitlements";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -221,9 +240,10 @@
 			"isa" = "XCBuildConfiguration";
 			"buildSettings" = {
 				"PRODUCT_BUNDLE_IDENTIFIER" = "SY0227.Jade-Crown--Scarlet-Skies";
+				"CODE_SIGN_ENTITLEMENTS" = "App/ScarletSkies.entitlements";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -258,7 +278,7 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -279,7 +299,7 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -309,7 +329,7 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -329,7 +349,7 @@
 				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"MARKETING_VERSION" = "1.0";
-				"CURRENT_PROJECT_VERSION" = "19";
+				"CURRENT_PROJECT_VERSION" = "20";
 				"CODE_SIGN_STYLE" = "Automatic";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"TARGETED_DEVICE_FAMILY" = "1";
@@ -373,6 +393,7 @@
 			"files" = (
 				"06E3CD732339EAB406D42D39",
 				"E9A276011F7421214CF411AE",
+				"B02000000000000000000002",
 				"D8FF81A35728C34F7E43D6EC",
 				"691E7A5334449E14581B6303",
 			);
@@ -551,6 +572,9 @@
 				"TargetAttributes" = {
 					"82D0A5D030C773F000A989D1" = {
 						"CreatedOnToolsVersion" = "16.0";
+						"SystemCapabilities" = {
+							"com.apple.GameCenter" = { "enabled" = "1"; };
+						};
 					};
 					"82D0A5DF30C773F200A989D1" = {
 						"CreatedOnToolsVersion" = "16.0";

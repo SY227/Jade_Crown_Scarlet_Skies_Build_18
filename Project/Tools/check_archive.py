@@ -24,7 +24,7 @@ def verify(project, archive):
         raise ValueError("Archive application product path differs from the selected scheme.")
     info = plistlib.loads((app / "Info.plist").read_bytes())
     required = {"CFBundleIdentifier": "SY0227.Jade-Crown--Scarlet-Skies",
-                "CFBundleShortVersionString": "1.0", "CFBundleVersion": "19",
+                "CFBundleShortVersionString": "1.0", "CFBundleVersion": "20",
                 "CFBundlePackageType": "APPL", "DTPlatformName": "iphoneos"}
     for key, expected in required.items():
         if str(info.get(key)) != expected:
@@ -55,6 +55,9 @@ def verify(project, archive):
         if digest(expected[path]) != digest(bundled[path]):
             raise ValueError(f"Archived offline game content differs at {path}.")
     subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)], check=True)
+    signed_entitlements = subprocess.check_output(["/usr/bin/codesign", "-d", "--entitlements", ":-", str(app)])
+    if plistlib.loads(signed_entitlements).get("com.apple.developer.game-center") is not True:
+        raise ValueError("Signed iPhone archive lacks the Game Center entitlement.")
     print(f"Verified signed iPhone archive {archive}, build {info['CFBundleVersion']}, "
           f"{len(expected)} bundled game files and the privacy manifest.")
 
