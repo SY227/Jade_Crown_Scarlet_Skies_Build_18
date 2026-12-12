@@ -62,8 +62,15 @@
     let previous = -1;
     function animate(now) {
       if (!canvas.isConnected) return;
-      const index = Math.floor((now - start) * .015) % frames.length;
-      if (index !== previous) { draw(frames[index]); previous = index; }
+      // The browser timestamps a refresh before dispatching its callbacks. The
+      // first refresh can therefore predate a mount performed in the same frame.
+      const elapsed = Math.max(0, now - start);
+      const index = Math.floor(elapsed * .015) % frames.length;
+      const frame = frames[index];
+      if (frame && index !== previous) {
+        draw(frame);
+        previous = index;
+      }
       requestAnimationFrame(animate);
     }
     animate(start);

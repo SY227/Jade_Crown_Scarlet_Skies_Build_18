@@ -50,7 +50,7 @@ function volley(a,s,send){
   const fixed=["rain","steam","eaves","basket","feather","fold"].includes(style);
   const aim=fixed?0:s.angle;
   const angles=patterns[style];
-  const beats=region>=6&&!light?(region>=7?4:3):1;
+  const beats=s.echoBeats??(region>=6&&!light?(region>=7?4:3):1);
   const tighter=region>=6?1.26:1;
   // Each spirit keeps its silhouette in a crowd: paired muzzle columns, fixed rain,
   // staggered cuts, wheel spokes or fanning echoes. Staggered beats share the lock.
@@ -84,6 +84,7 @@ function setTether(h,a,b){
 }
 function preview(f,a,s){
   s.practiceFire=f.assist;
+  if(f.campaignTempo)s.echoBeats=f.campaignTempo.spiritBeats[(a.i+s.count)%2];
   s.spiritTell=null;
   if(!a.signature||f.t<f.spiritReady||f.spiritHazards.some(h=>h.kind!=="reflection"&&h.active))return;
   const kind=a.signature;

@@ -91,6 +91,13 @@ function volleySpacing(stage){
   if(stage.regionId===6)return 1.23;
   return 1;
 }
+// On normal routes, introduce follow-up beats through Regions 4–5 before the
+// tile walls. Guardian entrance, mounting, wake and core intervals use seconds.
+const normalRouteTempo = {
+  4: {spiritBeats:[1,2], wakeWithMount:3.9, wakeAlone:2.4, core:2.2},
+  5: {spiritBeats:[2,2], entrance:2.05, mountInterval:2.4, wakeWithMount:2.6, wakeAlone:1.8, core:1.75},
+  6: {spiritBeats:[2,3], entrance:1.85, mountInterval:2.8, wakeWithMount:2.45, wakeAlone:1.45, core:1.5}
+};
 const GRAZES_PER_CHARGE=5, POINT_BLANK_RANGE=96, MAX_CHAIN_MULTIPLIER=4;
 const GUARDIAN_HINT_SEC=45,GUARDIAN_ESCAPE_SEC=90;
 const GUARDIAN_LATE_HINT_SEC=105,GUARDIAN_LIMIT_SEC=165;
@@ -134,6 +141,7 @@ class Flight{
     this.random=rng(this.seed);this.timingRandom=rng(this.seed^0x9e3779b9);
     this.tacticsRandom=rng((this.seed^0x736b7963)>>>0);
     this.immortal=this.opts.immortal===true;this.assist=!this.immortal&&!!this.opts.assist;
+    this.campaignTempo=this.assist||this.immortal||this.opts.guardianOnly||this.opts.dailySortie ? null : normalRouteTempo[this.stage.regionId];
     this.mode="playing";this.failureReason=null;
     this.safeUntil=quietApproach(this.stage);this.volleySpacing=volleySpacing(this.stage);this.t=0;this.bank=0;this.g=global.ScarletGear.fresh(this.opts.loadout);this.refresh();
     if(this.immortal)this.g.hp=1;
@@ -446,14 +454,15 @@ class Flight{
     }
     const design=global.SkiesBosses;
     const region=this.stage.regionId;
-    if(region>=6&&!this.assist){
+    if(!this.assist&&(this.campaignTempo?.mountInterval||region>=6)){
       // Independent sources trade off on a steady beat. Breaking one still
       // removes its fire and buys the player room to finish a rescue.
+      const beat=this.campaignTempo?.mountInterval??[2.48,2.45,2.36][region-6];
+      const entrance=this.campaignTempo?.entrance??1.25;
       for(const slot of a.slots){
-        const beat=[2.48,2.45,2.36][region-6];
         slot.interval*=beat/(slot===a.slots[0]?spec[3]:spec[4]);
         slot.warnSec=Math.max(1.02,slot.warnSec);
-        slot.next=this.t+(slot===a.slots[0]?1.25:1.85);
+        slot.next=this.t+entrance+(slot===a.slots[0]?0:.60);
       }
     }
     if(region>=3&&this.stage.ordinal%3===0){
@@ -915,11 +924,15 @@ class Flight{
   }
   rescueWake(a){
     const region=this.stage.regionId;
-    if(region<6||this.assist||a.coreSource||a.dead)return;
+    if((region<6&&!this.campaignTempo)||this.assist||a.coreSource||a.dead)return;
     // Once a mounting breaks, the loose ward casts a slower echo from the
     // center. The retired side and its projectiles stay clear.
     const oneMount=a.slots.slice(0,2).some(slot=>slot.active);
-    const interval=oneMount?2.22:1.25;
+    // A relay leaves one original mounting on duty while the player reaches
+    // its remaining marker. Give that task a readable single-source window.
+    if(this.campaignTempo && oneMount && a.rescue?.structure==="relay")return;
+    const interval=oneMount ? (this.campaignTempo?.wakeWithMount??2.22)
+                            : (this.campaignTempo?.wakeAlone??1.25);
     if(a.rescueWake){
       const wake=a.rescueWake;
       const nextInterval=interval*wake.cadenceScale;
@@ -940,7 +953,7 @@ class Flight{
     this.shots=this.shots.filter(q=>!owners.has(q.owner));
     const region=this.stage.regionId,late=region>=6;
     const pattern=global.SkiesBosses.coreScore(this.stage,a.spec,false);
-    const interval=late&&!this.assist?[1.28,1.32,1.26][region-6]:2.4;
+    const interval=this.campaignTempo?.core??(late&&!this.assist?[1.28,1.32,1.26][region-6]:2.4);
     const core=this.slot(a,a.kind==="B02"?"grudgeKnot":"heartSeal",0,pattern,interval,1.02,1.08);
     core.coreSource=true;core.x=a.core.x;core.y=a.core.y;
     a.slots.push(core);a.coreSource=core;

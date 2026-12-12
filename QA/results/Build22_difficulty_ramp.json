@@ -1,0 +1,342 @@
+{
+  "reference": "Jade Crown: Scarlet Skies 1.0 (21), ee004604d44c4cf31e347d10bb02bbd1b58f9f5e",
+  "candidate": "1.0 (22)",
+  "method": "48 independent normal campaign flights per run with the starter bow, native pickup rules, three hull, 60 Hz fixed simulation and 10 Hz steering. The stock and veteran pilots used seed 11, and the stock pilot also used seeds 22 and 33. Rates count unique hostile projectiles observed per simulated second in each phase, weighted by phase duration across the six stages. Persistent hazards are excluded. Pilot clears describe these automated controls.",
+  "reproduce": "node QA/seasoned_flights.cjs Project/Web /tmp/Scarlet-Ramp.json 11 stock --verify",
+  "comparisons": [
+    {
+      "policy": "stock",
+      "seed": 11,
+      "build21": {
+        "normalFirstAttemptClears": 39,
+        "routeShotsPerSecondR4toR6": [
+          1.07,
+          1.56,
+          4.6
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          1.84,
+          2.38,
+          10.7
+        ],
+        "clearsOfSixR4toR6": [
+          4,
+          6,
+          5
+        ],
+        "R5toR6GuardianMultiplier": 4.5
+      },
+      "build22": {
+        "normalFirstAttemptClears": 40,
+        "routeShotsPerSecondR4toR6": [
+          1.42,
+          2.8,
+          3.52
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          3.38,
+          4.83,
+          8.87
+        ],
+        "clearsOfSixR4toR6": [
+          4,
+          6,
+          6
+        ],
+        "R5toR6GuardianMultiplier": 1.84
+      }
+    },
+    {
+      "policy": "veteran",
+      "seed": 11,
+      "build21": {
+        "normalFirstAttemptClears": 40,
+        "routeShotsPerSecondR4toR6": [
+          0.98,
+          1.22,
+          4.32
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          1.86,
+          2.06,
+          10.76
+        ],
+        "clearsOfSixR4toR6": [
+          6,
+          6,
+          3
+        ],
+        "R5toR6GuardianMultiplier": 5.22
+      },
+      "build22": {
+        "normalFirstAttemptClears": 42,
+        "routeShotsPerSecondR4toR6": [
+          1.3,
+          2.24,
+          3.88
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          3.06,
+          4.41,
+          8.51
+        ],
+        "clearsOfSixR4toR6": [
+          6,
+          6,
+          5
+        ],
+        "R5toR6GuardianMultiplier": 1.93
+      }
+    },
+    {
+      "policy": "stock",
+      "seed": 22,
+      "build21": {
+        "normalFirstAttemptClears": 38,
+        "routeShotsPerSecondR4toR6": [
+          0.96,
+          1.72,
+          5.51
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          1.61,
+          2.48,
+          10.66
+        ],
+        "clearsOfSixR4toR6": [
+          4,
+          6,
+          3
+        ],
+        "R5toR6GuardianMultiplier": 4.3
+      },
+      "build22": {
+        "normalFirstAttemptClears": 37,
+        "routeShotsPerSecondR4toR6": [
+          1.22,
+          3.11,
+          3.93
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          2.71,
+          4.62,
+          8.24
+        ],
+        "clearsOfSixR4toR6": [
+          3,
+          6,
+          3
+        ],
+        "R5toR6GuardianMultiplier": 1.78
+      }
+    },
+    {
+      "policy": "stock",
+      "seed": 33,
+      "build21": {
+        "normalFirstAttemptClears": 37,
+        "routeShotsPerSecondR4toR6": [
+          1,
+          1.53,
+          5.24
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          1.48,
+          2.47,
+          10.91
+        ],
+        "clearsOfSixR4toR6": [
+          3,
+          6,
+          4
+        ],
+        "R5toR6GuardianMultiplier": 4.42
+      },
+      "build22": {
+        "normalFirstAttemptClears": 36,
+        "routeShotsPerSecondR4toR6": [
+          1.35,
+          2.47,
+          4.4
+        ],
+        "guardianShotsPerSecondR4toR6": [
+          3.18,
+          4.61,
+          9.12
+        ],
+        "clearsOfSixR4toR6": [
+          2,
+          6,
+          4
+        ],
+        "R5toR6GuardianMultiplier": 1.98
+      }
+    }
+  ],
+  "region6StageColumns": [
+    "stage",
+    "guardianShotsPerSecond",
+    "guardianPeakVisible",
+    "normalFirstAttemptOutcome"
+  ],
+  "region6StockSeed11": {
+    "build21": [
+      [
+        31,
+        10.97,
+        54,
+        "clear"
+      ],
+      [
+        32,
+        10.35,
+        53,
+        "clear"
+      ],
+      [
+        33,
+        10.3,
+        47,
+        "clear"
+      ],
+      [
+        34,
+        11.93,
+        54,
+        "clear"
+      ],
+      [
+        35,
+        9.69,
+        32,
+        "clear"
+      ],
+      [
+        36,
+        10.3,
+        46,
+        "failed"
+      ]
+    ],
+    "build22": [
+      [
+        31,
+        6.9,
+        43,
+        "clear"
+      ],
+      [
+        32,
+        9.88,
+        43,
+        "clear"
+      ],
+      [
+        33,
+        9.64,
+        47,
+        "clear"
+      ],
+      [
+        34,
+        9.15,
+        49,
+        "clear"
+      ],
+      [
+        35,
+        8.76,
+        29,
+        "clear"
+      ],
+      [
+        36,
+        9.24,
+        45,
+        "clear"
+      ]
+    ]
+  },
+  "coverage": {
+    "normalCampaignFlightsPerBuild": 192,
+    "timedOutAt440Seconds": 0,
+    "unmodifiedRegionFlightsIdentical": 120,
+    "guardianDuelsIdentical": 144,
+    "duelMethod": "Per run, eight weapons at four finales and four additional bow duels. The comparison checked complete measured outcomes, clocks, shots, peaks, hull and score in both builds."
+  },
+  "sourceSHA256": {
+    "Project/Web/engine.js": "47ee099cead7cbb694d685910d5ced7c53bc8cb37b8e25380f708364707a7dfe",
+    "Project/Web/spirit-patterns.js": "009c0ccdcb3a335f7af4d2c2ddaf01a9a524f8378675dd6c805e4d13aaadd414",
+    "QA/seasoned_flights.cjs": "20e78884559f3b992892dde70075a5ded089cbb10acd69b874fcbc1d9908a4b5",
+    "QA/support/flight_policy.js": "f72c0ccd2a5935ba2584fb28194de1140411d9223641b9f1282fd5c12f55f6b4"
+  },
+  "dailyRecordCompatibility": {
+    "day": "2026-12-11",
+    "policy": "expert",
+    "columns": [
+      "stage",
+      "daySeed",
+      "outcome",
+      "remainingHull",
+      "score",
+      "seconds",
+      "uniqueHostileShots"
+    ],
+    "build21And22": [
+      [
+        "S31",
+        1439254328,
+        "clear",
+        2,
+        4714,
+        75.18,
+        512
+      ],
+      [
+        "S32",
+        1489587185,
+        "failed",
+        0,
+        4819,
+        54.3,
+        357
+      ],
+      [
+        "S33",
+        1472809566,
+        "clear",
+        2,
+        6938,
+        68.6,
+        516
+      ],
+      [
+        "S34",
+        1523142423,
+        "clear",
+        1,
+        6295,
+        74.78,
+        360
+      ],
+      [
+        "S35",
+        1506364804,
+        "clear",
+        2,
+        6618,
+        60.47,
+        310
+      ],
+      [
+        "S36",
+        1556697661,
+        "clear",
+        1,
+        6518,
+        80.15,
+        522
+      ]
+    ]
+  }
+}

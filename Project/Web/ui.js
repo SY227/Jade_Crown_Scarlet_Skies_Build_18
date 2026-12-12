@@ -71,7 +71,7 @@
   }
   function safeInt(v) { return Number.isFinite(v) && v >= 0 && Number.isSafeInteger(Math.floor(v)) ? Math.floor(v) : 0; }
   function defaultProgress() {
-    return {version:1, introSeen:false, openingPage:null, openingDiscovered:false, lastStage:1, touched:0, wins:{}, runEpoch:0, runClears:[], journey:records.merge(), armory:gear.cleanArmory(null)};
+    return {version:1, introSeen:false, openingPage:null, openingDiscovered:false, lastStage:1, touched:0, wins:{}, runEpoch:0, runClears:[], r6Defeats:0, journey:records.merge(), armory:gear.cleanArmory(null)};
   }
   function cleanProgress(raw) {
     const out=defaultProgress();
@@ -90,6 +90,7 @@
     }
     // Build 13 keeps one lifetime record. Its existing wins form the first journey.
     out.runEpoch=records.timestamp(raw.runEpoch);
+    if(raw.r6Defeats===1||raw.r6Defeats===2)out.r6Defeats=raw.r6Defeats;
     const cleared=out.runEpoch===0&&!Array.isArray(raw.runClears)?Object.keys(out.wins):raw.runClears;
     out.runClears=Array.isArray(cleared)?[...new Set(cleared.filter(k=>typeof k==='string'&&Object.hasOwn(out.wins,k)))].sort():[];
     out.journey=records.merge(raw.journey);
@@ -561,7 +562,7 @@
       const handle=SkiesFlight.mount(host,{
         stageId:keyFor(n),stageNumber:n,locale:settings.locale,language:settings.locale,sound:settings.sound,haptics:settings.haptics,
         scrollTerrain:settings.scrollTerrain,reducedMotion:settings.reducedMotion,reducedFlash:settings.reducedFlash,assist:challenge?false:settings.assist,
-        seed:challenge?.seed,guardianOnly:challenge?.kind==='circuit',
+        seed:challenge?.seed,dailySortie:challenge?.kind==='daily',guardianOnly:challenge?.kind==='circuit',
         immortal:challenge?challenge.immortal===true:settings.immortal,startHull:challenge?.hull,
         loadout:challenge?null:{slots:{...progress.armory.slots},practice:progress.armory.practice},
         onGearPickup:id=>{
@@ -620,6 +621,10 @@
     saveProgress(p=>{
       if(p.runEpoch!==runEpoch)return;
       records.record(p.journey,keyFor(n),routeResults,summary.ending,Math.max(p.touched+1,Date.now()));
+      // Challenge results take a separate path. Show this offer once per losing streak.
+      const normalR6Defeat=!cleared && stage(n).region===6 && !res.assist && !res.immortal;
+      summary.offerAssist=normalR6Defeat && p.r6Defeats===1;
+      p.r6Defeats=normalR6Defeat?Math.min(2,p.r6Defeats+1):0;
       if(!cleared){p.lastStage=n;return;}
       const k=keyFor(n),prev=p.wins[k]||{};
       p.wins[k]={clear:true,formations:!!(prev.formations||summary.formations),noHit:!!(prev.noHit||summary.noHit),score:Math.max(safeInt(prev.score),summary.score)};
@@ -651,8 +656,16 @@
     const s=stage(state.stage),r=state.result||{clear:false,score:0},w=win(s.id)||{},next=stage(s.bridge.to_stage);
     const label=next?tw('Fly','御劍前往')+' · '+next.stage_id:word('shore');
     const fields=[['clear','markClear'],['formations','markForm'],['noHit','markNoHit']];
-    const assistRetry=!r.clear&&!settings.assist?'<div class="assist-retry">'+textButton('retry-assist',tw('Retry with Assist','開啟輔助並重試'))+
-      '<small>'+h(tw('Fewer incoming shots. You can turn Assist off in Settings.','敵方彈幕較少，可隨時至設定關閉輔助。'))+'</small></div>':'';
+    const assistLabel=tw('Retry with Assist','開啟輔助並重試');
+    const assistHint=tw('Fewer incoming shots. You can turn Assist off in Settings.','敵方彈幕較少，可隨時至設定關閉輔助。');
+    const offer=r.offerAssist && !settings.assist && !settings.immortal;
+    const mainAction=offer
+      ? '<div class="assist-offer" role="group" aria-labelledby="assist-offer-title"><h2 id="assist-offer-title">'+
+        h(tw('Try flight assist?','要試試飛行輔助嗎？'))+'</h2><p>'+h(assistHint)+'</p><div class="buttonbar">'+
+        primary('retry',tw('Retry on Normal','以普通難度重試'))+textButton('retry-assist',assistLabel)+'</div></div>'
+      : r.clear?primary('next-stage',label):primary('retry',word('retry'));
+    const assistRetry=!r.clear && !settings.assist && !offer?'<div class="assist-retry">'+textButton('retry-assist',assistLabel)+
+      '<small>'+h(assistHint)+'</small></div>':'';
     const totals='<details class="sortie-receipt"><summary>'+h(word('score'))+' <strong>'+h(r.score.toLocaleString(settings.locale))+'</strong><span>'+h(word('marks'))+'</span></summary><div><p>'+h(word('best'))+' '+h(safeInt(w.score).toLocaleString(settings.locale))+'</p>'+
       flightRiskReceipt(r.risk)+fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
     const output=r.clear?crossing(s.id):dict.orders[s.id-1][isZh()?1:0];
@@ -676,7 +689,7 @@
     return '<section class="folio-layout crossed10">'+shot(r.clear?bridgeImage(s.id):stageScene(s),r.clear?bil(s.bridge.last_frame):bil(s.title),r.clear?bil(s.bridge.last_frame):bil(s.region_title))+
       '<div class="folio-leaf"><p class="section-kicker">'+h(s.stage_id)+'<span></span>'+h(word(r.clear?'stageClear':'stageFailed'))+'</p><h1 tabindex="-1">'+h(bil(s.title))+
       '</h1><p class="folio-voice">'+h(output)+'</p>'+(response?storyLine(response.speaker,bil(response)):'')+kept+onward+'<div class="folio-actions">'+
-      (r.clear?primary('next-stage',label):primary('retry',word('retry')))+'<div class="folio-small">'+(s.id===1?textButton('watch-opening',word('prologue')):'')+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
+      mainAction+'<div class="folio-small">'+(s.id===1?textButton('watch-opening',word('prologue')):'')+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
       (r.clear?textButton('retry',word('flyAgain')):'')+'</div>'+assistRetry+'</div>'+(r.clear?guardianBeat(s,false):advice)+log+totals+'</div></section>';
   }
   function creditsView(){
@@ -959,7 +972,7 @@
   function confirmRestart(){
     saveProgress(p=>{
       p.runEpoch=Math.max(Date.now(),p.touched+1,p.runEpoch+1);
-      p.lastStage=1;p.introSeen=false;p.openingPage=null;p.runClears=[];
+      p.lastStage=1;p.introSeen=false;p.openingPage=null;p.runClears=[];p.r6Defeats=0;
     });
     state.result=null;state.stage=1;state.region=1;
     openIntro(true);
@@ -1191,7 +1204,7 @@
       const newJourney=merged.runEpoch>progress.runEpoch;
       progress=merged;
       if(newJourney&&['flight','intro','result','brief'].includes(state.screen))move('home');
-      const missingRun=merged.runEpoch>stored.runEpoch||merged.runClears.some(k=>!stored.runClears.includes(k));
+      const missingRun=merged.runEpoch>stored.runEpoch||merged.r6Defeats!==stored.r6Defeats||merged.runClears.some(k=>!stored.runClears.includes(k));
       const missingJourney=JSON.stringify(merged.journey)!==JSON.stringify(stored.journey);
       if(missing || missingRun || missingJourney || merged.openingPage!==stored.openingPage || JSON.stringify(merged.armory)!==JSON.stringify(stored.armory) || (merged.introSeen&&!stored.introSeen) || (merged.openingDiscovered&&!stored.openingDiscovered))write(PROGRESS_KEY,merged);
       if(state.screen!=='flight')paint(true);

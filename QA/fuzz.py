@@ -76,6 +76,46 @@ def random_menu(g,rng,steps):
         s=snapshot(g); trace.append([i,screen,action,s['screen']])
         if not s['screen'] or s['canvas']>1:raise AssertionError(s)
     return {'iterations':steps,'trace':trace,'receipts':receipt(g),'final':snapshot(g)}
+def armory_switches(g):
+    weapons=g.js("SKIES_DATA.gear.items.filter(item=>item.slot==='weapon').map(item=>item.id)")
+    g.seed={KEY:j({'version':1,'introSeen':True,'armory':{'owned':weapons}}),
+            SETTINGS:j({'version':1,'locale':'en','sound':False,'reducedMotion':False})}
+    g.load()
+    g.js(observer)
+    g.click('armory')
+    # Equip each weapon at a display refresh, forcing successive previews to
+    # mount and detach while older animation callbacks are still queued.
+    sequence=(weapons[1:]+weapons[:1])*3
+    g.js("""(()=>{
+      const sequence="""+j(sequence)+""";
+      const state=window.__armoryStress={equipped:[],done:false,error:null};
+      const button=(action,id)=>document.querySelector('[data-action="'+action+'"]'+(id?'[data-key="'+id+'"]':''));
+      function next(){
+        try {
+          if (state.equipped.length) button('close-item').click();
+          const id=sequence[state.equipped.length];
+          button('item',id).click();
+          button('fit-gear',id).click();
+          const canvas=document.querySelector('.armory-range canvas');
+          if (canvas.dataset.weapon!==id || !button('inspect-fitted',id)) throw Error('Wrong equipped preview: '+id);
+          state.equipped.push(id);
+          if (state.equipped.length<sequence.length) requestAnimationFrame(next);
+          else {state.firstImage=canvas.toDataURL();state.done=true;}
+        } catch(error){state.error=String(error);state.done=true;}
+      }
+      requestAnimationFrame(next);
+      return true;
+    })()""")
+    g.wait('window.__armoryStress.done',20)
+    assert g.js('window.__armoryStress.error') is None, g.js('window.__armoryStress.error')
+    assert g.js('window.__armoryStress.equipped')==sequence
+    g.wait("document.querySelector('.armory-range canvas').toDataURL()!==window.__armoryStress.firstImage",4)
+    g.wait("JSON.parse(window.__hostSaves['skies.progress.v1']).armory.slots.weapon==="+j(sequence[-1]))
+    g.click('home')
+    g.wait("document.querySelector('#app').dataset.screen==='home'")
+    return {'switches':len(sequence),'weapons':weapons,'lastWeapon':sequence[-1],
+            'lastPreviewAdvanced':True,'events':receipt(g)}
+
 def malformed(g):
     initial=g.seed.copy();cases=[
        ('bad-json','{','{}'),('wrong-root','null','[]'),
@@ -185,21 +225,35 @@ def flight(g,rng):
     result={'bounds':live,'syntheticTouches':synthetic,'pauseResume':pause_checks,'modeAfter8PauseOriginSwipes':mode,'frame':frame,'sizes':sizes,'exitChoices':confirm,'afterExit':snapshot(g),'events':receipt(g)}
     return result
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('web',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--reference',action='store_true',help='collect legacy observations, including repaired failures');ap.add_argument('--only',choices=['all','saves','menus','flight','controls'],default='all');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('web',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--reference',action='store_true',help='collect legacy observations, including repaired failures');ap.add_argument('--only',choices=['all','saves','menus','flight','controls','armory'],default='all')
+    ap.add_argument('--menu-steps',type=int,default=100,help='random navigation actions per seed in the menus suite')
+    args=ap.parse_args()
+    if args.menu_steps<1:ap.error('--menu-steps must be positive')
     web=args.web;out=args.output;report={'scope':'WebKitGTK display in Xorg with genuine XTest input and explicitly identified synthetic touch cancellation, save corruption and native lifecycle fixtures. Desktop timing only. OS keyboard Back uses Escape.','sourceSHA256':{str(f.relative_to(web)):hashlib.sha256(f.read_bytes()).hexdigest() for f in [web/'ui.js',web/'flight.js',web/'gear.js',web/'engine.js',web/'index.html',web.parent/'App/GameHost.swift'] if f.is_file() and f.is_relative_to(web)},'failures':[],'missingResources':[],'suites':{}}
     report['sourceSHA256'].update({str(f.relative_to(web)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(web.glob('*.js'))+sorted(web.glob('*.css'))+sorted((web/'data').glob('*.js'))})
     report['nativeHostSHA256']=hashlib.sha256((web.parent/'App/GameHost.swift').read_bytes()).hexdigest()
     g=Game(web,'en',False,True,initial={'version':1,'locale':'en','sound':False},store_owned=False)
+    terminated=report['webProcessTerminations']=[]
+    g.view.connect('web-process-terminated',lambda view,reason:terminated.append(getattr(reason,'value_nick',str(reason))))
     def perform(n,op):
         try: report['suites'][n]=op()
-        except Exception as ex: report['failures'].append({'suite':n,'error':str(ex)[:1300],'state':snapshot(g),'trace':g.js("window.__fuzz18?.last??[]"),'trusted':g.js("window.__trustedActions.slice(-10)")})
+        except Exception as ex:
+            failure={'suite':n,'error':str(ex)[:1300]}
+            report['failures'].append(failure)
+            if not terminated:
+                try:
+                    failure.update(state=snapshot(g),trace=g.js("window.__fuzz18?.last??[]"),trusted=g.js("window.__trustedActions.slice(-10)"))
+                except RuntimeError as probe_error:
+                    failure['inspectionError']=str(probe_error)
         report['externalRequests']=sorted(set(g.external));report['missingResources']=sorted(set(g.missing));report['schemeRequests']=g.requests;dump(out,report);print(n,report['failures'][-1:] if report['failures'] else 'OK',flush=True)
+        if terminated: raise SystemExit('WebKit content process terminated: '+str(terminated))
+    if args.only in ('all','armory'):perform('armorySwitches',lambda:armory_switches(g))
     if args.only in ('all','saves'):perform('saveRecovery',lambda:malformed(g))
     if args.only in ('all','controls'):perform('controlEdges',lambda:control_edges(g))
     if args.only in ('all','menus'):
         for i,(seed,sz) in enumerate([(4471,(390,844)),(30761,(320,568)),(54109,(844,390))]):
             g.seed={SETTINGS:j({'version':1,'locale':'en' if i==0 else 'zh-Hant','sound':False}), KEY:j({'version':1,'introSeen':False})};g.load();cut(g,sz);g.js(observer)
-            perform('menu-'+str(seed),lambda:random_menu(g,random.Random(seed),100))
+            perform('menu-'+str(seed),lambda:random_menu(g,random.Random(seed),args.menu_steps))
     if args.only in ('all','flight'):
         g.seed={KEY:j({'version':1,'introSeen':False}),SETTINGS:j({'version':1,'locale':'en','sound':False})};g.load();cut(g,(390,844))
         perform('realTimeFlight',lambda:flight(g,random.Random(12097)))

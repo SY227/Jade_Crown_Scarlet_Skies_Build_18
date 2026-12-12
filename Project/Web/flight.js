@@ -487,7 +487,7 @@
       const pending=this.urls.map(u=>bitmap(u).loaded);
       if(!global.SkiesEngine?.create){this.showError();return this;}
       try{
-        this.game=global.SkiesEngine.create({stageId:this.stageId,assist:!!this.opts.assist,seed:this.opts.seed,guardianOnly:this.opts.guardianOnly,immortal:this.opts.immortal,startHull:this.opts.startHull,loadout:this.opts.loadout,onEvent:e=>this.event(e)});
+        this.game=global.SkiesEngine.create({stageId:this.stageId,assist:!!this.opts.assist,seed:this.opts.seed,dailySortie:this.opts.dailySortie,guardianOnly:this.opts.guardianOnly,immortal:this.opts.immortal,startHull:this.opts.startHull,loadout:this.opts.loadout,onEvent:e=>this.event(e)});
         this.snap=this.game.snapshot();this.lastHero={x:this.snap.hero.x,y:this.snap.hero.y};
         audio.stopBridge();audio.hush();global.SkiesBattleScore.begin(this.number,this.prefs.sound&&this.snap.mode==='playing');
         this.paint(this.snap);this.hud(this.snap);

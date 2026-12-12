@@ -14,18 +14,28 @@ permissions:
   contents: read
 jobs:
   game:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Build and verify the iPhoneOS Release with the submission SDK
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcodebuild -quiet -project Project/JadeCrownScarletSkies.xcodeproj -scheme JadeCrownScarletSkies \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DeviceRelease" CODE_SIGNING_ALLOWED=NO build
+          python3 Project/Tools/check_archive.py --unsigned-app \
+            "$RUNNER_TEMP/DeviceRelease/Build/Products/Release-iphoneos/JadeCrownScarletSkies.app"
       - name: Build and test on iPhone simulator
         run: bash Project/Tools/mac_qa.sh --results "$RUNNER_TEMP/ScarletQA"
       - name: Package the release and launch it from the extracted ZIP
         run: |
           set -euo pipefail
-          name=Jade_Crown_Scarlet_Skies_Build_21
+          name=Jade_Crown_Scarlet_Skies_Build_22
           app=$(find "$RUNNER_TEMP/ScarletQA" -path '*/Release-iphonesimulator/JadeCrownScarletSkies.app' -type d -print -quit)
           test -d "$app"
           package="$RUNNER_TEMP/$name"
@@ -39,6 +49,6 @@ jobs:
           bash "$RUNNER_TEMP/playtest/$name/Run_Scarlet_Skies.sh"
       - uses: actions/upload-artifact@v4
         with:
-          name: Scarlet-Skies-Build-21-iPhone-Simulator
-          path: ${{ runner.temp }}/Jade_Crown_Scarlet_Skies_Build_21.zip
+          name: Scarlet-Skies-Build-22-iPhone-Simulator
+          path: ${{ runner.temp }}/Jade_Crown_Scarlet_Skies_Build_22.zip
           compression-level: 0
