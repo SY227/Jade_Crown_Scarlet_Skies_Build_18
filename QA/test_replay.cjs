@@ -3,9 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'../Project/Web');
-global.window = global;
-for(const mod of ['data/content','gear','bosses','data/route-actions17','engine','dispatch']) require(path.join(root,mod+'.js'));
-SkiesEngine.configure(SKIES_DATA);
+require('../Project/Tools/load_flight_engine.cjs')(root);
+require(path.join(root,'dispatch.js'));
 const pilot=require('./support/flight_policy.js');
 const d=ScarletDispatch, day='2026-12-11';
 assert.equal(d.localDate(new Date(2027,0,1,0,0,2)),'2027-01-01');
@@ -28,6 +27,48 @@ assert.equal(w3.days[day].S01.formations,false);
 const r=d.finish(w,d.circuitLeg(2,500),{cleared:true,score:320});
 assert.deepEqual(r.circuit,{cleared:3,score:820});
 assert.deepEqual(d.finish(r,d.circuitLeg(0,0),{cleared:false,score:1000}).circuit,r.circuit);
+// Build 19 saves have only the full normal circuit. Regional and Immortal
+// records must survive repeated merges without changing that existing result.
+const legacy={version:1,days:{},circuit:{cleared:8,score:820}};
+const normalRush=d.circuitLeg(1,100,2,false,2), hardRush=d.circuitLeg(1,100,2,true,1);
+assert.equal(normalRush.stage,12);
+assert.equal(normalRush.hull,2);
+assert.equal(d.circuitLeg(0,0,2).stage,9);
+assert.equal(d.circuitLeg(2,100,2),null);
+assert.equal(d.circuitLeg(0,0,9),null);
+let mixed=d.finish(legacy,normalRush,{cleared:true,score:450});
+mixed=d.finish(mixed,hardRush,{cleared:false,score:275});
+mixed=d.finish(mixed,d.circuitLeg(0,0,0,true),{cleared:true,score:190});
+assert.deepEqual(d.circuitBest(mixed,normalRush),{cleared:2,score:550});
+assert.deepEqual(d.circuitBest(mixed,hardRush),{cleared:1,score:375});
+assert.deepEqual(d.circuitBest(mixed,d.circuitLeg(0,0,0,true)),{cleared:1,score:190});
+assert.deepEqual(mixed.circuit,legacy.circuit);
+assert.deepEqual(d.merge(mixed,legacy),d.merge(legacy,mixed));
+for(let region=1;region<=8;region++){
+  const stage=d.stageKey(d.circuitLeg(0,0,region).stage);
+  const g=SkiesEngine.create({stageId:stage,guardianOnly:true,startHull:2});
+  assert.equal(g.snapshot().hp,2);
+  for(let frame=0;frame<122;frame++)g.step(1/60);
+  const direct=g.snapshot();
+  assert(direct.boss&&direct.actors.every(actor=>actor.boss),stage+' direct chapter duel');
+}
+function firstRecovery(immortal) {
+  const g=SkiesEngine.create({stageId:'S06',guardianOnly:true,immortal,seed:312});
+  while(g.t<9){
+    g.step(1/60);
+    const slot=g.boss?.slots.find(s=>s.firedAt!=null);
+    if(slot)return {gap:slot.next-slot.firedAt,warn:slot.warnSec};
+  }
+  throw Error('Expected a guardian volley');
+}
+const ordinary=firstRecovery(false), veteran=firstRecovery(true);
+assert(veteran.gap<ordinary.gap && veteran.gap>=veteran.warn);
+assert.equal(veteran.warn,ordinary.warn);
+const one=SkiesEngine.create({stageId:'S09',guardianOnly:true,startHull:3,immortal:true,assist:true});
+assert.equal(one.snapshot().hp,1);assert.equal(one.snapshot().assist,false);
+one.t=one.safeUntil;one.hurt();
+assert.equal(one.snapshot().mode,'failed');
+one.retry();assert.equal(one.snapshot().hp,1);
 let log=null;
 for(let i=1;i<=60;i++)log=d.finish(log,d.daily(d.localDate(new Date(2026,0,i)),1),{score:i});
 assert.equal(Object.keys(log.days).length,31);

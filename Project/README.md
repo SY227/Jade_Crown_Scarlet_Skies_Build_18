@@ -1,18 +1,28 @@
 # Jade Crown: Scarlet Skies · 火鳳：突破天際
 
-Version 1.0, Build 19. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
+Version 1.0, Build 20. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
 
 ## Open the project
 
-Extract the Build 19 ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
+Extract the Build 20 ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
 
 From the extracted folder, this command runs the project checks, builds Debug and Release, runs XCTest and the UI tests, and creates a signed iPhone archive using the account configured in Xcode.
 
 ```bash
-bash ./Run_Scarlet_Skies_Build_19_QA.sh --archive
+bash ./Run_Scarlet_Skies_Build_20_QA.sh --archive
 ```
 
 The runner prints the location of its logs, result bundle and archive. Apple upload and review submission are separate steps in Xcode and App Store Connect.
+
+## Build 20 combat
+
+Each route features a packed swarm, a captain, an ambush from below or a moving gate. A quick formation clear advances the next encounter. When all mission signals have appeared, a strong run can bypass the rear guard and reach the guardian early.
+
+Watch the regional spirits before committing to a lane. Cut a ferry tether at the knot, move through the missing coins in a drum ring, and leave the Crane Weaver's silk before it hardens. In later regions, flank mirrors, slip through falling tiles, steer against sluice currents, and move off the brushstroke before the ink sets.
+
+Graze five enemy shots to gain one Phoenix charge. Close-range kills add points, and clearing consecutive formations before they escape increases the formation bonus up to fourfold. The gold notch marks an armored guardian tool's weaker side. A piercing bow and a returning chakram can also get through its plate.
+
+Choose Immortal Cultivator in Settings for a one-hull flight with faster follow-up volleys. Each cleared regional finale unlocks a two-guardian rush with hull carried into the second duel. Clearing S48 opens the full eight-guardian circuit. On iPhone, the final results screen lets you share a completed circuit score to the corresponding Game Center leaderboard.
 
 ## Flying the new routes
 
@@ -52,4 +62,4 @@ The iOS bundle uses `SY0227.Jade-Crown--Scarlet-Skies`. Campaign and settings re
 
 To run the browser preview from this Project folder, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory Web` and open `http://127.0.0.1:8000/`. The native app loads its bundled files at `scarlet://localhost`.
 
-The package includes the Xcode project, runtime assets and native QA runner. The QA folder contains the desktop verification for this build.
+The package includes the Xcode project, runtime assets and native QA runner. The QA folder includes the Build 20 combat checks and historical Build 19 comparisons.

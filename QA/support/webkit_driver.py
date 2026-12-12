@@ -120,6 +120,10 @@ class Game:
         transport = """window.__sendToQAHost=async ({action,...args})=>{
             if(action==='save'){window.__hostSaves[args.key]=args.raw;return true;}
             if(action==='feedback')return true;
+            if(action==='leaderboard'){
+                window.__boardRequests.push(args);
+                return window.__boardResponse || (args.score==null?'shown':'posted');
+            }
             window.__storeRequests.push(action);
             if(action==='status'||action==='restore')return {state:'ready',owned:window.__storeOwned,price:'$2.99'};
             if(action==='purchase')return {state:'cancelled',owned:false};
@@ -130,7 +134,7 @@ class Game:
           window.addEventListener('error',e=>window.__jsFaults.push(String(e.message||e)));
           window.addEventListener('unhandledrejection',e=>window.__jsFaults.push(String(e.reason)));
         """
-        script="window.__storeRequests=[];window.__storeOwned="+json.dumps(self.store_owned)+";window.__hostSaves="+json.dumps(self.seed)+";"+transport+bootstrap+observers
+        script="window.__boardRequests=[];window.__storeRequests=[];window.__storeOwned="+json.dumps(self.store_owned)+";window.__hostSaves="+json.dumps(self.seed)+";"+transport+bootstrap+observers
         manager=view_manager(self.raw);remove_scripts(manager)
         injected=make_script(script.encode(),1,0,None,None);add_script(manager,injected);drop_script(injected)
         self.js("(window.__previousQAPage=true,true)")

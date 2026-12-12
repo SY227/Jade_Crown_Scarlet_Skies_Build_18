@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'Project/**'
+      - 'QA/*.cjs'
+      - 'QA/*.py'
+      - 'QA/support/**'
       - 'Run_Scarlet_Skies_Build_*_QA.sh'
       - '.github/workflows/iphone-simulator.yml'
   workflow_dispatch:
@@ -17,4 +20,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and test on iPhone simulator
-        run: bash Project/Tools/mac_qa.sh
+        run: bash Project/Tools/mac_qa.sh --results "$RUNNER_TEMP/ScarletQA"
+      - name: Package simulator app
+        run: |
+          app=$(find "$RUNNER_TEMP/ScarletQA" -path '*/Release-iphonesimulator/JadeCrownScarletSkies.app' -type d -print -quit)
+          test -d "$app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/Scarlet_Skies_Simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Scarlet-Skies-iPhone-Simulator
+          path: ${{ runner.temp }}/Scarlet_Skies_Simulator.zip
+          compression-level: 0

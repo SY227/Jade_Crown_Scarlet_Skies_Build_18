@@ -11,17 +11,10 @@ if (!webDir || !reportFile || !['engage', 'incidental', 'learner', 'weave', 'sti
   throw Error('Usage: node compare_flights.cjs Project/Web out.json [engage|incidental|learner|weave|still|carry|assist|recover] [1,17,73] [all|1,6,48]');
 }
 const web = path.resolve(webDir);
-global.window = global;
-const html = fs.readFileSync(path.join(web, 'index.html'), 'utf8');
-const scriptOrder = [...html.matchAll(/<script\s+[^>]*?src=["']([^"']+)/g)].map(m => m[1]);
-const scripts = scriptOrder.filter(name => name.startsWith('data/') || ['gear.js','bosses.js','engine.js','route-actions.js'].includes(name) || /(?:encounter|pacing|guardian-ritual|counterplay)/.test(name));
-const checksums = {};
-for (const name of scripts) {
-  const file = path.join(web, name);
-  checksums[name] = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-  require(file);
-}
-SkiesEngine.configure(SKIES_DATA);
+const scripts = require('../../Project/Tools/load_flight_engine.cjs')(web);
+const checksums = Object.fromEntries(scripts.map(name => [
+  name, crypto.createHash('sha256').update(fs.readFileSync(path.join(web, name))).digest('hex')
+]));
 const seeds = seedText.split(',').map(Number);
 const stages = stageText === 'all' ? Array.from({length: 48}, (_, n) => n + 1) : stageText.split(',').map(Number);
 assert(seeds.every(n => Number.isInteger(n) && n >= 0 && n <= 0xffffffff));

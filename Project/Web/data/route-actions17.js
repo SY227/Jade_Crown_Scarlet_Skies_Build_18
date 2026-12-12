@@ -164,5 +164,101 @@ function tick(a,dt,hero,hit) {
     if(a.progress>=1){a.step=1;return true;}
   }
 }
-global.SkiesRouteActions={plan:id=>plans.get(id),begin,tick,advanceStep};
+// One mid-route encounter per stage. The ordering is authored by region so neighbouring
+// guardians are reached through different movement problems, including on replays.
+const encounterRows = [
+  ["swarm", "captain", "ambush", "gauntlet", "captain", "swarm"],
+  ["ambush", "captain", "swarm", "gauntlet", "ambush", "gauntlet"],
+  ["gauntlet", "swarm", "ambush", "captain", "swarm", "gauntlet"],
+  ["captain", "gauntlet", "ambush", "swarm", "captain", "gauntlet"],
+  ["swarm", "gauntlet", "captain", "ambush", "swarm", "ambush"],
+  ["ambush", "gauntlet", "swarm", "captain", "gauntlet", "ambush"],
+  ["gauntlet", "captain", "ambush", "gauntlet", "swarm", "ambush"],
+  ["captain", "swarm", "gauntlet", "ambush", "captain", "gauntlet"]
+];
+const encounterCues = {
+  swarm:{en:"Lantern swarm · Sweep across the flock",zhHant:"飛燈蜂擁・橫掃燈陣"},
+  ambush:{en:"Rear ambush · Wings rising from both corners",zhHant:"後方伏兵・兩翼將自下方升起"},
+  gauntlet:{en:"Gate gauntlet · Fly through the open lane",zhHant:"連環關門・穿過留空的走道"},
+  captain:{en:"Patrol captain · Break the gold standard",zhHant:"巡隊旗主・擊破金旗"}
+};
+const patrolMoves=["screen","cross","bank","dive","wheel","stairs","braid","pincer"];
+function arrangeCombat(stage,events,random,rest){
+  const n=stage.ordinal-1,region=stage.regionId;
+  const deck=[];
+  function nextMove(){
+    if(!deck.length){
+      deck.push(...patrolMoves);
+      for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+    }
+    return deck.pop();
+  }
+  const formations=events.map((e,index)=>{
+    if(!e.patrol && !(e.flank && index%2===0))return e;
+    if(stage.ordinal===1 && e.atSec<12)return e;
+    const patrol={...e.patrol,opening:e.atSec===0,mirror:random()<.5,
+      move:e.atSec===0?patrolMoves[(n*3)%patrolMoves.length]:nextMove()};
+    return {...e,patrol,flank:null};
+  });
+  const type=encounterRows[region-1][n%6];
+  const end=events[events.length-1].atSec;
+  let atSec=stage.ordinal===1?end*.71:end*(.29+(n%3)*.031);
+  if(rest && atSec>rest[0]-8 && atSec<rest[1]+2)atSec=Math.max(14,rest[0]-9);
+  const lanes=region===8?7:6;
+  const rows=region===8?3:2;
+  const members={swarm:region===8?14:region>=4?10:8,ambush:region===8?8:6,gauntlet:(lanes-1)*rows,captain:region>=6?5:3}[type];
+  const formation=events.find(e=>e.kind==="formation" && e.creditable!==false);
+  const encounter={type,mirror:random()<.5,gap:1+(n%3),lanes,rows,cue:encounterCues[type]};
+  const feature={...formation,id:stage.id+".setpiece",role:"setPiece",actor:stage.leadEnemyId,
+    originalActor:stage.leadSourceId,atSec,members,assistMembers:type==="gauntlet"?lanes-1:type==="captain"?3:Math.ceil(members*.65),
+    bodyHP:type==="swarm"||type==="gauntlet"?1:2,pattern:"V",patrol:null,flank:null,
+    independentSupport:null,supportActors:[],marks:[],creditable:false,killScore:20,
+    entrySpacingSec:type==="ambush"?.37:type==="swarm"?.10:0,
+    warningSec:1.45,pulseEverySec:region===8?2.3:3.3,gunnerStride:type==="gauntlet"?lanes-1:region===8?2:3,
+    durationSec:type==="captain"?12:type==="gauntlet"?9.5:8.5,encounter};
+  // Give the rider room to read the set piece. Keep every marked and credited formation.
+  const beats=formations.filter(e=>e.kind!=="formation"||e.creditable!==false||
+    e.marks?.length||Math.abs(e.atSec-atSec)>2.1);
+  beats.push(feature);
+  beats.sort((a,b)=>a.atSec-b.atSec);
+  return {events:beats,feature};
+}
+function extraPatrol(move,i,count,u){
+  const arc=Math.sin(Math.PI*u),wing=i%2?1:-1,row=Math.floor(i/2);
+  switch(move){
+    case "wheel":{
+      const angle=u*5.5+(i/count)*Math.PI*2;
+      return [195+Math.cos(angle)*(52+56*arc),4+157*arc+66*u+Math.sin(angle)*40];
+    }
+    case "stairs":return [45+i*(295/Math.max(1,count-1))+18*Math.sin(u*Math.PI*3),-46+290*u+row*34];
+    case "braid":return [195+wing*(72+row*24)*Math.cos(u*Math.PI*2),-38+392*u-row*13];
+    case "pincer":return [195+wing*(228-159*arc),50+row*26+175*u+38*arc];
+    default:return null;
+  }
+}
+function encounterPosition(e,i,count,u){
+  const {type,mirror,gap,lanes}=e.encounter,arc=Math.sin(Math.PI*u);
+  let x,y;
+  if(type==="swarm"){
+    const col=i%2?1:-1,rank=Math.floor(i/2),rings=Math.ceil(count/2);
+    x=195+col*(24+rank*(115/rings))+32*Math.sin(u*2*Math.PI);
+    y=-38+283*arc+125*u-rank*15;
+  }else if(type==="ambush"){
+    const wing=i%2?1:-1,rank=Math.floor(i/2);
+    x=195+wing*(230-168*Math.sin(Math.PI*u)-22*u);
+    y=640-475*u+rank*19;
+  }else if(type==="gauntlet"){
+    const row=Math.floor(i/(lanes-1)),hole=(gap+row)%lanes,index=i%(lanes-1);
+    const col=index>=hole?index+1:index;
+    x=22+(346/(lanes-1))*col; y=-42+1000*u-row*146;
+  }else if(!i){
+    x=195+75*Math.sin(u*2*Math.PI);y=-55+242*Math.min(1,u/.18)-260*Math.max(0,(u-.81)/.19);
+  }else{
+    const phase=(i-1)*Math.PI*2/(count-1)+u*6;
+    x=195+75*Math.sin(u*2*Math.PI)+95*Math.cos(phase);
+    y=-55+242*Math.min(1,u/.18)-260*Math.max(0,(u-.81)/.19)+48*Math.sin(phase);
+  }
+  return [mirror?390-x:x,y];
+}
+global.SkiesRouteActions={plan:id=>plans.get(id),begin,tick,advanceStep,arrangeCombat,extraPatrol,encounterPosition};
 })(typeof globalThis!=="undefined"?globalThis:this);

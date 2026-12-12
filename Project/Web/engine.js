@@ -36,6 +36,10 @@ function sample(path,t){
 // Four flight paths put the patrol on screen while keeping the rider's side of the field open.
 // All paths use the same logical flight space and move continuously through the entry and exit turns.
 function patrolPosition(patrol,index,members,u){
+  // Opening flights start inside the frame, including side entries.
+  if(patrol.opening && patrol.move!=="screen")u=.19+.81*u;
+  const extra=global.SkiesRouteActions?.extraPatrol(patrol.move,index,members,u);
+  if(extra)return [patrol.mirror?W-extra[0]:extra[0],extra[1]];
   const arc=Math.sin(Math.PI*u);
   const row=Math.floor(index/2),wing=index%2===0?-1:1;
   let x,y;
@@ -87,11 +91,12 @@ function volleySpacing(stage){
   if(stage.regionId===6)return 1.23;
   return 1;
 }
+const GRAZES_PER_CHARGE=5, POINT_BLANK_RANGE=96, MAX_CHAIN_MULTIPLIER=4;
 const GUARDIAN_HINT_SEC=45,GUARDIAN_ESCAPE_SEC=90;
 const GUARDIAN_LATE_HINT_SEC=105,GUARDIAN_LIMIT_SEC=165;
 // Flight physics and combat always use elapsed seconds. Only the director's score
 // of authored entrances, equipment and story signals uses the shorter route clock.
-function arrangeRoute(stage){
+function arrangeRoute(stage,seed){
   const plan=global.SkiesRouteActions?.plan(stage.id);
   const opening=12,last=stage.events[stage.events.length-1].atSec;
   const pace=plan?(plan.targetSec-opening)/(last-opening):(stage.ordinal%6===0?.78:.82);
@@ -116,9 +121,10 @@ function arrangeRoute(stage){
     return ![planned[index-1],planned[index+1]].some(other=>
       other?.kind==="formation"&&!other.patrol&&Math.abs(other.atSec-beat.atSec)<2.3);
   }).map(e=>({...e,atSec:time(e.atSec)}));
-  return {events,plan,dropTimes:stage.equipmentDrops.map(d=>time(d.atSec)),
-    objectiveTimes:stage.objectiveSpec.activeSec.map((at,index)=>stage.id==="S01"&&index===0?1.5:time(at)),
-    rest:stage.encounterPacing?.restWindowSec?.map(time)};
+  const rest=stage.encounterPacing?.restWindowSec?.map(time);
+  const combat=global.SkiesRouteActions?.arrangeCombat(stage,events,rng(seed^Math.imul(stage.ordinal,0x510e527f)),rest);
+  return {...(combat||{events}),plan,dropTimes:stage.equipmentDrops.map(d=>time(d.atSec)),
+    objectiveTimes:stage.objectiveSpec.activeSec.map((at,index)=>stage.id==="S01"&&index===0?1.5:time(at)),rest};
 }
 class Flight{
   constructor(opts){this.opts=opts;this.stage=data.stages.get(opts.stageId);if(!this.stage)throw Error('Unknown stage '+opts.stageId);this.reset();}
@@ -126,21 +132,28 @@ class Flight{
     this.run=this.stage.id+'#'+(++runSerial);this.uid=0;
     this.seed=this.opts.seed==null?freshSeed():this.opts.seed>>>0;
     this.random=rng(this.seed);this.timingRandom=rng(this.seed^0x9e3779b9);
-    this.tacticsRandom=rng((this.seed^0x736b7963)>>>0);this.assist=!!this.opts.assist;
+    this.tacticsRandom=rng((this.seed^0x736b7963)>>>0);
+    this.immortal=this.opts.immortal===true;this.assist=!this.immortal&&!!this.opts.assist;
     this.mode="playing";this.failureReason=null;
     this.safeUntil=quietApproach(this.stage);this.volleySpacing=volleySpacing(this.stage);this.t=0;this.bank=0;this.g=global.ScarletGear.fresh(this.opts.loadout);this.refresh();
-    this.hero={x:195,y:582,lean:0,inv:0,hp:3};this.tx=195;this.ty=582;this.lastHero={x:195,y:582};
+    if(this.immortal)this.g.hp=1;
+    else if(this.opts.guardianOnly&&Number.isInteger(this.opts.startHull))this.g.hp=clamp(this.opts.startHull,1,3);
+    this.hero={x:195,y:582,lean:0,inv:0,hp:this.g.hp};this.tx=195;this.ty=582;this.lastHero={x:195,y:582};
+    global.SkiesSpiritPatterns.initialize(this);
     this.actors=[];this.shots=[];this.friendly=[];this.drops=[];this.petals=[];this.bursts=[];this.markers=[];this.beams=[];
     this.warned=new Set();this.groups=new Map();this.pending=[];this.events=[];this.boss=null;this.guardianResolved=false;this.formations=0;this.hits=0;
+    this.risk={grazes:0,grazeStep:0,grazeGoal:GRAZES_PER_CHARGE,grazeCharge:0,
+      pointBlankKills:0,pointBlankScore:0,chain:0,bestChain:0,chainScore:0};
     this.nextFire=.45;this.nextWing=1;this.volley=0;this.weaponBeat=0;this.modifierBeat=0;this.still=0;this.releaseArmed=false;this.releaseUsed=false;
     this.eventIndex=0;this.dropIndex=0;this.objIndex=0;this.objDone=0;this.objNeed=this.stage.objectiveSpec.count;
-    this.route=arrangeRoute(this.stage);this.routeTime=0;this.emptySince=null;
+    this.route=arrangeRoute(this.stage,this.seed);this.routeTime=0;this.emptySince=null;
+    this.gateRails=[];this.featureWarnedAt=null;this.paceCredit=0;this.paceSaved=0;this.shortcut=false;
     this.routeAction=null;this.routeTarget=null;this.routeResults=[];this.routeWard=0;this.routeActionIndex=0;
     // Separate decisions from weapon randomness so density tuning never changes drop or shot rolls.
     this.scouts={at:this.stage.ordinal===1?8:4,serial:0,recoverUntil:0,palette:[],
       random:rng(this.seed^Math.imul(this.stage.ordinal,0x85ebca6b))};
-    if(this.opts.guardianOnly && this.stage.ordinal%6===0){
-      // The eight regional finales use boss-driven objectives. Keep their authored
+    if(this.opts.guardianOnly && this.stage.ordinal%3===0){
+      // The chapter and finale duels use boss-driven objectives. Keep their authored
       // counters, source slots and rescue steps; only the approach is skipped.
       const guardian=this.route.events.find(e=>e.kind==="boss");
       this.safeUntil=2;
@@ -169,10 +182,12 @@ class Flight{
   marks(){return {clear:this.mode==="clear",formations:this.mode==="clear"&&this.formations>=this.stage.formationMinimum,noHit:this.mode==="clear"&&this.hits===0};}
   snapshot(){
     return {stageId:this.stage.id,seed:this.seed,mode:this.mode,failureReason:this.failureReason,t:this.t,hero:this.hero,hp:this.g.hp,rank:this.g.rank,charge:this.g.charge,
-      score:this.g.score,formations:this.formations,formationMinimum:this.stage.formationMinimum,totalFormations:this.totalFormations,marks:this.marks(),
+      score:this.g.score,risk:this.risk,formations:this.formations,formationMinimum:this.stage.formationMinimum,totalFormations:this.totalFormations,marks:this.marks(),
       practice:this.g.practice,slots:this.g.slots,actors:this.actors,shots:this.shots,friendly:this.friendly,drops:this.drops,petals:this.petals,bursts:this.bursts,
-      markers:this.markers.filter(m=>!m.locked),beams:this.beams,guardianResolved:this.guardianResolved,boss:this.boss&&!this.boss.dead?{id:this.boss.kind,en:this.boss.meta.en,zhHant:this.boss.meta.zhHant,hp:this.boss.hp,maxHp:this.boss.maxHp,phase:this.boss.phase,guidance:this.boss.guidance||null,flowCue:this.boss.guidance||this.boss.flowCue||null,flowProgress:this.boss.flowProgress||null}:null,
-      objective:this.objective,events:this.events,hits:this.hits,assist:this.assist,
+      spiritHazards:this.spiritHazards,markers:this.markers.filter(m=>!m.locked),beams:this.beams,guardianResolved:this.guardianResolved,boss:this.boss&&!this.boss.dead?{id:this.boss.kind,en:this.boss.meta.en,zhHant:this.boss.meta.zhHant,hp:this.boss.hp,maxHp:this.boss.maxHp,phase:this.boss.phase,guidance:this.boss.guidance||null,flowCue:this.boss.guidance||this.boss.flowCue||null,flowProgress:this.boss.flowProgress||null}:null,
+      objective:this.objective,events:this.events,hits:this.hits,assist:this.assist,immortal:this.immortal,
+      gateRails:this.gateRails,setPieceCue:this.featureWarnedAt!==null&&this.t-this.featureWarnedAt<2.7?
+        this.route.feature.encounter:null,
       routeAction:this.routeAction,routeResults:this.routeResults,routeWard:this.routeWard};
   }
   finish(mode,reason="hull"){if(this.mode!=="playing")return;this.mode=mode;
@@ -186,6 +201,7 @@ class Flight{
     this.still=len<1?this.still+d:0;
     this.routeWard=Math.max(0,this.routeWard-d);
     this.schedule();this.updateRouteAction();this.advanceActors();this.updateMarkers();this.spawnDueShots();this.shootWeapons();this.advanceFriendly();this.resolveBeams();
+    if(this.mode==="playing")global.SkiesSpiritPatterns.tick(this,FIXED);
     if(this.mode==="playing"){this.advanceHostiles();this.bodyContacts();this.updateDrops();this.creditFormations();}
     if(this.mode==="playing"&&this.boss&&!this.boss.dead)this.updateGuardianGuidance(this.boss);
     this.actors=this.actors.filter(a=>!a.dead);this.petals=this.petals.filter(e=>{e.life-=d;e.x+=e.vx*d;e.y+=e.vy*d;return e.life>0;});
@@ -238,9 +254,42 @@ class Flight{
     this.routeResults=[...this.routeResults,result];
     this.emit("routeActionEnd",result);
   }
+  tryShortcut(){
+    if(this.shortcut||!this.route.feature||this.boss||this.routeAction)return;
+    const {events,feature,plan,dropTimes,objectiveTimes}=this.route;
+    if(this.dropIndex<dropTimes.length||this.objIndex<objectiveTimes.length||
+       this.routeActionIndex<(plan?.beats.length||0))return;
+    const featureGroup=this.groups.get(feature.id);
+    if(!featureGroup||featureGroup.kills+featureGroup.escaped<featureGroup.total)return;
+    const earned=this.formations>=this.stage.formationMinimum;
+    if(!earned&&!featureGroup.paceEarned)return;
+    const bossIndex=events.length-1,guardian=events[bossIndex];
+    if(guardian.kind!=="boss"||this.routeTime>=guardian.atSec-guardian.warningSec-1)return;
+    for(let i=this.eventIndex;i<bossIndex;i++){
+      const e=events[i];
+      if(e.kind!=="formation"||e.marks?.length||(!earned&&e.creditable!==false))return;
+    }
+    if(this.actors.some(a=>!a.dead&&(a.carrier||a.event?.creditable!==false)))return;
+    // The optional rear guard peels away. The guardian still gets a full approach warning.
+    this.shortcut=true;this.eventIndex=bossIndex;
+    this.routeTime=guardian.atSec-guardian.warningSec;
+    for(const a of this.actors)if(!a.dead)a.retreat=true;
+    this.emit("routeShortcut");
+  }
   schedule(){
     this.routeTime+=FIXED;
+    this.tryShortcut();
     const route=this.route,upcoming=route.events[this.eventIndex];
+    // Fast kills buy time between signals. Never shorten an entrance tell, quiet
+    // window or an approaching set piece, and keep weapons/tasks on real time.
+    if(this.paceCredit>0 && upcoming && this.t>12 && !this.routeAction && !this.boss){
+      const rest=route.rest,untilRest=rest&&this.routeTime<rest[1]?rest[0]-this.routeTime:Infinity;
+      const gap=Math.min(upcoming.atSec-upcoming.warningSec-this.routeTime,
+        (route.objectiveTimes[this.objIndex]??Infinity)-this.routeTime,
+        (route.dropTimes[this.dropIndex]??Infinity)-this.routeTime,untilRest);
+      const step=Math.max(0,Math.min(gap,this.paceCredit,FIXED*.95));
+      this.routeTime+=step;this.paceCredit-=step;this.paceSaved+=step;
+    }
     if(upcoming&&this.t>12){
       // Reinforcement wings fill gaps in the encounter. They must not pad the route clock
       // by preventing a fast pilot from reaching the next authored beat.
@@ -263,10 +312,15 @@ class Flight{
         if(nextSignal>this.routeTime)this.routeTime=nextSignal;
       }
     }
+    if(route.feature && this.featureWarnedAt===null && this.routeTime>=route.feature.atSec-2.2){
+      this.featureWarnedAt=this.t;this.emit("setPieceIncoming",{cue:route.feature.encounter.cue});
+    }
     while(this.eventIndex<route.events.length&&this.routeTime+1e-6>=route.events[this.eventIndex].atSec){
       const e=route.events[this.eventIndex];
       // A late survivor still owns the field; the guardian enters on a clean beat.
-      if(e.kind==="boss"&&this.actors.some(a=>!a.dead))break;
+      if(e.encounter&&this.t-this.featureWarnedAt<1.65)break;
+      if(e.kind==="boss"&&(this.actors.some(a=>!a.dead)||this.routeAction||
+        this.routeActionIndex<(route.plan?.beats.length||0)))break;
       this.eventIndex++;if(e.kind==="formation")this.formation(e);
       else if(e.kind==="boss")this.makeBoss(e);else{this.exitAt=this.t+e.durationSec;this.emit("approach",{exitAt:this.exitAt});}
     }
@@ -287,7 +341,8 @@ class Flight{
     scouts.at=this.t+.36;
     // Preserve the authored lull, the first look at a pickup or route task, and the guardian's entrance.
     const {rest,dropTimes,objectiveTimes}=this.route;
-    if(this.routeAction?.phase==="tell" || this.t<scouts.recoverUntil || this.routeTime>=this.finalSceneAt-10 ||
+    if(this.shortcut || (this.route.feature && Math.abs(this.routeTime-this.route.feature.atSec)<5) ||
+       this.routeAction?.phase==="tell" || this.t<scouts.recoverUntil || this.routeTime>=this.finalSceneAt-10 ||
        (rest && this.routeTime>=rest[0]-9 && this.routeTime<rest[1]+.7))return;
     const signalNear=(times,index,before,after)=>
       (times[index]??Infinity)-this.routeTime<before || this.routeTime-(times[index-1]??-Infinity)<after;
@@ -295,7 +350,7 @@ class Flight{
        signalNear(objectiveTimes,this.objIndex,1.6,1.8) ||
        next.atSec-this.routeTime<.9)return;
     const chapter=Math.floor((this.stage.ordinal-1)/12), assisted=this.assist;
-    const lowHull=this.g.hp===1;
+    const lowHull=this.g.hp===1&&!this.immortal;
     const target=assisted||lowHull?3:5+Math.floor(chapter/2);
     const bodyBudget=assisted||lowHull?7:10+chapter;
     const visible=this.actors.filter(a=>!a.dead && a.visible).length;
@@ -344,7 +399,12 @@ class Flight{
       x:195,y:-85,rotation:0,width:support?55:kind===this.stage.leadEnemyId?51:kind==="E01"?42:47,height:support?46:39,hp,maxHp:hp,r:support?15:12,
       core:{x:195,y:-85,r:support?15:12},born:this.t+i*entrySpacing,path,event:e,i,slots:[],visible:false};
     // Independent rolls keep weapon timing, loot and authored choreography reproducible.
-    a.role=spiritTactics.get(kind);
+    if(e.encounter?.type==="captain"&&!i){
+      a.standard=true;a.hp=a.maxHp=this.assist?8:8+this.stage.regionId*2;
+      a.width=78;a.height=61;a.r=a.core.r=19;
+    }
+    global.SkiesSpiritPatterns.configureActor(a,this.stage);
+    a.role=e.encounter?null:spiritTactics.get(kind);
     a.personality=this.tacticsRandom();
     a.rhythm=this.tacticsRandom()*2*Math.PI;
     a.decideAt=a.born+.7+this.tacticsRandom()*1.7+(e.patrol?.opening?1.2:0);
@@ -364,7 +424,7 @@ class Flight{
       interval:interval*this.volleySpacing*(this.assist?1.20:1),warnSec:warn+(this.volleySpacing-1),next:this.t+first,warning:0,locked:false,eligible:false,tellId:0,angle:0,count:0,x:a.x,y:a.y,r:hp?12:0};
   }
   makeBoss(e){
-    const meta=data.bosses.get(e.actor),spec=meta.script||global.SkiesBosses.choreography[e.actor];
+    const meta=data.bosses.get(e.actor),spec=global.SkiesBosses.score(this.stage,meta);
     const width=meta.kind==="routeGuardian"?144:(e.actor==="B01"?276:e.actor==="B02"?266:248);
     const reg=global.SkiesBosses.registration(e.actor,width,meta.registration),a={id:this.id(e.actor),kind:e.actor,meta,spec,reg,width,height:reg.height,
       x:195,y:150,rotation:0,core:{x:195,y:150,r:29},r:29,hp:e.bodyHP,maxHp:e.bodyHP,born:this.t,visible:true,carrier:false,
@@ -385,6 +445,21 @@ class Flight{
       a.slots=[this.slot(a,meta.tool,spec[5],spec[0],spec[3],.9,2.5),this.slot(a,meta.independent,spec[6],spec[1],spec[4],.86,3.55)];
     }
     const design=global.SkiesBosses;
+    const region=this.stage.regionId;
+    if(region>=6&&!this.assist){
+      // Independent sources trade off on a steady beat. Breaking one still
+      // removes its fire and buys the player room to finish a rescue.
+      for(const slot of a.slots){
+        const beat=[2.48,2.45,2.36][region-6];
+        slot.interval*=beat/(slot===a.slots[0]?spec[3]:spec[4]);
+        slot.warnSec=Math.max(1.02,slot.warnSec);
+        slot.next=this.t+(slot===a.slots[0]?1.25:1.85);
+      }
+    }
+    if(region>=3&&this.stage.ordinal%3===0){
+      const tool=a.slots[0];
+      tool.armored=true;tool.flank=a.reg.ports[tool.id].dx<0?-1:1;
+    }
     const structure=design.encounter(this.stage.id);
     const rescue=design.pairs[this.stage.id]||design.rescues[this.stage.id];
     if(rescue){
@@ -521,12 +596,22 @@ class Flight{
           const age=this.t-a.freedAt,f=clamp(age/.9,0,1);
           a.core.x+=(195+34*Math.sin(age*.68)-a.core.x)*f;a.core.y-=f*26;
         }
-        for(const s of a.slots){const p=a.reg.ports[s.id]||a.reg.ports.core;s.x=s.id==="grudgeKnot"?a.core.x:a.x+p.dx;s.y=s.id==="grudgeKnot"?a.core.y:a.y+p.dy;}
+        for(const s of a.slots){const p=a.reg.ports[s.id]||a.reg.ports.core;s.x=s.coreSource||s.id==="grudgeKnot"?a.core.x:a.x+p.dx;s.y=s.coreSource||s.id==="grudgeKnot"?a.core.y:a.y+p.dy;}
       }else{
+        if(a.retreat){
+          if(!a.visible||a.y<-32){this.escapeSpirit(a);continue;}
+          a.y-=360*FIXED;a.x+=(a.x<W/2?-60:60)*FIXED;a.core.x=a.x;a.core.y=a.y;
+          for(const s of a.slots){s.x=a.x;s.y=a.y;s.eligible=false;s.locked=false;s.warning=0;}
+          continue;
+        }
         const age=this.t-a.born;if(age<0)continue;
-        const u=age/a.event.durationSec;if(u>=1){a.dead=true;if(a.creditable)this.groups.get(a.group).escaped++;continue;}
+        const u=age/a.event.durationSec;
+        if(u>=1){this.escapeSpirit(a);continue;}
         const i=a.i,old=a.x,oldY=a.y;
-        if(a.event.patrol){
+        if(a.event.encounter){
+          const count=this.assist?a.event.assistMembers:a.event.members;
+          [a.x,a.y]=global.SkiesRouteActions.encounterPosition(a.event,i,count,u);
+        }else if(a.event.patrol){
           const count=this.assist?a.event.assistMembers:a.event.members;
           [a.x,a.y]=patrolPosition(a.event.patrol,i,count,u);
         }else if(a.event.flank){
@@ -561,34 +646,41 @@ class Flight{
           s.eligible=true;s.next=Math.max(s.next,this.t+s.warnSec);
         }
         this.updateSlot(a,s);
+        if(this.immortal&&s.firedAt===this.t){
+          // Compress recovery alone. Every follow-up keeps its full visible tell.
+          s.next=this.t+s.warnSec+Math.max(.12,(s.next-this.t-s.warnSec)*.56);
+        }
         if(s.listening)s.beatOpen=!!a.guidance||(s.count>0&&s.count%4===0);
       }
     }
   }
   updateSlot(a,s){
     if(this.t<s.next-s.warnSec){s.warning=0;return;}
-    if(!s.locked){s.angle=Math.atan2(this.hero.x-s.x,this.hero.y-s.y);s.locked=true;s.tellId++;}
+    if(!s.locked){
+      s.angle=Math.atan2(this.hero.x-s.x,this.hero.y-s.y);s.locked=true;s.tellId++;
+      if(!a.boss)global.SkiesSpiritPatterns.preview(this,a,s);
+    }
+    if(a.boss)s.volleyRegion=this.assist?Math.min(this.stage.regionId,4):this.stage.regionId;
+    if(a.boss&&s.pattern==="swordQi"&&s.beamTell!==s.tellId){s.beamTell=s.tellId;s.beamX=s.x;s.beamY=s.y;}
     s.warning=clamp(1-(s.next-this.t)/s.warnSec,.01,1);
     if(this.t+1e-6<s.next)return;
     // Ordinary crossfire gives assisted steering a little more time to react.
     const speedScale=(this.assist?(a.boss ? .80 : .78):1)*(a.guidance ? .78 : 1)/Math.sqrt(this.volleySpacing);
-    const send=(ang,speed,delay,ox,oy,kind)=>{this.pending.push({at:this.t+delay,owner:s.owner,x:s.x+ox,y:s.y+oy,angle:ang,speed:speed*speedScale,kind});};
+    const send=(ang,speed,delay,ox,oy,kind)=>{this.pending.push({at:this.t+delay,owner:s.owner,x:(kind==="swordQi"?s.beamX:s.x)+ox,y:(kind==="swordQi"?s.beamY:s.y)+oy,angle:ang,speed:speed*speedScale,kind});};
     if(a.boss){if(s.pattern==="knot")global.SkiesBosses.volley("paw",s.count,s.angle,send);
-      else global.SkiesBosses.volley(s.pattern,s.count,s.angle,send);}
-    else{
-      const n=keyNum(a.sourceKind||a.kind),idx=(n-1)%6,dir=s.count%2?1:-1,speed=(110+4*(n%7))*a.event.threatScale;
-      const main=["shot_seed","shot_needle","shot_lozenge"][Math.floor((n-1)/3)%3];
-      const angles=[[0],[-10,10],[0,0],[-18,0,18],[-8,8],[0,13*dir]][idx];
-      angles.forEach((spread,i)=>send(s.angle+spread*DEG,speed,idx===2||idx===5?i*.23:0,0,0,main));
-    }
+      else global.SkiesBosses.volley(s.pattern,s.count,s.angle,send,s.volleyRegion);}
+    else global.SkiesSpiritPatterns.fire(this,a,s,send);
+    if(s.nextPattern){s.pattern=s.nextPattern;s.nextPattern=null;s.count=-1;}
     s.firedAt=this.t;
-    s.count++;s.warning=0;s.locked=false;s.next=this.t+s.interval*(a.guidance?1.5:(a.boss&&a.phase==="exposed")?.86:1);
+    s.count++;s.warning=0;s.locked=false;
+    const recovery=s.interval*(a.guidance?1.5:(a.boss&&a.phase==="exposed")?.86:1);
+    s.next=this.t+(a.boss?Math.max(s.warnSec+.06,recovery):recovery);
   }
   spawnDueShots(){
     const later=[];for(const p of this.pending){
       if(p.at>this.t){later.push(p);continue;}if(this.shots.length>=300)continue;
       this.shots.push({id:this.id("h"),owner:p.owner,kind:p.kind,x:p.x,y:p.y,vx:Math.sin(p.angle)*p.speed,vy:Math.cos(p.angle)*p.speed,
-        rotation:-p.angle,r:p.kind==="shot_lozenge"?4.4:p.kind==="shot_needle"?3.4:4.0,life:7,dead:false});
+        rotation:-p.angle,r:p.kind==="shot_lozenge"?4.4:p.kind==="shot_needle"?3.4:4.0,life:p.kind==="swordQi"?.36:7,dead:false});
     }this.pending=later;
   }
   targets(eligible=true){
@@ -598,6 +690,7 @@ class Flight{
       out.push({a,x:a.core.x,y:a.core.y,r:a.core.r,key:a.id});
     }
     if(eligible)for(const m of this.markers)if(m.active&&m.destructible)out.push({m,x:m.x,y:m.y,r:m.r,key:m.id});
+    if(eligible)for(const m of this.spiritHazards)if(m.active&&m.spiritKnot)out.push({m,x:m.x,y:m.y,r:m.r,key:m.id});
     if(eligible&&this.routeTarget?.active){
       const m=this.routeTarget;out.push({m,x:m.x,y:m.y,r:m.r,key:m.id});
     }
@@ -627,7 +720,7 @@ class Flight{
       if(v.weapon==="thread"){
         const hits=this.targets().filter(o=>o.y<h.y&&Math.abs(o.x-h.x)<=o.r+1.5).sort((a,b)=>b.y-a.y||Number(!!b.slot)-Number(!!a.slot));
         let p=hits[0];if(p?.a&&!p.slot)p=hits.find(q=>q.a===p.a&&q.slot)||p;
-        if(p){this.deal(p,cfg.damage*(p.slot||p.m?cfg.sealMul:cfg.bodyMul));this.emberFlare(flare,p);}
+        if(p){this.deal(p,cfg.damage*(p.slot||p.m?cfg.sealMul:cfg.bodyMul),{...cfg,origin:"beam",vx:0,vy:-1,startX:h.x,startY:h.y-14});this.emberFlare(flare,p);}
         this.bursts.push({id:this.id("thread"),kind:"thread",origin:"beam",verdict:!!verdict,x:h.x,y:h.y-14,top:p?p.y:0,width:3,life:.08,maxLife:.08});
       }else if(v.weapon==="fan"){
         const hits=new Map();
@@ -635,7 +728,7 @@ class Flight{
       }else if(v.weapon==="brush"){
         const lean=sequence%2?-3:3;emit(-6,-v.spread/2+lean,{origin:"tip"});emit(6,v.spread/2+lean,{origin:"tip"});
       }else if(v.weapon==="chakram"){
-        emit(0,sequence%2?-6:6,{origin:"outbound",turn:sequence%2?-1:1});
+        emit(0,0,{origin:"outbound",turn:sequence%2?-1:1,life:3.4});
       }else if(v.weapon==="shears"){
         emit(-v.muzzleOffset,v.spread/2);emit(v.muzzleOffset,-v.spread/2);
       }else{
@@ -672,23 +765,27 @@ class Flight{
     const targets=this.targets(),newTrails=[];
     for(const q of this.friendly){
       if(this.mode!=="playing")break;if(q.dead)continue;const ox=q.x,oy=q.y;q.age+=FIXED;q.life-=FIXED;
-      if(q.returnAfter&&q.origin==="outbound"&&(q.age>=q.returnAfter||q.reverse)){
+      if(q.returnAfter&&q.origin==="outbound"&&(q.age>=q.returnAfter||q.reverse||q.y<12)){
         q.origin="returning";q.damage=q.returnDamage;q.pierce=3;q.hit.clear();q.bodySplashRadius=0;q.flare=null;
       }
       if(q.origin==="returning"){
-        const dx=q.startX-q.x,dy=q.startY-q.y,d=Math.hypot(dx,dy);if(d<9){q.dead=true;continue;}
-        q.vx=q.speed*dx/d;q.vy=q.speed*dy/d;q.rotation=Math.atan2(q.vx,-q.vy);
+        const dx=this.hero.x-q.x,dy=this.hero.y-14-q.y,d=Math.hypot(dx,dy);
+        const speed=q.speed*1.35;
+        if(d<=speed*FIXED+2){q.dead=true;continue;}
+        q.vx=speed*dx/d;q.vy=speed*dy/d;q.rotation=Math.atan2(q.vx,-q.vy);
       }
       q.x+=q.vx*FIXED;q.y+=q.vy*FIXED;
       if(q.sway)q.x+=q.sway*4*Math.cos(q.age*4)*FIXED;
-      if(q.origin==="outbound")q.x+=q.turn*22*Math.sin(q.age*8)*FIXED;
+      // A shallow arc keeps a disc fired in line with a distant seal within its silhouette.
+      if(q.origin==="outbound")q.x+=q.turn*17*Math.cos(q.age*4.5)*FIXED;
       if(q.tailLife&&(!q.nextTrail||q.age>=q.nextTrail)){
         q.nextTrail=q.age+.08;newTrails.push({id:this.id("ink"),owner:q.owner,kind:"brush",origin:"trail",x:q.x,y:q.y,vx:0,vy:0,
           r:5,rotation:q.rotation,speed:0,pierce:5,age:0,life:q.tailLife,hit:new Set(),damage:q.tailDamage,bodyMul:q.bodyMul,sealMul:0});
       }
       const eligible=global.ScarletGear.canBreak(this.g,q.origin),contacts=[];
       for(const p of targets){
-        if(q.hit.has(p.key)||p.a?.dead||p.m&&!p.m.active||p.slot&&!p.slot.active||((p.slot||p.m)&&!eligible))continue;
+        const returnOnGuardian=q.origin==="returning"&&p.a?.boss&&p.slot;
+        if(q.hit.has(p.key)||p.a?.dead||p.m&&!p.m.active||p.slot&&!p.slot.active||((p.slot||p.m)&&!eligible&&!returnOnGuardian))continue;
         if(q.volleyHits&&(q.volleyHits.get(p.key)||0)>=2)continue;
         // A painted body and a mounted tool can overlap in the flight direction.
         // Transparent body aim corridors let accurate primary fire reach the visible tool.
@@ -704,7 +801,7 @@ class Flight{
       for(const {p} of contacts){
         if(this.mode!=="playing"||q.dead||p.a?.dead||p.slot&&!p.slot.active||p.m&&!p.m.active)continue;
         q.hit.add(p.key);if(q.volleyHits)q.volleyHits.set(p.key,(q.volleyHits.get(p.key)||0)+1);
-        this.deal(p,q.damage*(p.slot||p.m?q.sealMul:q.bodyMul));
+        this.deal(p,q.damage*(p.slot||p.m?q.sealMul:q.bodyMul),q);
         if(q.flare)this.emberFlare(q.flare,p);
         if(q.bodySplashRadius&&!p.m){for(const z of targets)if(z.a&&!z.slot&&z.a!==p.a&&!z.a.dead&&Math.hypot(z.x-p.x,z.y-p.y)<=q.bodySplashRadius+z.r)this.deal(z,q.damage*.5*q.bodyMul);}
         if(--q.pierce<=0){if(q.origin==="outbound"){q.reverse=true;break;}q.dead=true;}
@@ -719,10 +816,14 @@ class Flight{
     this.bursts.push({id:this.id("ember"),kind:"ember",x:impact.x,y:impact.y,width:flare.radius,life:.23,maxLife:.23});
     for(const a of this.actors)if(a!==impact.a&&a.visible&&!a.dead&&Math.hypot(a.core.x-impact.x,a.core.y-impact.y)<=flare.radius+a.core.r)this.deal({a},flare.damage);
   }
-  deal(p,damage){
+  deal(p,damage,shot){
     if(p.m){
       if(!p.m.active)return;
       p.m.hp=Math.max(0,p.m.hp-damage);
+      if(p.m.spiritKnot){
+        if(p.m.hp===0)global.SkiesSpiritPatterns.cut(this,p.m);
+        return;
+      }
       if(p.m.isRouteSeal){
         const action=this.routeAction;
         if(!action||!p.m.active)return;
@@ -740,10 +841,12 @@ class Flight{
       return;
     }
     const a=p.a;if(a.dead)return;
+    if(global.SkiesSpiritPatterns.reflect(this,p,shot))return;
     if(p.slot){
       const s=p.slot;
       if(!s.active||s.wardLocked||(a.kind==="B05"&&s.listening&&!s.beatOpen))return;
-      s.hp=clamp(s.hp-damage,0,s.maxHp);if(s.hp===0)this.breakSeal(a,s);return;
+      const multiplier=a.boss?global.SkiesBosses.armorFactor(s,shot):1;
+      s.hp=clamp(s.hp-damage*multiplier,0,s.maxHp);if(s.hp===0)this.breakSeal(a,s);return;
     }
     let amount=damage;
     const bound=a.kind==="B02"&&a.phase!=="liberated";
@@ -754,8 +857,18 @@ class Flight{
     );
     const rescued=a.rescue&&!a.rescue.finished;
     const floor=rescued?Math.ceil(a.maxHp*(a.kind==="B16"?.42:.32)):bound||missingSource?1:0;
+    if(a.coreSource)amount*=2.25;
     a.hp=Math.max(floor,a.hp-amount);
-    if(a.hp<=0)this.destroy(a);
+    if(a.coreSource&&!a.desperation&&a.hp>0&&a.hp<a.maxHp*.30){
+      a.desperation=true;
+      const core=a.coreSource;
+      const pattern=global.SkiesBosses.coreScore(this.stage,a.spec,true);
+      if(core.locked||core.count===0){core.nextPattern=pattern;}
+      else{core.pattern=pattern;core.count=0;}
+      if(a.phase==="exposed")a.flowCue={en:"Last seal · aim at the burning center",zhHant:"最後一道印記・瞄準發亮的核心"};
+      this.emit("guardianDesperation",{id:a.kind,pattern});
+    }
+    if(a.hp<=0)this.destroy(a,shot);
   }
   // Sample simulation time, so backgrounding or pausing costs no rescue time.
   // Health and rescue milestones are monotonic inside a phase. Ordinary movement,
@@ -800,6 +913,40 @@ class Flight{
     if(secondsLeft<=15){en+=" · Guardian leaves in "+secondsLeft+"s";zhHant+="・守關者將於 "+secondsLeft+" 秒後撤離";}
     a.guidance={x:point.x,y:point.y,r:point.r,kind:aim?"aim":"move",en,zhHant,secondsLeft};
   }
+  rescueWake(a){
+    const region=this.stage.regionId;
+    if(region<6||this.assist||a.coreSource||a.dead)return;
+    // Once a mounting breaks, the loose ward casts a slower echo from the
+    // center. The retired side and its projectiles stay clear.
+    const oneMount=a.slots.slice(0,2).some(slot=>slot.active);
+    const interval=oneMount?2.22:1.25;
+    if(a.rescueWake){
+      const wake=a.rescueWake;
+      const nextInterval=interval*wake.cadenceScale;
+      if(!wake.locked)wake.next=Math.min(wake.next,this.t+Math.max(wake.warnSec,nextInterval));
+      wake.interval=nextInterval;
+      return;
+    }
+    const pattern=["bellRing","talismanSpiral","twinTide"][(this.stage.ordinal+1)%3];
+    const wake=this.slot(a,"wardEcho",0,pattern,interval,1,1.10);
+    wake.coreSource=true;wake.cadenceScale=wake.interval/interval;
+    wake.x=a.core.x;wake.y=a.core.y;a.rescueWake=wake;a.slots.push(wake);
+  }
+  openGuardianCore(a){
+    if(a.coreSource)return;
+    const owners=new Set(a.slots.map(slot=>slot.owner));
+    for(const slot of a.slots){slot.active=false;slot.locked=false;slot.warning=0;}
+    this.pending=this.pending.filter(q=>!owners.has(q.owner));
+    this.shots=this.shots.filter(q=>!owners.has(q.owner));
+    const region=this.stage.regionId,late=region>=6;
+    const pattern=global.SkiesBosses.coreScore(this.stage,a.spec,false);
+    const interval=late&&!this.assist?[1.28,1.32,1.26][region-6]:2.4;
+    const core=this.slot(a,a.kind==="B02"?"grudgeKnot":"heartSeal",0,pattern,interval,1.02,1.08);
+    core.coreSource=true;core.x=a.core.x;core.y=a.core.y;
+    a.slots.push(core);a.coreSource=core;
+    a.hp=Math.min(a.hp,Math.ceil(a.maxHp*.46));
+    this.emit("guardianCore",{id:a.kind,pattern});
+  }
   nextGuardianTask(a){
     const flow=a.rescue;
     if(flow.index<flow.steps.length){this.addGuardianTask(a,flow.index);return;}
@@ -808,16 +955,15 @@ class Flight{
       a.phase="disarm";
       a.slots[0].wardLocked=false;
       a.flowCue=this.stage.guardianFirstAction;
-    }else if(flow.structure==="relay"||flow.structure==="handoff"){
-      this.destroy(a);
-      return;
     }else if(a.kind==="B16"){
+        this.openGuardianCore(a);
         a.phase="openSeam";
         const x=clamp(a.x+a.reg.ports[a.meta.tool].dx,62,328);
         this.markers.push({id:this.id("seam"),kind:"seam",active:true,x,y:392,r:28,rotation:0,label:{en:"Release seam",zhHant:"退榫"}});
         a.flowCue={en:"Fly through the seam or break the crown",zhHant:"穿過退榫，或擊破玉冠"};
     }else{
-        a.phase="exposed";a.flowCue={en:"Aim at the open center",zhHant:"瞄準露出的核心"};
+        this.openGuardianCore(a);
+        a.phase="exposed";a.flowCue={en:"Disperse the seal at the center",zhHant:"擊散中央鬆開的印記"};
     }
     this.emit("phase",{id:a.kind,phase:a.phase});
   }
@@ -940,13 +1086,15 @@ class Flight{
   }
   breakSeal(a,s){
     s.active=false;s.warning=0;const owner=s.owner;
+    this.spiritHazards=this.spiritHazards.filter(h=>h.owner!==owner);
     const removed=this.shots.filter(q=>q.owner===owner);
     for(const q of removed)this.petal(q.x,q.y);
     this.shots=this.shots.filter(q=>q.owner!==owner);this.pending=this.pending.filter(q=>q.owner!==owner);
     for(let n=0;n<7;n++)this.petal(s.x,s.y);
     this.g.score+=75;this.emit("seal",{actorId:a.id,bossId:a.boss?a.kind:null,slotId:s.id,owner,removed:removed.length});
     if(a.boss){
-      a.stagger=this.t+.60;
+      a.stagger=this.t+(this.stage.regionId>=6?.20:.60);
+      this.rescueWake(a);
       if(a.kind==="B02"){
         this.objDone=a.slots.slice(0,2).filter(slot=>!slot.active).length;this.objective.done=this.objDone;
         this.emit("objective",{objectId:"bothClamps",done:this.objDone});
@@ -969,7 +1117,10 @@ class Flight{
         this.objDone=1;this.objective.done=1;
         this.emit("objective",{objectId:this.objective.objectId,done:1});
       }
-      if(a.phase==="disarm"&&s.id===a.meta.tool)this.destroy(a);
+      if(a.phase==="disarm"&&s.id===a.meta.tool){
+        a.phase="exposed";a.flowCue={en:"Disperse the seal at the center",zhHant:"擊散中央鬆開的印記"};
+        this.openGuardianCore(a);this.emit("phase",{id:a.kind,phase:a.phase});
+      }
     }
     this.tryRelease(s.id);
     if(this.stats.bellBullets&&removed.length>=this.stats.bellBullets&&this.g.charge<3){
@@ -988,10 +1139,41 @@ class Flight{
       b.life-=FIXED;}
     this.beams=this.beams.filter(b=>b.life>0);
   }
-  destroy(a){
+  escapeSpirit(a){
+    a.dead=true;
+    if(!a.creditable)return;
+    const group=this.groups.get(a.group);
+    if(group.creditable&&this.risk.chain){
+      this.risk.chain=0;this.emit("chainBreak");
+    }
+    group.escaped++;
+  }
+  destroy(a,shot){
     if(a.dead)return;a.dead=true;
     if(a.boss){this.phaseClear(a);return;}
-    this.g.score+=a.carrier?110:(a.event.killScore??60);if(a.creditable)this.groups.get(a.group).kills++;
+    const bounty=a.carrier?110:(a.event.killScore??60);
+    this.g.score+=bounty;
+    if(shot&&["primary","outbound","returning","beam","tip"].includes(shot.origin)&&
+        Math.hypot(this.hero.x-a.x,this.hero.y-a.y)<=POINT_BLANK_RANGE&&
+        Math.hypot(shot.startX-a.x,shot.startY-a.y)<=POINT_BLANK_RANGE){
+      const bonus=Math.ceil(bounty/2);
+      this.g.score+=bonus;this.risk.pointBlankScore+=bonus;this.risk.pointBlankKills++;
+      this.emit("pointBlank",{x:a.x,y:a.y,bonus});
+    }
+    if(a.creditable)this.groups.get(a.group).kills++;
+    // Clearing most of a formation while it is still attacking advances the
+    // approach clock. Spread weapons can earn the same bonus by sweeping a swarm.
+    if(a.creditable && (a.event.encounter||a.event.creditable!==false)){
+      const group=this.groups.get(a.group);
+      const fast=this.t-a.born<a.event.durationSec*.78;
+      const enough=a.standard||group.kills>=Math.ceil(group.total*.65);
+      if(fast && enough && !group.paceEarned){
+        group.paceEarned=true;
+        const credit=a.event.encounter?7:3.5;
+        this.paceCredit+=Math.max(0,Math.min(credit,this.finalSceneAt*.2-this.paceCredit-this.paceSaved));
+        if(a.event.encounter)this.emit("setPieceClear");
+      }
+    }
     for(const s of a.slots)this.pending=this.pending.filter(q=>q.owner!==s.owner);
     if(a.carrier)this.addDrop(a.id+"/power","power",null,a.x,Math.max(92,a.y));
     this.bursts.push({id:this.id("spark"),kind:"spark",sourceKind:a.sourceKind||a.kind,x:a.x,y:a.y,width:25,life:.22,maxLife:.22});
@@ -1017,8 +1199,11 @@ class Flight{
     vx:(this.random()-.5)*54,vy:13+this.random()*26,rotation:this.random()*6.28,life,maxLife:life});}
   creditFormations(){
     for(const f of this.groups.values())if(f.creditable&&!f.credited&&!f.escaped&&f.kills===f.total){
-      f.credited=true;this.formations++;this.g.charge=Math.min(3,this.g.charge+1);this.g.score+=this.stats.formationScore;
-      this.emit("formation",{id:f.id,charge:this.g.charge,formations:this.formations});}
+      f.credited=true;this.formations++;this.g.charge=Math.min(3,this.g.charge+1);
+      this.risk.chain++;this.risk.bestChain=Math.max(this.risk.bestChain,this.risk.chain);
+      const multiplier=Math.min(MAX_CHAIN_MULTIPLIER,this.risk.chain),base=this.stats.formationScore;
+      this.risk.chainScore+=(multiplier-1)*base;this.g.score+=multiplier*base;
+      this.emit("formation",{id:f.id,charge:this.g.charge,formations:this.formations,multiplier});}
   }
   hurt(){
     if(this.mode!=="playing"||this.t<this.safeUntil||this.hero.inv>0)return;
@@ -1029,8 +1214,23 @@ class Flight{
     this.bursts.push({id:this.id("hit"),kind:"hit",x:this.hero.x,y:this.hero.y,width:35,life:.4,maxLife:.4});
     this.emit("hit",{hp:this.g.hp});if(this.g.hp<=0)this.finish("failed");
   }
+  graze(q,ox,oy){
+    if(q.grazed||this.hero.inv>0||this.t<this.safeUntil||this.mode!=="playing")return;
+    const ax=ox-this.lastHero.x,ay=oy-this.lastHero.y,bx=q.x-this.hero.x,by=q.y-this.hero.y;
+    const rim=q.r+4+11;
+    // Score a completed pass, only when the projectile leaves the outer rim.
+    if(bx*bx+by*by<=rim*rim||nearSegment(ax,ay,bx,by,0,0,rim)===Infinity)return;
+    q.grazed=true;this.risk.grazes++;
+    let charged=false;
+    if(this.g.charge<3&&++this.risk.grazeStep===GRAZES_PER_CHARGE){
+      this.risk.grazeStep=0;this.risk.grazeCharge++;this.g.charge++;charged=true;
+    }
+    this.emit("graze",{x:q.x,y:q.y,angle:Math.atan2(q.vy,q.vx),charge:this.g.charge,charged});
+  }
   advanceHostiles(){
-    const h=this.hero,l=this.lastHero;for(const q of this.shots){const ox=q.x,oy=q.y;q.x+=q.vx*FIXED;q.y+=q.vy*FIXED;q.life-=FIXED;
+    const h=this.hero,l=this.lastHero;for(const q of this.shots){
+      if((q.kind==="swordQi"||q.kind==="ghostWisp")&&global.SkiesBosses.specialShot(q,this,FIXED))continue;
+      const ox=q.x,oy=q.y;q.x+=q.vx*FIXED;q.y+=q.vy*FIXED;q.life-=FIXED;
       if(q.life<=0||q.x<-22||q.x>412||q.y<-30||q.y>745){q.dead=true;continue;}
       const a=this.routeAction;
       if(a?.verb==="shelter"&&a.phase==="live"){
@@ -1038,9 +1238,32 @@ class Flight{
         if(nearSegment(ox,oy,q.x,q.y,p.x,p.y,p.r+q.r)!==Infinity){q.dead=true;this.petal(q.x,q.y);continue;}
       }
       if(nearSegment(ox-l.x,oy-l.y,q.x-h.x,q.y-h.y,0,0,q.r+4)!==Infinity){q.dead=true;this.hurt();}
+      else this.graze(q,ox,oy);
     }this.shots=this.shots.filter(q=>!q.dead);
   }
   bodyContacts(){
+    this.gateRails.length=0;
+    const feature=this.route.feature;
+    if(feature?.encounter.type==="gauntlet" && this.groups.has(feature.id) && !this.boss){
+      // Adjacent gate carriers hold a luminous bar between them. A missing carrier
+      // opens both of its links. The authored gap moves by one lane each rank.
+      const lanes=feature.encounter.lanes,gap=feature.encounter.gap;
+      let previous=null;
+      for(const a of this.actors){
+        if(a.group!==feature.id||a.dead||!a.visible)continue;
+        const row=Math.floor(a.i/(lanes-1)),index=a.i%(lanes-1);
+        if(previous&&index!==0&&a.i===previous.i+1&&index!==(gap+row)%lanes){
+          const bar={x1:previous.x,y1:previous.y,x2:a.x,y2:a.y};
+          this.gateRails.push(bar);
+          if(!this.hero.inv && this.mode==="playing"){
+            const midX=(this.hero.x+this.lastHero.x)/2,midY=(this.hero.y+this.lastHero.y)/2;
+            if(nearSegment(bar.x1,bar.y1,bar.x2,bar.y2,this.hero.x,this.hero.y,7)!==Infinity||
+               nearSegment(bar.x1,bar.y1,bar.x2,bar.y2,midX,midY,7)!==Infinity)this.hurt();
+          }
+        }
+        previous=a;
+      }
+    }
     if(this.hero.inv||this.mode!=="playing")return;
     for(const a of this.actors)if(a.visible&&!a.dead&&nearSegment(this.lastHero.x,this.lastHero.y,this.hero.x,this.hero.y,a.core.x,a.core.y,a.core.r+4)!==Infinity){this.hurt();break;}
   }
@@ -1083,7 +1306,7 @@ class Flight{
       if(m.kind==="post"||m.kind==="seam"){
         if(nearSegment(this.lastHero.x,this.lastHero.y,this.hero.x,this.hero.y,m.x,m.y,m.r)===Infinity)continue;
         m.active=false;const a=this.boss;if(m.kind==="post"&&a?.phase==="mooring"){
-          a.phase="liberated";a.freedAt=this.t;const knot=this.slot(a,"grudgeKnot",0,"knot",3.3,.85,2.1);a.slots.push(knot);
+          a.phase="liberated";a.freedAt=this.t;this.openGuardianCore(a);
           this.emit("objective",{objectId:"mooringPost",done:this.objDone});this.emit("phase",{id:a.kind,phase:a.phase});
         }else if(m.kind==="seam"&&a?.kind==="B16"&&a.rescue?.finished){
           this.objDone=this.objNeed;this.objective.done=this.objDone;

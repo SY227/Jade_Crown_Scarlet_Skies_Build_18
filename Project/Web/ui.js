@@ -123,8 +123,8 @@
     return /zh-(Hant|TW|HK|MO)/i.test(l) || /^zh$/i.test(l) ? 'zh-Hant' : 'en';
   }
   // Older saves contain an effects preference but no independent terrain choice.
-  const defaults={version:1,locale:defaultLocale(),sound:true,musicVolume:100,effectsVolume:100,haptics:true,scrollTerrain:true,reducedMotion:motionDefault,reducedFlash:motionDefault,assist:false};
-  const settingFlags=['sound','haptics','scrollTerrain','reducedMotion','reducedFlash','assist'];
+  const defaults={version:1,locale:defaultLocale(),sound:true,musicVolume:100,effectsVolume:100,haptics:true,scrollTerrain:true,reducedMotion:motionDefault,reducedFlash:motionDefault,assist:false,immortal:false};
+  const settingFlags=['sound','haptics','scrollTerrain','reducedMotion','reducedFlash','assist','immortal'];
   const volumeKeys=['musicVolume','effectsVolume'];
   function readSettings() {
     const raw=read(SETTINGS_KEY)||{};
@@ -136,6 +136,7 @@
         if (Number.isFinite(raw[k])) value[k]=Math.max(0,Math.min(100,Math.round(raw[k])));
       }
     }
+    if(value.immortal)value.assist=false;
     return value;
   }
   let settings=readSettings();
@@ -229,6 +230,8 @@
     app.setAttribute('aria-label',word('title'));
   }
   function changeSettings(update,rerender) {
+    if(update.immortal===true)update={...update,assist:false};
+    else if(update.assist===true)update={...update,immortal:false};
     if (update.sound === true && menuActivated) window.SkiesFlightSound?.unlock();
     settings={...readSettings(),...settings,...update,version:1};
     write(SETTINGS_KEY,settings);applySettings();
@@ -350,6 +353,26 @@
     if(record.formations)labels.push(tw('Formation breaker','破陣達人'));
     return labels.map(label=>'<span class="ribbon">'+h(label)+'</span>').join('');
   }
+  function completedCircuit(run, result) {
+    return run?.kind==='circuit' && run.region===0 && run.leg===7 && result?.cleared===true;
+  }
+  async function openLeaderboard(button, share) {
+    const run=state.challengeRun, receipt=state.challengeScore;
+    if(!native?.leaderboard || (share && !completedCircuit(run,receipt)))return;
+    button.disabled=true;
+    const screen=state.screen;
+    let status;
+    try {
+      status=await native.leaderboard(share?run.immortal:settings.immortal,share?run.score+receipt.score:null);
+    } catch (_) {status='unavailable';}
+    if(state.screen!==screen || (share && state.challengeScore!==receipt))return;
+    button.disabled=false;
+    if(status==='shown')return;
+    state.note=status==='posted'?tw('Circuit score shared on Game Center.','八境連戰成績已發佈至 Game Center。'):
+      tw('Game Center is unavailable. Your score is saved on this device.','暫時無法使用 Game Center。成績已儲存於此裝置。');
+    paint(true);
+    announce(state.note);
+  }
   function dispatchView() {
     const day=dispatch.localDate(), routes=dispatch.dailyRoutes(progress.wins,day);
     if(state.dispatchDay!==day || !routes.includes(state.dispatchStage))state.dispatchStage=routes[routes.length-1];
@@ -363,37 +386,60 @@
       routeChoice+(score?'<p>'+h(tw('Best today','今日最高分'))+' <b>'+h(score.score.toLocaleString(settings.locale))+'</b></p>'+challengeMedals(score):'')+
       '<div class="buttonbar">'+chapterButton('dispatch-launch',tw('Fly daily sortie','開始每日試飛'),'primary')+'</div></section>';
     const unlocked=progress.wins.S48?.clear===true;
-    const best=dispatchLog.circuit;
-    const rush='<section class="dispatch-panel"><h2>'+h(tw('Guardian circuit','八境守關試煉'))+'</h2><p>'+h(unlocked?
-      tw('Face the eight regional guardians in order. Your hull resets between duels. A defeat ends the circuit.','依序迎戰八境守關者。每戰開始時恢復體力，一旦落敗便結束此次試煉。'):
-      tw('Clear S48 to face all eight regional guardians in order.','通關 S48 後，即可依序挑戰八境守關者。'))+'</p>'+
-      (unlocked?'<p>'+h(tw('Personal best','最佳紀錄'))+' · '+best.cleared+'/8 · '+h(best.score.toLocaleString(settings.locale))+'</p>'+chapterButton('circuit-launch',tw('Start guardian circuit','開始八境試煉'),'primary'):'')+'</section>';
-    return pageBlock(heading(tw('Flight challenges','飛行挑戰'),tw('Scores stay on this device. Your campaign checkpoint and inventory stay separate.','成績儲存於此裝置，與主線存檔及裝備分開記錄。'))+statusNote()+daily+rush,'dispatch-page');
+    const clearedRegions=dispatch.circuit.map((n,i)=>win(n)?.clear?i+1:null).filter(Boolean);
+    if(!clearedRegions.includes(state.rushRegion))state.rushRegion=clearedRegions[clearedRegions.length-1];
+    const recordLine=run=>{
+      const best=dispatch.circuitBest(dispatchLog,run);
+      return '<p>'+h(tw('Personal best','最佳紀錄'))+' · '+best.cleared+'/'+run.length+' · '+h(best.score.toLocaleString(settings.locale))+'</p>';
+    };
+    const regionSelect=clearedRegions.map(r=>'<option value="'+r+'"'+(r===state.rushRegion?' selected':'')+'>'+h(bil(region(r)))+'</option>').join('');
+    const rush='<section class="dispatch-panel"><h2>'+h(tw('Guardian circuit','八境守關試煉'))+'</h2>'+
+      immortalSetting()+'<h3>'+h(tw('Regional boss rush','地區連戰'))+'</h3>'+
+      (state.rushRegion?'<label for="rush-region">'+h(tw('Region','地區'))+'</label><select id="rush-region">'+regionSelect+'</select>'+
+        '<p>'+h(tw('Defeat the chapter guardian and the finale back to back. Carry your remaining hull into the second duel.','接連挑戰章中與章末守關者，首戰剩餘的體力會帶入第二戰。'))+'</p>'+
+        recordLine(dispatch.circuitLeg(0,0,state.rushRegion,settings.immortal))+chapterButton('rush-launch',tw('Start regional rush','開始地區連戰'),'primary'):
+        '<p>'+h(tw('Clear a regional finale to unlock its two-guardian rush.','通過一區的最終關卡後，即可解鎖該區雙守關者連戰。'))+'</p>')+
+      '<h3>'+h(tw('Eight-guardian circuit','八境連戰'))+'</h3><p>'+h(unlocked?
+        tw('Face all eight finales in order. Hull resets between duels. One defeat ends the run.','依序挑戰八境最後的守關者。每戰恢復體力，一旦落敗便結束此次試煉。'):
+        tw('Clear S48 to face all eight regional guardians in order.','通關 S48 後，即可依序挑戰八境守關者。'))+'</p>'+
+      (unlocked?recordLine(dispatch.circuitLeg(0,0,0,settings.immortal))+chapterButton('circuit-launch',tw('Start guardian circuit','開始八境試煉'),'primary'):'')+'</section>';
+    const boards=native?.leaderboard?chapterButton('view-board',tw('View Game Center leaderboard','查看 Game Center 排行榜'),'secondary'):'';
+    return pageBlock(heading(tw('Flight challenges','飛行挑戰'),tw('Scores are saved on this device. Your campaign checkpoint and inventory stay separate.','成績儲存於此裝置，與主線存檔及裝備分開記錄。'))+statusNote()+daily+rush+boards,'dispatch-page');
+  }
+  function flightRiskReceipt(risk){
+    if(!risk)return '';
+    return '<p class="risk-receipt">'+[
+      tw('Grazes','擦彈')+' '+safeInt(risk.grazes)+' ('+tw('Phoenix','鳳鳴')+' +'+safeInt(risk.grazeCharge)+')',
+      tw('Point-blank kills','貼身擊破')+' '+safeInt(risk.pointBlankKills)+' (+'+safeInt(risk.pointBlankScore)+')',
+      tw('Longest formation chain','最長連陣')+' '+safeInt(risk.bestChain)+' (+'+safeInt(risk.chainScore)+')'
+    ].map(h).join(' · ')+'</p>';
   }
   function challengeResultView() {
     const run=state.challengeRun, result=state.challengeScore;
     if(!run||!result)return dispatchView();
-    const daily=run.kind==='daily', best=daily?dispatchLog.days[run.day]?.[keyFor(run.stage)]:dispatchLog.circuit;
+    const daily=run.kind==='daily', best=daily?dispatchLog.days[run.day]?.[keyFor(run.stage)]:dispatch.circuitBest(dispatchLog,run);
     const cleared=result.cleared===true;
     const total=(run.score||0)+safeInt(result.score);
-    const headline=daily?tw('Daily sortie','每日試飛'):tw('Guardian circuit','八境守關試煉');
-    const label=daily?run.day:tw('Duel','第')+' '+(run.leg+1)+' / 8';
-    const retry=chapterButton(daily?'dispatch-retry':'circuit-launch',daily?word('retry'):tw('Restart circuit','重新挑戰八境'),'secondary');
-    const next=!daily&&cleared&&run.leg<7?chapterButton('circuit-next',tw('Face next guardian','迎戰下一名守關者'),'primary'):'';
-    const outcome=cleared?(daily?word('stageClear'):run.leg===7?tw('Eight guardians cleared','八境試煉通過'):tw('Guardian cleared','守關試煉通過')):
+    const headline=daily?tw('Daily sortie','每日試飛'):run.region?tw('Regional boss rush','地區連戰'):tw('Guardian circuit','八境守關試煉');
+    const label=daily?run.day:[run.immortal?tw('Immortal Cultivator','登仙境'):tw('Normal','普通'),tw('Duel','對決')+' '+(run.leg+1)+' / '+run.length].join(' · ');
+    const retry=chapterButton(daily?'dispatch-retry':'circuit-retry',daily?word('retry'):tw('Restart challenge','重新挑戰'),'secondary');
+    const next=!daily&&cleared&&run.leg+1<run.length?chapterButton('circuit-next',tw('Face next guardian','迎戰下一名守關者'),'primary'):'';
+    const share=native?.leaderboard&&completedCircuit(run,result)?
+      chapterButton('share-circuit',tw('Share circuit score on Game Center','將連戰成績發佈至 Game Center'),'secondary'):'';
+    const outcome=cleared?(daily?word('stageClear'):run.leg+1===run.length?(run.region?tw('Regional rush cleared','地區連戰通過'):tw('Eight guardians cleared','八境試煉通過')):tw('Guardian cleared','守關試煉通過')):
       result.failureReason==='guardianEscaped'?tw('The guardian withdrew','守關者已撤離'):word('stageFailed');
     return pageBlock(heading(headline,label+' · '+keyFor(run.stage)+' · '+bil(stage(run.stage).title))+
       '<section class="dispatch-panel"><h2>'+h(outcome)+'</h2><p class="run-summary">'+h(word('score'))+' <strong>'+h(total.toLocaleString(settings.locale))+'</strong></p>'+
-      '<p>'+h(daily?tw('Best today','今日最高分'):tw('Personal best','最佳紀錄'))+' · '+(daily?'':best.cleared+'/8 · ')+h((best?.score||0).toLocaleString(settings.locale))+'</p>'+
-      (daily?challengeMedals({noHit:cleared&&result.marks?.noHit,formations:cleared&&result.marks?.formations}):'')+
-      '<div class="buttonbar">'+next+retry+chapterButton('challenges',tw('Flight challenges','飛行挑戰'),'pale')+'</div></section>','dispatch-page');
+      '<p>'+h(daily?tw('Best today','今日最高分'):tw('Personal best','最佳紀錄'))+' · '+(daily?'':best.cleared+'/'+run.length+' · ')+h((best?.score||0).toLocaleString(settings.locale))+'</p>'+
+      flightRiskReceipt(result.risk)+(daily?challengeMedals({noHit:cleared&&result.marks?.noHit,formations:cleared&&result.marks?.formations}):'')+
+      statusNote()+'<div class="buttonbar">'+next+share+retry+chapterButton('challenges',tw('Flight challenges','飛行挑戰'),'pale')+'</div></section>','dispatch-page');
   }
   function finishChallenge(run,result) {
     const combined=dispatch.merge(dispatchLog,read(dispatch.key));
     dispatchLog=dispatch.finish(combined,run,result);
     write(dispatch.key,dispatchLog);
     // Keep only the run receipt. Renderer snapshots also contain sprites and shots.
-    const receipt={cleared:result.cleared===true,score:safeInt(result.score),marks:result.marks,failureReason:result.failureReason};
+    const receipt={risk:result.risk,cleared:result.cleared===true,hp:result.hp,score:safeInt(result.score),marks:result.marks,failureReason:result.failureReason};
     move('challengeResult',{challengeRun:run,challengeScore:receipt});
   }
   function routeView() {
@@ -469,6 +515,7 @@
         stageId:keyFor(n),stageNumber:n,locale:settings.locale,language:settings.locale,sound:settings.sound,haptics:settings.haptics,
         scrollTerrain:settings.scrollTerrain,reducedMotion:settings.reducedMotion,reducedFlash:settings.reducedFlash,assist:challenge?false:settings.assist,
         seed:challenge?.seed,guardianOnly:challenge?.kind==='circuit',
+        immortal:challenge?challenge.immortal===true:settings.immortal,startHull:challenge?.hull,
         loadout:challenge?null:{slots:{...progress.armory.slots},practice:progress.armory.practice},
         onGearPickup:id=>{
           if(challenge)return false;
@@ -516,7 +563,7 @@
   function finishRun(n,res,runEpoch,recovered) {
     const cleared=res.cleared===true||res.result==='clear'||res.mode==='clear';
     const m=res.marks||{};
-    const summary={stage:n,clear:cleared,score:safeInt(res.score),reachedGuardian:!!res.boss,earned:[...recovered],learned:null,
+    const summary={risk:res.risk,stage:n,clear:cleared,score:safeInt(res.score),reachedGuardian:!!res.boss,earned:[...recovered],learned:null,
       formations:cleared&&m.formations===true,noHit:cleared&&m.noHit===true};
     const routeResults=Array.isArray(res.routeResults)?res.routeResults:[];
     summary.routeResults=routeResults;
@@ -553,7 +600,7 @@
     const assistRetry=!r.clear&&!settings.assist?'<div class="assist-retry">'+textButton('retry-assist',tw('Retry with Assist','開啟輔助並重試'))+
       '<small>'+h(tw('Fewer incoming shots. You can turn Assist off in Settings.','敵方彈幕較少，可隨時至設定關閉輔助。'))+'</small></div>':'';
     const totals='<details class="sortie-receipt"><summary>'+h(word('score'))+' <strong>'+h(r.score.toLocaleString(settings.locale))+'</strong><span>'+h(word('marks'))+'</span></summary><div><p>'+h(word('best'))+' '+h(safeInt(w.score).toLocaleString(settings.locale))+'</p>'+
-      fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
+      flightRiskReceipt(r.risk)+fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
     const route=campaign.stages[s.id-1];
     const output=r.guardianEscaped?tw('The guardian withdrew. On your next flight, follow the gold marker when its defense holds.','守關者已撤離。下次遇到久攻不下的局面，請跟著金色標記行動。'):r.clear?crossing(s.id):(r.reachedGuardian?(bil(r.counter||window.SkiesBosses?.brief?.(route.id)||route.guardianCounter)):bil(route.flightObjective));
     const learned=r.learned?gear.practices[r.learned]:null;
@@ -753,6 +800,9 @@
   function optionLine(label,desc,action,val,pressed) {
     return '<div class="info-row"><div><b>'+h(label)+'</b>'+(desc?'<p>'+h(desc)+'</p>':'')+'</div><button class="onoff" data-action="'+h(action)+'" '+(typeof pressed==='boolean'?'aria-pressed="'+pressed+'"':'')+' aria-label="'+h(label+' · '+val)+'">'+h(val)+'</button></div>';
   }
+  function immortalSetting() {
+    return optionLine(tw('Immortal Cultivator','登仙境'),tw('Hard mode for campaign and guardian challenges. One hull point and shorter gaps between volleys.','主線與守關試煉的困難模式。體力只有一點，敵方彈幕間隔更短。'),'setting-immortal',word(settings.immortal?'on':'off'),settings.immortal);
+  }
   function volumeLine(key,label) {
     const id='mix-'+key, value=settings[key];
     return '<div class="info-row volume-row"><label for="'+id+'">'+h(label)+'</label>'+
@@ -769,7 +819,7 @@
     return pageBlock(heading(word('settings'))+'<div class="settings-body"><section class="group"><h2>'+h(word('options'))+'</h2>'+
       optionLine(word('language'),'', 'language',isZh()?'繁體中文':'English')+toggle('sound','sound','music')+
       volumeLine('musicVolume',tw('Music volume','配樂音量'))+volumeLine('effectsVolume',tw('Effects volume','音效音量'))+
-      (insideNative?toggle('haptics','haptics','hapticsHint'):'')+toggle('scrollTerrain','terrain','terrainHint')+toggle('reducedMotion','motion','motionHint')+toggle('reducedFlash','flash','flashHint')+toggle('assist','assist','assistHint')+
+      (insideNative?toggle('haptics','haptics','hapticsHint'):'')+toggle('scrollTerrain','terrain','terrainHint')+toggle('reducedMotion','motion','motionHint')+toggle('reducedFlash','flash','flashHint')+toggle('assist','assist','assistHint')+immortalSetting()+
       '</section><section class="group"><h2>'+h(word('record'))+'</h2><p class="faint small">'+h(word(storageWarning?'sessionOnly':'saved'))+'</p><div class="buttonbar">'+button('new-run','newRun','secondary')+'</div><p class="small faint">'+h(word('newRunHint'))+'</p></section>'+
       '<div class="buttonbar"><a class="btn secondary" data-policy href="privacy.html#'+settings.locale+'">'+h(tw('Privacy policy','隱私權政策'))+'</a>'+button('back-settings','goBack','secondary')+'</div></div>');
   }
@@ -883,6 +933,8 @@
       case 'new-run':startFromBeginning();break;
       case 'confirm-restart':if(state.modal==='restart')confirmRestart();break;
       case 'routes':move('routes',{region:state.screen==='result'?stage(state.stage).region:stage(nextContinue()).region});break;
+      case 'view-board':if(state.screen==='challenges')void openLeaderboard(element,false);break;
+      case 'share-circuit':if(state.screen==='challengeResult')void openLeaderboard(element,true);break;
       case 'challenges':move('challenges');break;
       case 'dispatch-launch':
       case 'dispatch-retry':{
@@ -893,15 +945,23 @@
         if(day!==today||!dispatch.dailyRoutes(progress.wins,today).includes(stageNumber)){move('challenges');break;}
         startFlight(stageNumber,dispatch.daily(today,stageNumber));break;
       }
-      case 'circuit-launch':{
-        if(!['challenges','challengeResult'].includes(state.screen)||!win(48)?.clear)break;
-        const run=dispatch.circuitLeg();startFlight(run.stage,run);break;
+      case 'circuit-launch':case 'rush-launch':case 'circuit-retry':{
+        const retry=action==='circuit-retry';
+        if(retry?(state.screen!=='challengeResult'||state.challengeRun?.kind!=='circuit'):state.screen!=='challenges')break;
+        const region=retry?state.challengeRun.region:action==='rush-launch'?state.rushRegion:0;
+        if(!Number.isInteger(region)||!win(region?region*6:48)?.clear)break;
+        const immortal=retry?state.challengeRun.immortal:settings.immortal;
+        const run=dispatch.circuitLeg(0,0,region,immortal);
+        if(run)startFlight(run.stage,run);
+        break;
       }
       case 'circuit-next':{
-        const previous=state.challengeRun;
-        if(state.screen!=='challengeResult'||previous?.kind!=='circuit'||!state.challengeScore?.cleared||previous.leg>=7)break;
-        const run=dispatch.circuitLeg(previous.leg+1,previous.score+state.challengeScore.score);
-        startFlight(run.stage,run);break;
+        const previous=state.challengeRun, receipt=state.challengeScore;
+        if(state.screen!=='challengeResult'||previous?.kind!=='circuit'||!receipt?.cleared)break;
+        const hull=previous.region?receipt.hp:3;
+        const run=dispatch.circuitLeg(previous.leg+1,previous.score+receipt.score,previous.region,previous.immortal,hull);
+        if(run)startFlight(run.stage,run);
+        break;
       }
       case 'region':if(r>=1&&r<=regionCount)move('routes',{region:r});break;
       case 'select-stage':selectStage(n);break;
@@ -962,9 +1022,12 @@
     }
   });
   app.addEventListener('change',event=>{
-    if(state.screen!=='challenges'||event.target.id!=='dispatch-route')return;
-    state.dispatchStage=Number(event.target.value);paint(true);
-    app.querySelector('#dispatch-route')?.focus({preventScroll:true});
+    if(state.screen!=='challenges')return;
+    if(event.target.id==='dispatch-route')state.dispatchStage=Number(event.target.value);
+    else if(event.target.id==='rush-region')state.rushRegion=Number(event.target.value);
+    else return;
+    const id=event.target.id;
+    paint(true);document.getElementById(id)?.focus({preventScroll:true});
   });
   window.addEventListener('storage',e=>{
     if(e.key===dispatch.key){

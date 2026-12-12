@@ -1,4 +1,20 @@
-# Build 19 desktop acceptance checks
+# Build 20 combat verification
+
+From the repository root, run the following with Node.js 18 or newer.
+
+```bash
+for check in QA/test_*.cjs Project/Tools/check_guardian_{scores,recovery}.cjs; do
+  node "$check" || exit 1
+done
+node QA/seasoned_flights.cjs Project/Web /tmp/Scarlet-Skies-stock.json 11 stock
+node QA/seasoned_flights.cjs Project/Web /tmp/Scarlet-Skies-veteran.json 11 veteran
+```
+
+The test catalogue covers the regional mechanics, armor and phase changes, safe openings, graze and chain rules, chakram returns, every stage's set piece, difficulty selection, and rush progression. The flight comparison counts distinct hostile projectiles over elapsed simulation time. The projectile count excludes persistent area hazards.
+
+Use `python3 Project/Tools/check_project.py` to verify the Xcode project and bundled resources. The root Build 20 runner also builds both iPhone simulator configurations and runs XCTest on macOS. A distribution archive uses `--archive` on a Mac configured for the signing team and Game Center.
+
+## Historical Build 19 desktop acceptance checks
 
 The tests here exercise the shipped game and its actual assets. The browser is WebKitGTK on Linux, using the JS bootstrap extracted from the Swift host and a local adapter for native messages. The simulator, signing, real-device performance, device audio and Apple upload checks use the separate Xcode runner at the root of the project.
 
