@@ -31,7 +31,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 command -v python3 >/dev/null || { echo "Install Xcode command-line tools (python3 is used only for standard-library checks)." >&2; exit 1; }
-launcher="$project_dir/../Run_Scarlet_Skies_Build_20_QA.sh"
+launcher="$project_dir/../Run_Scarlet_Skies_Build_21_QA.sh"
 if [ "$only_validate" -eq 0 ] && [ "$fresh" -eq 0 ] && [ -f "$launcher" ]; then
   args=(--project "$project_dir" --results "$log_root")
   if [ -n "$sim" ]; then args+=(--simulator "$sim"); fi

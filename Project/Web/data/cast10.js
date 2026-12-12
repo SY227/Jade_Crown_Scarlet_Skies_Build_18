@@ -5,14 +5,14 @@ window.SkiesCast10={
    "zh": "南門籤將",
    "art": "assets/cast10/S01-boss.webp",
    "base": null,
-   "design": "armored terracotta gate lion with notched brass ferry tokens on a great tally hoop"
+   "design": "walking vermilion gate with a terracotta lion mask over its open arch, brass paw pillars and a hoop of ferry fares"
   },
   "minion": {
    "en": "Knock-Post Courier",
    "zh": "叩舷驛僵",
    "art": "assets/cast10/S01-minion.webp",
    "base": "E01",
-   "design": "round blue jiangshi courier, yellow brow charm, green mailbag and brass knocker"
+   "design": "airborne dispatch jiangshi in a long forward leap, streaming paper charm and brass satchel ring"
   }
  },
  "S02": {
@@ -124,7 +124,7 @@ window.SkiesCast10={
    "zh": "繫綢河童",
    "art": "assets/cast10/S08-minion.webp",
    "base": "E09",
-   "design": "small green kappa rope tender with cobalt reel on shell"
+   "design": "dished green kappa crouching under a tall stack of parcels with a loose blue wrist sash"
   }
  },
  "S09": {
@@ -204,7 +204,7 @@ window.SkiesCast10={
    "zh": "鹽芯提燈",
    "art": "assets/cast10/S13-minion.webp",
    "base": "E12",
-   "design": "small red paper lantern yokai with one eye, salt-encrusted top and blue tassel"
+   "design": "triangular one-eyed lantern with a salted ridge, a crooked flame and a red trailing knot"
   }
  },
  "S14": {
@@ -268,7 +268,7 @@ window.SkiesCast10={
    "zh": "鐘座茶狸",
    "art": "assets/cast10/S17-minion.webp",
    "base": "E11",
-   "design": "stubby tanuki with a copper teapot shell and a little sea-green stopper"
+   "design": "tanuki peering out of a broad copper pot with an open handle, a plume of steam and a bell-shaped foot"
   }
  },
  "S18": {
@@ -444,7 +444,7 @@ window.SkiesCast10={
    "zh": "送碗布妖",
    "art": "assets/cast10/S28-minion.webp",
    "base": "E17",
-   "design": "small flying strip of white cloth folded around blue serving bowl with two knot ears"
+   "design": "white flying cloth folded into a tall S, a blue porcelain bowl tied at either end"
   }
  },
  "S29": {
@@ -485,7 +485,7 @@ window.SkiesCast10={
    "zh": "濕階石獅",
    "art": "assets/cast10/S31-boss.webp",
    "base": null,
-   "design": "round imperial green stone lion with soaked terraced steps as shoulders and an evidence satchel"
+   "design": "low jade waterspout lion with stepped shoulders, an evidence satchel and a curling tail of white water"
   },
   "minion": {
    "en": "Wet-Tile Eaves Cub",
@@ -572,7 +572,7 @@ window.SkiesCast10={
    "zh": "脊風車輪",
    "art": "assets/cast10/S36-minion.webp",
    "base": "E19",
-   "design": "small cartwheel yokai with feather vanes and wind-red hub mask"
+   "design": "open five-vane weather wheel with an ink-dark face, blue fans and red streamers"
   }
  },
  "S37": {
@@ -652,7 +652,7 @@ window.SkiesCast10={
    "zh": "粉筆籃雀",
    "art": "assets/cast10/S41-minion.webp",
    "base": "E24",
-   "design": "small tawny sparrow gripping white chalk, red blanket rolled in back basket"
+   "design": "side-on chalk sparrow with bamboo basket and a chalk stick longer than its wing"
   }
  },
  "S42": {
@@ -677,14 +677,14 @@ window.SkiesCast10={
    "zh": "輪值獬豸",
    "art": "assets/cast10/S43-boss.webp",
    "base": null,
-   "design": "glossy midnight blue judicial horned lion beneath a circular roster of seven wooden signatures"
+   "design": "long-legged midnight xiezhi with one ivory horn, a white brush tail and a tilted roster of seven wooden signatures"
   },
   "minion": {
    "en": "Rota-Knot Courier",
    "zh": "值簿驛僵",
    "art": "assets/cast10/S43-minion.webp",
    "base": "E01",
-   "design": "little gray jiangshi courier with seven brass name tags on a red shoulder cord"
+   "design": "hopping courier with two outstretched arms, each carrying wooden rota slips on red cord"
   }
  },
  "S44": {
@@ -748,7 +748,7 @@ window.SkiesCast10={
    "zh": "六印籃雀",
    "art": "assets/cast10/S47-minion.webp",
    "base": "E24",
-   "design": "small plump sparrow with wicker basket holding six bronze pendants"
+   "design": "front-facing sparrow with outstretched wings and a suspended arc of six red-lacquered bronze seals"
   }
  },
  "S48": {

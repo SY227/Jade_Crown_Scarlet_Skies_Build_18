@@ -1,18 +1,22 @@
 # Jade Crown: Scarlet Skies · 火鳳：突破天際
 
-Version 1.0, Build 20. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
+Version 1.0, Build 21. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
 
 ## Open the project
 
-Extract the Build 20 ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
+Extract the Build 21 source ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
 
 From the extracted folder, this command runs the project checks, builds Debug and Release, runs XCTest and the UI tests, and creates a signed iPhone archive using the account configured in Xcode.
 
 ```bash
-bash ./Run_Scarlet_Skies_Build_20_QA.sh --archive
+bash ./Run_Scarlet_Skies_Build_21_QA.sh --archive
 ```
 
 The runner prints the location of its logs, result bundle and archive. Apple upload and review submission are separate steps in Xcode and App Store Connect.
+
+## Build 21 story and presentation
+
+A first flight opens with A-Ling and the ferry in three illustrated cards. The title painting follows your route. Open Archive to revisit the prologue, gallery and Spirit Guide. At sea, crew portraits bring you messages as a guardian arrives and as the fight ends. The last crossing leads into the passengers’ homecoming and the Guardian Circuit.
 
 ## Build 20 combat
 
@@ -34,7 +38,7 @@ The guardian's instructions change with the encounter. For example, at the harbo
 
 Eight regions each have a flight theme, a guardian theme and a separate regional finale. The regional finale arrives with the guardian in the sixth stage of its region. Later visits can enter a different phrase of the same recording.
 
-Fly into an equipment token to equip it and add it to your Armory. Earned equipment and the selected loadout carry into later stages and survive reopening the game. Open Armory from the title or a stage result to fit a sword, modifier, companion or relic. Four cultivation practices unlock from the first clears of S12, S24, S36 and S48. You can practice one at a time. Stage supplies, damage and weapon charge reset for the next sortie.
+Fly into an equipment token to equip it and add it to your Armory. Earned equipment and the selected loadout carry into later stages and survive reopening the game. Open Armory from the title or a stage result to fit a sword, modifier, companion or relic. Inspect any weapon to see its firing pattern, or equip collected gear directly from the shelf. Four cultivation practices unlock from the first clears of S12, S24, S36 and S48. You can practice one at a time. Stage supplies, damage and weapon charge reset for the next sortie.
 
 ## Replay from the Campaign Map
 
@@ -50,13 +54,13 @@ When the airspace clears, scouting parties of two to four spirits arrive from th
 
 ## The journey
 
-Continue from the checkpoint shown on the title. Start from Beginning launches the first flight. On a returning save it asks for confirmation and keeps your discoveries and settings. Prologue replays the opening separately. Later arrivals establish what the previous flight changed. The briefing describes the objective and offers a guardian tell. After a clear, the illustrated result previews the next destination. You can choose to fly on or read its full briefing.
+Continue from the checkpoint shown on the title. Start from Beginning opens the illustrated prologue, then Take flight launches S01. On a returning save, restarting asks for confirmation and keeps your discoveries and settings. Later arrivals establish what the previous flight changed. The briefing describes the objective and offers a guardian tell. After a clear, the illustrated result previews the next destination. Fly on to hear the next route’s dialogue or open the full briefing.
 
 Drag to steer. Lift your finger to change grip while the flight continues. The Pause button, Space key or a system interruption pauses the action. Use Resume to continue. The terrain moves by default, including with the simulator’s Reduce Motion setting. “Reduce effects motion” controls secondary animation. Choose “Scrolling scenery” in Settings or Pause to turn ground travel on or off. This choice is saved. In Traditional Chinese these controls are 「減少特效動態」 and 「場景捲動」. Equipment tokens apply on contact. The objective emblem identifies the story object in play. Complete the marked task and resolve the guardian to open the next route. Each of the 48 stages has a principal spirit and a guardian. Another 24 supporting spirits and 40 pieces of equipment recur across the journey.
 
 ## Campaign access and saves
 
-All 48 stages in eight regions are free and work offline. Complete each stage to open the next. Existing players keep their progress, gear, and practices. Open Spirit Guide on the title screen to inspect the spirits and guardians of the journey. Switch between English and Traditional Chinese at any time from the menus.
+All 48 stages in eight regions are free and work offline. Complete each stage to open the next. Existing players keep their progress, gear, and practices. Open Archive → Spirit Guide on the title screen to inspect the spirits and guardians of the journey. Switch between English and Traditional Chinese at any time from the menus.
 
 The iOS bundle uses `SY0227.Jade-Crown--Scarlet-Skies`. Campaign and settings retain their existing save keys. Daily sorties and the eight-guardian circuit keep a separate local score record.
 

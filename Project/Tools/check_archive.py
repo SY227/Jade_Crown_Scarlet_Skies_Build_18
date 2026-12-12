@@ -24,7 +24,7 @@ def verify(project, archive):
         raise ValueError("Archive application product path differs from the selected scheme.")
     info = plistlib.loads((app / "Info.plist").read_bytes())
     required = {"CFBundleIdentifier": "SY0227.Jade-Crown--Scarlet-Skies",
-                "CFBundleShortVersionString": "1.0", "CFBundleVersion": "20",
+                "CFBundleShortVersionString": "1.0", "CFBundleVersion": "21",
                 "CFBundlePackageType": "APPL", "DTPlatformName": "iphoneos"}
     for key, expected in required.items():
         if str(info.get(key)) != expected:

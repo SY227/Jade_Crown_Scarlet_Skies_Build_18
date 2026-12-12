@@ -15,17 +15,11 @@ html:lang(zh-Hant) .harbor-title .tide-name {font-size:clamp(40px,10vw,70px);}
 .harbor-continue strong,.harbor-continue small {display:block;}
 .harbor-continue strong {font:650 1.18rem/1.15 var(--serif);}
 .harbor-continue small {margin-top:2px;color:#4a402e;font:550 .76rem/1.2 var(--sans);}
-.harbor-start,.harbor-secondary button {min-height:44px;color:#f7e9d4;text-align:left;font:550 .98rem/1.25 var(--serif);}
+.harbor-start {min-height:44px;color:#f7e9d4;text-align:left;font:550 .98rem/1.25 var(--serif);}
 .harbor-start {margin-top:4px;display:flex;width:100%;align-items:center;justify-content:space-between;border-bottom:1px solid #d0b47e60;padding:5px 5px;}
-.harbor-start:disabled {opacity:.82;color:#d1c8ba;}
-.harbor-start small {font:500 .71rem/1.2 var(--sans);color:#c5b9a7;}
 .harbor-start i {color:#efd097;font:500 1.1rem var(--sans);padding-right:8px;}
-.harbor-secondary {display:grid;grid-template-columns:1fr 1.45fr;align-items:stretch;}
-.harbor-secondary button {display:flex;align-items:center;justify-content:flex-start;gap:3px 8px;flex-wrap:wrap;padding:6px 5px;}
-.harbor-secondary button + button {justify-content:flex-end;text-align:right;}
-.harbor-secondary small {color:#d2c4af;font:500 .68rem/1.25 var(--sans);}
 .harbor-actions button:active,.harbor-tab:active {filter:brightness(.88);}
-.harbor-start:hover,.harbor-secondary button:hover,.harbor-tab:hover {background:#e7d6b314;}
+.harbor-start:hover,.harbor-tab:hover {background:#e7d6b314;}
 .harbor-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;align-items:stretch;gap:0;border-top:1px solid #c6a57166;
  padding:2px max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#0b1b21eb;}
 .harbor-tab {position:relative;text-align:center;min-height:48px;padding:4px 5px;color:#ead9ba;font:550 clamp(12px,3.32vw,15px)/1.22 var(--sans);}
@@ -52,7 +46,6 @@ html:lang(zh-Hant) .harbor-title .tide-name {font-size:clamp(40px,10vw,70px);}
  .harbor-title .harbor-cover {padding-inline:max(17px,env(safe-area-inset-right)) max(17px,env(safe-area-inset-left));padding-bottom:3px;}
  .harbor-actions .harbor-continue {min-height:48px;padding-block:5px;}
  .harbor-start {margin-top:0;}
- .harbor-secondary button {font-size:.87rem;column-gap:5px;}
  .harbor-tabs {padding-inline:max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-left));}
 }
 @media (min-aspect-ratio:11/10) {
@@ -70,7 +63,6 @@ html:lang(zh-Hant) .harbor-title .tide-name {font-size:clamp(40px,10vw,70px);}
  .harbor-title .tide-logline {margin:4px 0 6px;}
  .harbor-actions .harbor-continue {min-height:45px;padding-block:4px;}
  .harbor-tab {min-height:44px;}
- .harbor-secondary button {font-size:.9rem;}
 }
 
 .harbor-tab .tab-compact {display:none;}
@@ -82,9 +74,42 @@ html:lang(zh-Hant) .harbor-title .tide-name {font-size:clamp(40px,10vw,70px);}
 }
 
 @media (min-aspect-ratio:11/10) {
-  .harbor-title .tide-night{
-    background:linear-gradient(90deg,#10242b 0%,#10242bf5 26%,#10242bcc 39%,#10242b40 55%,transparent 68%);
-  }
   .harbor-actions{background:linear-gradient(90deg,#10242bf5,#10242be6 88%,#10242bcc);border-radius:5px;padding:3px 6px;}
-  .harbor-start:disabled,.harbor-start small{color:#eee5d6;}
+}
+
+/* Paint and foreground share a crop, including when the phone rotates. */
+.harbor-title[data-title-region="R01"] .tide-hero {object-position:center;}
+.harbor-title[data-title-region="dawn"] .tide-hero {object-position:53% center;}
+.title-light,.title-air {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;overflow:hidden;}
+.title-light.landscape {display:none;}
+.lantern-sway {animation:lantern-sway 4.6s ease-in-out infinite alternate;}
+.sword-glint {opacity:0;animation:sword-glint 7.2s ease-in-out infinite;}
+.title-mist {position:absolute;top:22%;left:25%;width:85%;height:21%;border-radius:50%;
+ background:radial-gradient(ellipse,#edd8c41e,transparent 70%);animation:title-mist 19s ease-in-out infinite alternate;}
+.title-petal {position:absolute;top:8%;left:10%;width:8px;height:4px;border-radius:80% 15% 74% 20%;
+ background:linear-gradient(155deg,#f3af82,#ce5553 65%,#963f46);opacity:0;animation:title-petal 12s linear infinite;}
+.title-petal:nth-of-type(3) {left:29%;top:1%;width:6px;height:3px;animation-delay:-4s;animation-duration:14s;}
+.title-petal:nth-of-type(4) {left:46%;top:4%;width:5px;height:3px;animation-delay:-9s;animation-duration:16s;}
+@keyframes lantern-sway {from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes sword-glint {0%,78%,90%,100%{opacity:0;transform:scale(.3)}83%{opacity:.94;transform:scale(1)}}
+@keyframes title-mist {from{transform:translateX(-15%)}to{transform:translateX(20%)}}
+@keyframes title-petal {
+ 0%{opacity:0;transform:translate(0,0) rotate(0)} 13%{opacity:.82}
+ 46%{transform:translate(9vw,13vh) rotate(105deg)} 79%{opacity:.64}
+ 100%{opacity:0;transform:translate(18vw,34vh) rotate(260deg)}
+}
+.archive-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,24px);margin:0 0 18px;}
+.archive-entry {padding:0 0 12px;color:var(--folio-ink);text-align:left;border-bottom:1px solid #b59a705e;}
+.archive-entry .archive-plate {width:100%;height:clamp(130px,27vw,275px);object-fit:cover;background:#172a2f;}
+.archive-entry[data-action="spirit-guide"] .archive-plate {object-fit:contain;background:radial-gradient(ellipse at center,#554b3d,#192e33 75%);}
+.archive-entry span {display:block;margin-top:10px;font:550 clamp(18px,3vw,29px)/1.2 var(--serif);}
+.harbor-actions [data-action="count-again"] {justify-self:start;min-height:44px;margin-top:4px;color:#f6deab;}
+@media (min-aspect-ratio:11/10) {
+ .title-light.portrait {display:none;} .title-light.landscape {display:block;}
+ .harbor-title .tide-night {background:linear-gradient(90deg,#10242be0 0%,#10242bd9 26%,#10242ba8 39%,#10242b36 55%,transparent 69%);}
+}
+html.reduce-motion .title-air *,html.reduce-motion .title-light *,html.reduce-motion .harbor-cover {animation:none!important;}
+html.reduce-flash .sword-glint {animation:none;opacity:0;}
+@media (prefers-reduced-motion:reduce) {
+ .title-air *,.title-light *,.harbor-cover {animation:none!important;}
 }

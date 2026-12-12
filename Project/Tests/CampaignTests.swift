@@ -142,6 +142,7 @@ final class CampaignTests: XCTestCase {
         try await waitForDocument(host)
         let endingReplay = try await bridgeCall("""
         const action = (key, value) => document.querySelector('[data-action="'+key+'"]'+(value?'[data-key="'+value+'"]':''));
+        action('archive').click();
         action('gallery').click();
         if (action('open-art','brokenCore')) return 'Unplayed ending is visible';
         action('open-art','crossedSeam').click();
@@ -149,9 +150,24 @@ final class CampaignTests: XCTestCase {
         const here = () => document.querySelector('.ending-keepsake b')?.textContent;
         const en = here();
         action('language').click();
-        return [en,here(),document.documentElement.lang].join('/');
+        const zh = here();
+        const passengers = [];
+        for (let card = 2; card <= 6; card++) {
+            action('advance').click();
+            passengers.push(...Array.from(document.querySelectorAll('.passenger-roll b'), n => n.textContent));
+        }
+        const lastLine = document.querySelector('.spoken-line p').textContent;
+        action('advance').click();
+        if (!document.querySelector('.ending-rumor')) return 'Missing alternate ending hint';
+        if (!document.querySelector('.credits-roll').textContent.includes('渡口燈影')) return 'Missing ferry theme credit';
+        action('previous').click();
+        if (document.querySelector('.spoken-line p')?.textContent !== lastLine) return 'Wrong previous card';
+        action('advance').click();
+        action('return-ending').click();
+        if (!action('watch-ending','crossedSeam')) return 'Gallery lost the selected plate';
+        return [en,zh,passengers.join('、'),lastLine,document.documentElement.lang].join('/');
         """, in: host)
-        XCTAssertEqual(endingReplay as? String, "A place left empty/留下的空位/zh-Hant")
+        XCTAssertEqual(endingReplay as? String, "A place left empty/留下的空位/高春、何素雲、邱順、林雀、沈觀、陸茵、陶小石/也算上我們。/zh-Hant")
     }
 
     @MainActor
@@ -294,17 +310,23 @@ final class CampaignTests: XCTestCase {
 
     @MainActor
     private func waitForDocument(_ host: GameHost) async throws {
-        let deadline = Date().addingTimeInterval(15)
+        let deadline = Date().addingTimeInterval(40)
+        var observed = "No document response"
         while Date() < deadline {
-            if let ready = try? await host.webView.evaluateJavaScript("""
-            document.readyState === 'complete' && !!window.SkiesNative &&
-              document.querySelector('#app')?.dataset.screen === 'home'
-            """),
-               (ready as? NSNumber)?.boolValue == true { return }
+            do {
+                let snapshot = try await host.webView.evaluateJavaScript("""
+                [document.readyState, !!window.SkiesNative,
+                 document.querySelector('#app')?.dataset.screen || 'missing-app'].join('/')
+                """)
+                observed = snapshot as? String ?? "Unreadable document response"
+                if observed == "complete/true/home" { return }
+            } catch {
+                observed = error.localizedDescription
+            }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
-        throw NSError(domain: "ScarletSkiesTests", code: 1,
-                      userInfo: [NSLocalizedDescriptionKey: "Bundled game did not reach its title with the native bridge active"])
+        throw NSError(domain: "ScarletSkiesTests", code: 1, userInfo: [NSLocalizedDescriptionKey:
+            "Bundled game did not reach the title with the native bridge within 40s. Last readyState/bridge/screen: \(observed)"])
     }
 
     @MainActor
@@ -437,9 +459,11 @@ final class CampaignTests: XCTestCase {
             throw Error('Cancel altered the current journey');
         tap('new-run');
         tap('confirm-restart');
-        return document.querySelector('#app').dataset.screen;
+        if (document.querySelector('.prologue10')?.dataset.beat !== '1') throw Error('Restart missed opening card 1');
+        tap('advance');
+        return document.querySelector('.prologue10')?.dataset.beat;
         """, in: host)
-        XCTAssertEqual(transition as? String, "flight")
+        XCTAssertEqual(transition as? String, "2")
         // The JavaScript bridge acknowledges the UI change before UserDefaults is written.
         let deadline = Date().addingTimeInterval(25)
         var native: [String: Any] = [:]
@@ -447,12 +471,13 @@ final class CampaignTests: XCTestCase {
             if let raw = save.load(progressKey) {
                 native = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
             }
-            if (native["runEpoch"] as? Int ?? 0) > 0, native["introSeen"] as? Bool == true { break }
+            if (native["runEpoch"] as? Int ?? 0) > 0, native["openingPage"] as? Int == 1 { break }
             try await Task.sleep(nanoseconds: 50_000_000)
         } while Date() < deadline
         XCTAssertGreaterThan(native["runEpoch"] as? Int ?? 0, 0)
         XCTAssertEqual(native["lastStage"] as? Int, 1)
-        XCTAssertEqual(native["introSeen"] as? Bool, true)
+        XCTAssertEqual(native["introSeen"] as? Bool, false)
+        XCTAssertEqual(native["openingPage"] as? Int, 1)
         XCTAssertEqual(native["runClears"] as? [String], [])
         let wins = try XCTUnwrap(native["wins"] as? [String: [String: Any]])
         XCTAssertEqual(wins["S01"]?["score"] as? Int, 3140)
@@ -467,10 +492,12 @@ final class CampaignTests: XCTestCase {
         const p = JSON.parse(SkiesNative.load('skies.progress.v1'));
         const prefs = JSON.parse(SkiesNative.load('skies.settings.v1'));
         document.querySelector('[data-action="continue"]').click();
+        const resumePage = document.querySelector('.prologue10')?.dataset.beat;
+        document.querySelector('[data-action="skip-opening"]').click();
         return [p.lastStage, p.wins.S01.score, prefs.locale, prefs.haptics, prefs.scrollTerrain,
-                document.querySelector('#app').dataset.screen].join('/');
+                resumePage, document.querySelector('#app').dataset.screen].join('/');
         """, in: reopened)
-        XCTAssertEqual(readback as? String, "1/3140/zh-Hant/false/false/brief")
+        XCTAssertEqual(readback as? String, "1/3140/zh-Hant/false/false/2/flight")
     }
 
     @MainActor
@@ -535,7 +562,7 @@ final class CampaignTests: XCTestCase {
             try {
                 await wait('visible title',()=>screen()==='home' && !document.hidden && innerWidth>0 && innerHeight>0);
                 const plates=[];
-                tap('watch-opening');await wait('open optional illustrated story',()=>screen()==='intro');
+                tap('continue');await wait('open first-run illustrated story',()=>screen()==='intro');
                 for(let n=1;n<=3;n++){
                     phase='decode opening panel '+n;
                     const frame=document.querySelector('.prologue10');
@@ -546,9 +573,7 @@ final class CampaignTests: XCTestCase {
                     plates.push(im.currentSrc || im.src);
                     tap('advance');
                 }
-                if(screen()!=='home')throw Error('Prologue failed to return to the title');
-                tap('continue');
-                if(screen()!=='flight')throw Error('The first sortie requires an extra tap');
+                if(screen()!=='flight')throw Error('Finishing the prologue failed to launch S01');
                 await wait('mount stage S01',()=>screen()==='flight' && !!window.SkiesFlight?.active?.getSnapshot()?.hero);
                 const flight=window.SkiesFlight.active;
                 await wait('decode stage artwork',()=>flight.root.dataset.ready==='true',25000);

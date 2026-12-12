@@ -466,3 +466,12 @@ h1[tabindex="-1"]:focus { outline: none; }
     min-height: 44px;
   }
 }
+
+.armory-entry { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.armory-entry > .armory-item { flex: 1; width: 100%; }
+.catalog .armory-quick-fit { min-height: 44px; border: 1px solid #b5966c; background: #263c3c; color: #f9e8c8; }
+.armory-range { margin: 12px 0; padding: 10px; border: 1px solid #887957; border-radius: 6px; background: #162d32; color: #f7e6c7; }
+.armory-range figcaption { font-size: .88rem; }
+.armory-range canvas { display: block; max-width: 100%; height: auto; margin: auto; }
+.armory-page .catalog-detail button[data-action="fit-gear"],
+.armory-page .catalog-detail button[data-action="unfit-gear"] { background: #284b47; border-color: #284b47; color: #fff4dd; }

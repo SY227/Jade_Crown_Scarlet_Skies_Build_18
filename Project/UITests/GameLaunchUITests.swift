@@ -27,16 +27,18 @@ final class GameLaunchUITests: XCTestCase {
         require("Finding the unlocked S01 route", in: game) { s01.exists && s01.isEnabled }
         s01.tap()
 
-        let fly = web.buttons["Take flight"]
-        require("Opening the S01 illustrated briefing", in: game) { fly.exists }
-        // In the portrait briefing, the guardian text can push the CTA below the fold.
-        for _ in 0..<3 {
-            let visible = fly.frame.intersection(web.frame)
-            if self.canTap(fly) && visible.height >= min(40, fly.frame.height) { break }
-            web.swipeUp()
+        // The first regional arrival has a story leaf followed by the flight order.
+        for label in ["Read the flight order", "Take flight"] {
+            let button = web.buttons[label]
+            require("Opening the S01 briefing action " + label, in: game) { button.exists }
+            for _ in 0..<4 {
+                let visible = button.frame.intersection(web.frame)
+                if self.canTap(button) && visible.height >= min(40, button.frame.height) { break }
+                web.swipeUp()
+            }
+            require("Reaching the S01 briefing action " + label, in: game) { self.canTap(button) }
+            button.tap()
         }
-        require("Reaching the Take flight button in the briefing", in: game) { self.canTap(fly) }
-        fly.tap()
 
         let pause = flightControl(in: web, id: "flight-pause", labels: ["Pause flight", "暫停御劍"])
         let resume = flightControl(in: web, id: "flight-resume", labels: ["Resume flight", "繼續御劍"])

@@ -1,4 +1,25 @@
-# Build 20 combat verification
+# Build 21 story and presentation verification
+
+Run `bash ./Run_Scarlet_Skies_Build_21_QA.sh` from the source package on a Mac with Xcode and an iPhone simulator. To play the release from the source or prebuilt package, run `bash ./Run_Scarlet_Skies.sh`. The GitHub simulator workflow launches the copy it extracts from the finished download.
+
+The bilingual story checks validate every stage's order, arrival line, seal-break line and defeat response. The desktop WebKit checks below cover a resumed first flight, story between stages, region transitions, both S48 endings, older saves and the credits-to-circuit handoff.
+
+```bash
+node QA/test_story.cjs
+/usr/bin/python3 -B QA/check_combat_art_webkit.py Project/Web /tmp/CombatArt.json
+for locale in en zh-Hant; do
+  /usr/bin/python3 -B QA/player_flow.py Project/Web "/tmp/Player_${locale}.json" "$locale"
+  /usr/bin/python3 -B QA/check_story_webkit.py "$locale"
+  /usr/bin/python3 -B QA/check_staging_webkit.py Project/Web "/tmp/Staging_${locale}.json" "$locale"
+  /usr/bin/python3 -B QA/check_epilogue_webkit.py Project/Web "/tmp/Ending_${locale}.json" "$locale"
+  /usr/bin/python3 -B QA/walk_campaign.py Project/Web "$locale" "/tmp/AssistedCampaign_${locale}.json" --assist
+done
+```
+
+For an end-to-end playthrough on Assisted difficulty, use `QA/walk_campaign.py Project/Web en /tmp/Campaign.json --assist` with the same Python and display setup. The default playthrough uses normal difficulty. Both modes steer the production engine and record each attempt.
+
+## Build 20 combat verification
+
 
 The seed-11 stock pilot produced the following rates. Each value counts hostile shots per second over the entire route or guardian phase, including rest and warning windows.
 
@@ -22,7 +43,7 @@ node QA/seasoned_flights.cjs Project/Web /tmp/Scarlet-Skies-veteran.json 11 vete
 
 The test catalogue covers the regional mechanics, armor and phase changes, safe openings, graze and chain rules, chakram returns, every stage's set piece, difficulty selection, and rush progression. The flight comparison counts distinct hostile projectiles over elapsed simulation time. The projectile count excludes persistent area hazards.
 
-Use `python3 Project/Tools/check_project.py` to verify the Xcode project and bundled resources. The root Build 20 runner also builds both iPhone simulator configurations and runs XCTest on macOS. A distribution archive uses `--archive` on a Mac configured for the signing team and Game Center.
+Use `python3 Project/Tools/check_project.py` to verify the Xcode project and bundled resources. The root Build 21 runner also builds both iPhone simulator configurations and runs XCTest on macOS. A distribution archive uses `--archive` on a Mac configured for the signing team and Game Center.
 
 ## Historical Build 19 desktop acceptance checks
 
@@ -48,6 +69,6 @@ done
 /usr/bin/python3 -B QA/fuzz.py Project/Web QA/results/Input_and_saves.json
 ```
 
-The player checks time a physical tap from a loaded title, steer the rider with a physical drag, pause, resume, read the optional prologue, navigate menus and launch older checkpoints. The two full campaigns use the production renderer, menus, saves and combat rules with accelerated engine ticks. Each campaign retains earned results across reloads and replays its discovered ending. The artwork check executes the JavaScript from the current native artwork tests in desktop WebKit. The input and save suite additionally tests damaged progress, concurrent writes, rapid controls, resizes and lifecycle events.
+The player checks time a physical tap from a loaded title, steer the rider with a physical drag, pause, resume, resume the first-run prologue and replay it from the Archive, navigate menus and launch older checkpoints. The two full campaigns use the production renderer, menus, saves and combat rules with accelerated engine ticks. Each campaign retains earned results across reloads and replays its discovered ending. The artwork check executes the JavaScript from the current native artwork tests in desktop WebKit. The input and save suite additionally tests damaged progress, concurrent writes, rapid controls, resizes and lifecycle events.
 
 The results in this directory are build acceptance evidence. Stage clear rates are automated input behavior. Renderer timings depend on the test machine.

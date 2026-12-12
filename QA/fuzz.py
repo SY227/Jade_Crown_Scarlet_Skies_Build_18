@@ -89,7 +89,7 @@ def malformed(g):
         g.seed={KEY:raw,SETTINGS:pref};g.load();pre=snapshot(g);g.js(observer)
         row={'case':name,'open':pre['screen'],'locale':pre['lang']}
         if 'epoch' in name or name=='safe-integer-edge':
-            g.click('new-run');g.click('confirm-restart')
+            g.click('new-run');g.click('confirm-restart');g.click('skip-opening')
             g.wait("document.querySelector('#app').dataset.screen==='flight'&&JSON.parse(window.__hostSaves['skies.progress.v1']).runClears?.length===0")
             current=g.js("JSON.parse(window.__hostSaves['skies.progress.v1'])")
             row.update(restartScreen=active(g),storedEpoch=current.get('runEpoch'),storedClears=current.get('runClears'),retainedWins=list(current.get('wins',{})),epochUsable=isinstance(current.get('runEpoch'),(float,int)) and 0<current['runEpoch']<2**53-1)

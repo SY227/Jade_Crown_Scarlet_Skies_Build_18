@@ -199,3 +199,16 @@
 .sf-bosshead .sf-guidance-active{border-left:2px solid #ffdf87;padding-left:5px;color:#ffe5a1}
 .sf-encounter strong{font:650 11px/1.18 var(--sf-serif);color:#ffe4ac}
 .sf-encounter span{font:530 11px/1.24 var(--sf-sans);color:#fff3d9}
+
+.sf-story-call{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;
+  max-width:335px;display:flex;align-items:center;gap:8px;margin:auto;padding:4px 9px 4px 4px;
+  background:linear-gradient(100deg,#172633f5,#172633e0);border-left:2px solid #e9c080;
+  color:#fff5df;text-shadow:0 1px 2px #16202c;pointer-events:none;
+}
+.sf-story-call[hidden]{display:none}
+.sf-story-call img{width:34px;height:36px;object-fit:cover;object-position:center 26%;flex:none}
+.sf-story-call strong,.sf-story-call span{display:block}
+.sf-story-call strong{font:650 10px/1.25 var(--sf-sans);color:#e9cb93}
+.sf-story-call span{font:560 13px/1.25 var(--sf-serif)}
+.sf-wide .sf-story-call{top:auto;left:var(--edge-l);right:auto;bottom:calc(var(--edge-b) + 65px);max-width:min(335px,calc(var(--sf-side-room) - var(--edge-l) - 8px))}

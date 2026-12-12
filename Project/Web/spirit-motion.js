@@ -59,7 +59,87 @@
     return Math.floor((age*cadence*(reduced ? .78 : 1)+offset)*8)%8;
   }
 
-  function draw(context, atlas, actor, time, reduced, recoil, costume=actor.kind) {
+  // Eye landmarks on the registered 96-unit idle tile. A one-eyed object keeps
+  // a single ember. Winged and side-facing spirits retain their asymmetry.
+  const eyeRows={
+    E:['49,31','57,40','48,44','44,32','49,38','54,35','53,43','52,32','57,40','41,52','45,48','52,44','49,51','52,45','49,39','50,46','56,45','47,44','51,49','43,48','49,45','45,45','49,49','39,48'],
+    L:['48,37','48,44','45,41','48,35','41,47','49,45','49,45','44,46','46,48','48,49','49,44','43,44','52,49','50,50','53,45','50,47','44,48','49,47','48,45','48,46','48,44','53,49','46,54','48,46','48,45','49,47','49,46','48,47','46,45','47,47','53,47','48,45','60,38','51,48','51,49','50,49','48,44','49,47','42,47','47,45','47,45','50,45','46,45','48,46','46,43','47,44','51,44','49,46']
+  };
+  for(const [id,profile] of sprites){
+    profile.eye=eyeRows[id[0]][Number(id.slice(1))-1].split(',').map(Number);
+  }
+  // Newly painted leads are registered on their own faces.
+  sprites.get('L41').eye=[56*2/3,62*2/3];
+  sprites.get('L43').eye=[48,47*2/3];
+  sprites.get('L47').eye=[74*2/3,28];
+  const singleEye=new Set(['E07','E17','E21','E23','L04','L13','L16','L26','L28','L32','L36','L37','L40','L41','L43']);
+  const plates=new WeakMap();
+  const tile=96,pad=7,side=tile+2*pad;
+  function smallCanvas(){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=side;return canvas;
+  }
+  // Map the painted values into blue-black lacquer and tarnished gold. Reserving
+  // the lightest silver and brass keeps each face and prop legible at 40 px.
+  const inkRamp=Array.from({length:256},(_,value)=>{
+    const high=Math.max(0,value-121)/134,low=Math.min(value,121)/121;
+    return [11+32*low+113*high,15+25*low+103*high,24+24*low+86*high];
+  });
+  function inkPalette(ctx){
+    try{
+      const pixels=ctx.getImageData(0,0,side,side),data=pixels.data;
+      for(let i=0;i<data.length;i+=4){
+        if(!data[i+3])continue;
+        const r=data[i],g=data[i+1],b=data[i+2],v=(r*3+g*6+b)/10|0;
+        const ink=inkRamp[v];
+        if(r>g*1.06 && g>b*1.36 && g>109){
+          const gold=Math.min(1,Math.max(0,(v-79)/149));
+          data[i]=67+152*gold;data[i+1]=50+127*gold;data[i+2]=42+63*gold;
+        }else{data[i]=ink[0];data[i+1]=ink[1];data[i+2]=ink[2];}
+      }
+      ctx.putImageData(pixels,0,0);
+    }catch(error){
+      // A host may protect pixel reads from local scheme images.
+      if(error.name!=='SecurityError')throw error;
+      ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(14,17,30,.50)';ctx.fillRect(0,0,side,side);
+    }
+  }
+  function rimmed(atlas,frame,size,corrupt,costume){
+    let variants=plates.get(atlas);
+    if(!variants){variants=new Map();plates.set(atlas,variants);}
+    const rim=Math.round(2*tile/size*2)/2,key=(corrupt?100:0)+rim;
+    let frames=variants.get(key);
+    if(!frames){frames=[];variants.set(key,frames);}
+    if(frames[frame])return frames[frame];
+    const art=smallCanvas(),brush=art.getContext('2d');
+    brush.drawImage(atlas,(frame%4)*cell,Math.floor(frame/4)*cell,cell,cell,pad,pad,tile,tile);
+    const out=smallCanvas(),c=out.getContext('2d');
+    for(let i=0;i<8;i++){
+      const theta=i*Math.PI/4;c.drawImage(art,rim*Math.cos(theta),rim*Math.sin(theta));
+    }
+    c.globalCompositeOperation='source-in';c.fillStyle='#fff2d6';c.fillRect(0,0,side,side);
+    c.globalCompositeOperation='source-over';
+    if(corrupt){
+      inkPalette(brush);
+      brush.globalCompositeOperation='source-atop';brush.translate(pad,pad);
+      brush.strokeStyle='#d5aa65';brush.lineWidth=1.25;brush.lineJoin='bevel';
+      brush.beginPath();brush.moveTo(17,21);brush.lineTo(35,36);brush.lineTo(30,39);brush.lineTo(39,48);
+      brush.moveTo(33,37);brush.lineTo(28,40);brush.lineTo(25,46);
+      brush.moveTo(75,52);brush.lineTo(58,61);brush.lineTo(61,66);brush.lineTo(47,78);brush.stroke();
+      const eye=sprites.get(costume).eye;
+      const y=eye[1]+(frame===12?-2:frame===11?1:0);
+      const stampEye=(x,y)=>{
+        brush.fillStyle='#9e2230';brush.beginPath();brush.ellipse(x,y,3.7,2.5,-.14,0,Math.PI*2);brush.fill();
+        brush.fillStyle='#ff5e50';brush.beginPath();brush.ellipse(x,y,2.4,1.25,-.14,0,Math.PI*2);brush.fill();
+        brush.fillStyle='#ffd9ac';brush.fillRect(x-.65,y-.75,1.25,1.25);
+      };
+      if(singleEye.has(costume))stampEye(eye[0],y);
+      else{const spacing=costume==='L47'?16/3:4.3;stampEye(eye[0]-spacing,y);stampEye(eye[0]+spacing,y-.8);}
+    }
+    c.drawImage(art,0,0);frames[frame]=out;return out;
+  }
+
+  const windupLean=[.28,.54,.78,1];
+  function draw(context, atlas, actor, time, reduced, recoil, costume=actor.kind, corrupt=false) {
     const profile=sprites.get(costume);
     if (!atlas || !profile) return false;
     const frame=frameIndex(actor,time,reduced,recoil,costume);
@@ -70,16 +150,17 @@
       const windup=Math.min(1,(time-turn.began)/.32);
       bank=-Math.sign(turn.targetX-turn.pivotX)*.17*windup;
     }
-    const angle=reduced?0:Math.max(-.32,Math.min(.32,bank))*(turn ? .68 : .55);
-    const bob=reduced?0:Math.min(1.35,recoil||0);
-    const x=actor.x,y=actor.y-bob;
+    const warn=frame>=8&&frame<=11?windupLean[frame-8]:0;
+    const slot=warn&&actor.slots?.find(s=>s.active&&s.warning);
+    const aim=Math.sign(Math.sin(slot?.angle||0)) || (actor.x<195?1:-1);
+    const angle=(reduced?0:Math.max(-.32,Math.min(.32,bank))*(turn ? .68 : .55))
+      +aim*warn*(reduced?.075:.265);
+    const x=actor.x,y=actor.y-(reduced?0:Math.min(1.35,recoil||0));
+    const plate=rimmed(atlas,frame,size,corrupt,costume),w=size*side/tile;
     if (angle) {
       context.save();context.translate(x,y);context.rotate(angle);
-      context.drawImage(atlas,(frame%4)*cell,Math.floor(frame/4)*cell,cell,cell,-size/2,-size/2,size,size);
-      context.restore();
-    } else {
-      context.drawImage(atlas,(frame%4)*cell,Math.floor(frame/4)*cell,cell,cell,x-size/2,y-size/2,size,size);
-    }
+      context.drawImage(plate,-w/2,-w/2,w,w);context.restore();
+    } else context.drawImage(plate,x-w/2,y-w/2,w,w);
     return true;
   }
   global.SkiesSpiritMotion=Object.freeze({source,draw,frameIndex});

@@ -1,0 +1,39 @@
+/* A loose stroke of ink, followed by the painting on the next leaf. */
+.flight-finale { position:absolute;inset:0;z-index:12;display:grid;align-items:center;justify-items:center;pointer-events:none; }
+.finale-mark { position:relative;isolation:isolate;text-align:center;font-family:var(--sf-serif); }
+.route-cleared .finale-mark { padding:13px 42px 16px;color:#fff0c8;animation:clear-script .96s both; }
+.route-cleared .finale-mark::before { content:'';position:absolute;inset:0 -7% -2%;z-index:-1;transform:rotate(-4deg);background:repeating-linear-gradient(173deg,transparent 0 8px,#f1ca8318 8.5px,transparent 9.5px),linear-gradient(85deg,#233638 2%,#183937f2 21%,#243e3a 82%,#19342cd9 97%);clip-path:polygon(1% 23%,16% 16%,3% 18%,72% 4%,98% 6%,92% 15%,100% 17%,96% 31%,99% 42%,94% 50%,98% 57%,91% 66%,96% 72%,87% 76%,99% 76%,57% 92%,5% 95%,9% 84%,1% 84%,5% 68%,0 68%,4% 50%,0 47%,7% 35%); }
+.finale-calligraphy { display:block;font:700 clamp(33px,7.8vw,64px)/1.1 "Court Song","Songti TC",serif;letter-spacing:.12em; }
+.finale-gloss { display:block;margin-top:5px;font:italic 600 clamp(15px,3.2vw,24px)/1.2 var(--sf-serif);letter-spacing:.03em; }
+.sf-view .finale-skip { pointer-events:auto;position:absolute;right:max(15px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));min-height:44px;padding:5px 16px;background:#17282af2;border:1px solid #d0ac73;border-radius:2px;color:#ffedcc;font:600 14px/1.3 var(--sf-sans); }
+.route-fallen { background:linear-gradient(180deg,transparent 35%,#1826255c); }
+.route-fallen .finale-mark { width:100px;height:100px;display:grid;place-items:center; }
+.route-fallen .finale-mark::before { content:'';position:absolute;z-index:-1;inset:-90%;opacity:0;border-radius:43% 57% 48% 52%;background:radial-gradient(ellipse at 49% 50%,#152d2c 15%,#162d2bd4 33%,#1a302e66 51%,transparent 69%);animation:ink-bloom .74s both; }
+.route-fallen .finale-calligraphy { width:1.98em;height:2.14em;display:grid;place-content:center;padding:.12em;color:#f6d1ad;letter-spacing:.04em;font-size:30px;line-height:.91;word-break:break-all;box-shadow:inset 0 0 0 3px #a4543d,inset 0 0 0 5px #efad7d,2px 4px 4px #16232277;background:#963c2d;animation:seal-landing .74s both; }
+@keyframes clear-script { 0%,61%{opacity:0;clip-path:inset(-20% 100% -20% -10%)} 63%{opacity:1} 83%,100%{opacity:1;clip-path:inset(-20% -10% -20% -10%)} }
+@keyframes seal-landing { 0%{opacity:0;transform:translateY(-120px) rotate(-15deg) scale(1.3)} 13%{opacity:1} 53%{transform:translateY(2px) rotate(-7deg) scale(.97)} 66%,100%{transform:rotate(-6deg)} }
+@keyframes ink-bloom { 0%,43%{opacity:0;transform:scale(.09)} 65%{opacity:.92} 100%{opacity:1;transform:scale(1.45)} }
+.folio-turn { position:fixed;inset:0;z-index:50;pointer-events:none!important;overflow:hidden;contain:strict;background:#172327;transform-origin:left center;animation:turn-leaf .3s ease-out both; }
+@keyframes turn-leaf { 0%{opacity:1;transform:translateX(0) rotateY(0)} 100%{opacity:0;transform:perspective(1100px) translateX(-8%) rotateY(-7deg)} }
+.result-arrival .story-shot { animation:lift-painting .55s cubic-bezier(.16,.72,.26,1) both; }
+@keyframes lift-painting { from{transform:translateY(9%);opacity:.15} to{transform:translateY(0);opacity:1} }
+.region-crossing { position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;background:#193c39;animation:chart-visit 2.85s both; }
+.crossing-chart { position:absolute;inset:-2% -12%;display:grid;grid-template-columns:1fr 1fr;animation:chart-flight 2.85s ease-in-out both; }
+.crossing-land { position:absolute;inset:0 auto 0 0;width:58%;overflow:hidden; }
+.crossing-land:nth-child(2) { inset:0 0 0 auto;mask-image:linear-gradient(90deg,transparent,#000 27%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 27%); }
+.crossing-land img.crossing-land-art { position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:saturate(.62) contrast(.85); }
+.crossing-chart::after { content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#364a4080 49%,#364a4070 52%,transparent 67%),linear-gradient(0deg,#122c27a8,#1d393d0a 70%); }
+.crossing-course { position:absolute;z-index:1;left:6%;top:8%;width:88%;height:78%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round; }
+.crossing-contours { stroke:#edca9070;stroke-width:.65; }
+.crossing-river {stroke:#a7d8c27d;stroke-width:1.4; }
+.crossing-skiff {fill:#fff2bd;stroke:#78452b;stroke-width:1;}
+.crossing-ink-line {stroke:#ffe2a0;stroke-width:1.45;stroke-dasharray:1;animation:trace-chart 1.65s ease-in-out both; }
+.crossing-course circle {fill:#963e30;stroke:#ffe1a1;stroke-width:2; }
+.crossing-origin,.crossing-destination { position:absolute;z-index:2;max-width:40%;padding:.35em .6em;color:#fff1cb;background:#183a34eb;border-bottom:1px solid #d5ad70;font:600 clamp(13px,2.2vw,22px)/1.2 var(--serif); }
+.crossing-origin {left:14%;top:67%}.crossing-destination{right:12%;top:18%}
+@keyframes trace-chart {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chart-flight {0%{transform:scale(1.11) translateX(3%)}76%,100%{transform:scale(1.08) translateX(-3%)}}
+@keyframes chart-visit {0%,77%{opacity:1}100%{opacity:0}}
+html.reduce-flash .route-fallen .finale-mark::before { opacity:.42;animation:none; }
+html.reduce-motion :is(.folio-turn,.flight-finale,.region-crossing) { display:none; }
+html.reduce-motion .result-arrival .story-shot { animation:none; }
