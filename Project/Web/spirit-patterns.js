@@ -50,14 +50,14 @@ function volley(a,s,send){
   const fixed=["rain","steam","eaves","basket","feather","fold"].includes(style);
   const aim=fixed?0:s.angle;
   const angles=patterns[style];
-  const beats=region>=6&&!light?(region===7?4:3):1;
+  const beats=region>=6&&!light?(region>=7?4:3):1;
   const tighter=region>=6?1.26:1;
   // Each spirit keeps its silhouette in a crowd: paired muzzle columns, fixed rain,
   // staggered cuts, wheel spokes or fanning echoes. Staggered beats share the lock.
   for(let beat=0;beat<beats;beat++){
     for(let i=0;i<angles.length;i++){
-      // A last, staggered wake trails each sluice volley; gaps alternate by gunner.
-      if(region===7&&beat===3&&(i+s.count)%2===1)continue;
+      // Late volleys echo along previously marked lanes; each gunner leaves alternate lanes open.
+      if(beat===3&&(i+s.count)%2===1)continue;
       const mirrored=style==="sickle"||style==="hop"||style==="feather";
       let spread=angles[i]*(mirrored?sign:1)*tighter;
       if(a.stageLead&&s.count%2===1)spread+=sign*6;

@@ -1,5 +1,15 @@
 # Build 20 combat verification
 
+The seed-11 stock pilot produced the following rates. Each value counts hostile shots per second over the entire route or guardian phase, including rest and warning windows.
+
+| Region | Build 19 route | Build 20 route | Build 19 guardian | Build 20 guardian |
+| --- | ---: | ---: | ---: | ---: |
+| R6 | 0.85 | 4.60 | 0.94 | 10.70 |
+| R7 | 1.29 | 5.03 | 2.10 | 12.55 |
+| R8 | 1.24 | 6.62 | 1.11 | 14.45 |
+
+The stock pilot cleared 39 of 48 stages on its first attempt, compared with 47 in Build 19. Using the same mid-range approach in both builds, the veteran pilot cleared all four benchmark guardian duels with the Chakram in Build 20. The full measurements, method and test limitations are in [the Build 20 QA results](results/Build20_seasoned_QA.json).
+
 From the repository root, run the following with Node.js 18 or newer.
 
 ```bash

@@ -5,13 +5,17 @@ import UIKit
 @MainActor
 final class CircuitLeaderboard: NSObject, GKGameCenterControllerDelegate {
     private var requestID: UUID?
+    private weak var signInSheet: UIViewController?
     private var authentication: CheckedContinuation<Bool, Never>?
 
     func open(from presenter: UIViewController, immortal: Bool, score: Int?) async -> String {
         guard requestID == nil, presenter.presentedViewController == nil else { return "busy" }
         let id = UUID()
         requestID = id
-        defer { requestID = nil }
+        defer {
+            requestID = nil
+            signInSheet = nil
+        }
 
         let player = GKLocalPlayer.local
         if !player.isAuthenticated {
@@ -26,6 +30,7 @@ final class CircuitLeaderboard: NSObject, GKGameCenterControllerDelegate {
                                 self.finishAuthentication(false)
                                 return
                             }
+                            self.signInSheet = controller
                             presenter.present(controller, animated: true)
                         } else {
                             self.finishAuthentication(GKLocalPlayer.local.isAuthenticated)
@@ -46,10 +51,11 @@ final class CircuitLeaderboard: NSObject, GKGameCenterControllerDelegate {
         }
 
         // Game Center can deliver authentication before its sign-in sheet finishes dismissing.
-        if let transition = presenter.presentedViewController?.transitionCoordinator {
-            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-                let scheduled = transition.animate(alongsideTransition: nil) { _ in continuation.resume() }
-                if !scheduled { continuation.resume() }
+        if let sheet = signInSheet {
+            let clock = ContinuousClock()
+            let deadline = clock.now.advanced(by: .seconds(2))
+            while presenter.presentedViewController === sheet && clock.now < deadline {
+                try? await Task.sleep(for: .milliseconds(50))
             }
         }
         guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else {
