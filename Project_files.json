@@ -22,7 +22,7 @@
     "Project/App/Assets.xcassets/LaunchSky.imageset/LaunchSky.jpg": "384ea0307e7491c0f84bba942b2b026d779ab75ded2cc6e3fb5a949b35561518",
     "Project/App/CircuitLeaderboard.swift": "fc432e44e103cb09732eb550a90146bf92db4353eb4ca71fa8296a611dd14354",
     "Project/App/FlightLaunch.storyboard": "0ea1012bfd1d19bbcee77c0252172c77a0b8da630fd1629853a4c0cc1f037771",
-    "Project/App/GameHost.swift": "2def05b697f9690d4341b07a993ace2acd967d9850360b7ec6e7fae9ebb96c32",
+    "Project/App/GameHost.swift": "3b1adeb274423b2f403aa4acba4841b533a0a382640e9f0020acd014dbcb8b26",
     "Project/App/GameResource.swift": "439401e3f7ae599e8832fdb4cf99d560107ea93611ac314436a635a0fb296a8c",
     "Project/App/GameSave.swift": "42713e201c12b163c436d9c438fee801fd57e150f5299e5ec9d539b228222c02",
     "Project/App/PrivacyInfo.xcprivacy": "a331d51864743ebe4e00dd22360b4a538b6b3ac26a6b3eb54094e60a36959a12",
@@ -908,12 +908,13 @@
     "QA/support/flight_policy.js": "f72c0ccd2a5935ba2584fb28194de1140411d9223641b9f1282fd5c12f55f6b4",
     "QA/support/on-display.sh": "a532099c09a4c3e3ac1f97858ab387faafd90c00149fe1e1fed3ecf0e4b2db30",
     "QA/support/webkit_driver.py": "b9834b620e9377fa1b07528b05d796c603ef3100ea3aaaf75a720bd32c469a73",
+    "QA/test_native_save.cjs": "6007631e9869d4fc5b42a2cb2f64bb9e0d8da636551c7eb576fb35a4b88d190c",
     "QA/test_replay.cjs": "bbee471434f337207d1a4d648e902fd7fb50bd8725219850240f21999bb7e1d4",
     "QA/test_risk.cjs": "8d185a4c088d4534118de69ac711d1c1031a83f0ab05f4b582d6a9f1f51befa7",
     "QA/test_route_setpieces.cjs": "fcf8d9a319fee0093882091a1ebd179ae173898d6947f295010bb484945c4163",
     "QA/test_spirit_patterns.cjs": "34ea149225b30418dc9a844c5293683ca77e382e5d3c7bb4cdd1d7ac3421ee46",
     "QA/walk_campaign.py": "b941be33fef33142fd11fc6b3e190bd5bf42432b226253cc3c1863f7681aa2ee",
-    "Run_Scarlet_Skies_Build_20_QA.sh": "73b88bd4c16629c6e03150be31f4e913b84c39bbee99df500b2188f0d8820811",
+    "Run_Scarlet_Skies_Build_20_QA.sh": "93341d7658a6fd31e68433cccfa06e8a004a4aa9d32dff2bfa3d6bbf0f067287",
     "START_HERE.md": "4c0f7a48a0c3bf5182dc81369ad671087077a5634e99091cc6d3caec3dc9f07c"
   }
 }

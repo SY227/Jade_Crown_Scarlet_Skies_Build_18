@@ -269,7 +269,8 @@ def main():
             combat_checks = [
                 root / "Tools/check_guardian_scores.cjs", root / "Tools/check_guardian_recovery.cjs",
                 *(root.parent / "QA" / name for name in
-                  ["test_spirit_patterns.cjs", "test_route_setpieces.cjs", "test_risk.cjs", "test_replay.cjs"]),
+                  ["test_spirit_patterns.cjs", "test_route_setpieces.cjs", "test_risk.cjs", "test_replay.cjs",
+                   "test_native_save.cjs"]),
             ]
             for check in combat_checks:
                 code = phase(run, check.stem, [node, str(check)], run / (check.stem + ".log"), 180)

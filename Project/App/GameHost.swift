@@ -52,6 +52,7 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
         let bridge = """
         (() => {
           const values = \(save.initialJSON);
+          const pendingSaves = new Map();
           const allowed = new Set(['skies.progress.v1','skies.settings.v1','skies.replay.v1']);
           const send = (action, args={}) => window.webkit.messageHandlers.skiesGame.postMessage({action,...args});
           Object.defineProperty(window,'SkiesNative',{writable:false,configurable:false,value:Object.freeze({
@@ -63,7 +64,15 @@ final class GameHost: NSObject, ObservableObject, WKNavigationDelegate {
               catch (_) { return Promise.resolve(false); }
               if(new TextEncoder().encode(raw).length>262144) return Promise.resolve(false);
               values[key]=raw;
-              return send('save',{key,raw});
+              // WKScriptMessageHandlerWithReply completes asynchronously. Keep successive
+              // changes to one save key in order even if an earlier native write fails.
+              const post = () => send('save',{key,raw});
+              const previous = pendingSaves.get(key);
+              const current = previous ? previous.then(post,post) : Promise.resolve(post());
+              pendingSaves.set(key,current);
+              const finished = () => { if(pendingSaves.get(key)===current) pendingSaves.delete(key); };
+              current.then(finished,finished);
+              return current;
             },
             leaderboard:(immortal, score=null)=>send('leaderboard',{immortal:immortal===true,score}),
             feedback:kind=>['hit','seal','equip'].includes(kind) ? send('feedback',{kind}) : Promise.resolve(false)
