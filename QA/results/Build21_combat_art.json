@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "S01",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": true,
+    "medianPaintMs": 6,
+    "p95PaintMs": 23,
+    "failed": []
+  },
+  {
+    "stage": "S12",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": true,
+    "medianPaintMs": 4,
+    "p95PaintMs": 8,
+    "failed": []
+  },
+  {
+    "stage": "S31",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": false,
+    "medianPaintMs": 4,
+    "p95PaintMs": 6,
+    "failed": []
+  },
+  {
+    "stage": "S38",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": false,
+    "medianPaintMs": 4,
+    "p95PaintMs": 6,
+    "failed": []
+  },
+  {
+    "stage": "S43",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": true,
+    "medianPaintMs": 4,
+    "p95PaintMs": 5,
+    "failed": []
+  },
+  {
+    "stage": "S48",
+    "poses": 3,
+    "white": true,
+    "quietFlash": false,
+    "rider": 6,
+    "quietRider": 1,
+    "inks": 7,
+    "cyan": true,
+    "medianPaintMs": 4,
+    "p95PaintMs": 8,
+    "failed": []
+  }
+]

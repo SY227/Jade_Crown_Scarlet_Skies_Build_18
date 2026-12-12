@@ -63,7 +63,7 @@ function position(motion,t) {
   }
 }
 // Angles are clockwise from +y. The aim is captured on tell, including delayed rows.
-function volley(pattern,n,aim,shoot) {
+function volley(pattern,n,aim,shoot,region=1) {
   const aimed=aim*180/Math.PI, side=n%2?1:-1;
   const dart=(angle,speed=145,delay=0,dx=0,dy=0,kind="shot_needle")=>shoot(rad(angle),speed,delay,dx,dy,kind);
   const seed=(angle,speed,delay=0,dx=0,dy=0)=>dart(angle,speed,delay,dx,dy,"shot_seed");
@@ -105,8 +105,112 @@ function volley(pattern,n,aim,shoot) {
     case "successor":for(let i=0;i<7;i++)if(i!==n%7)tile((i-3)*12,141,i*.065);break;
     case "newMandate":for(let i=-3;i<=3;i++)if(i!==side)tile(i*8,146,.10*Math.abs(i),i*6);dart(aimed,158,.65);break;
     case "predecessor":for(let i=0;i<4;i++)for(const a of [-1,1])dart(a*(13+i*5),151,.15*i,-a*18);break;
+    case "talismanSpiral":{
+      // Two arms wind across the arena; the angle advances between pulses.
+      const steps=region<4?4:7;
+      for(let i=0;i<steps;i++)for(const offset of [0,180]){
+        tile(aimed+side*(n*17+i*18-42)+offset,126,.11*i);
+      }
+      break;
+    }
+    case "bellRing":{
+      // The three missing notes leave a wedge in the downward half of the ring.
+      const count=region<4?12:20, gap=side*23;
+      for(let i=0;i<count;i++){
+        const angle=360*i/count-180+gap;
+        if(Math.abs(angle-gap)>360/count+1)seed(angle,124);
+      }
+      break;
+    }
+    case "swordQi":
+      dart(aimed,0,0,0,0,"swordQi");
+      for(const wing of [-1,1])for(let i=0;i<3;i++)tile(aimed+wing*(27+15*i),123,.12*i);
+      break;
+    case "ghostWisps":
+      for(const wing of [-1,1])for(let i=0;i<(region<4?2:3);i++){
+        dart(aimed+wing*(29+i*14),99+i*5,.20*i,wing*8,0,"ghostWisp");
+      }
+      break;
+    case "twinTide":
+      for(const wing of [-1,1])for(let i=0;i<(region<4?3:5);i++){
+        seed(wing*(13+9*i),103,.08*i);
+        dart(wing*(18+9*i),172,.36+.08*i);
+      }
+      break;
     default:dart(aimed,128);
   }
+}
+// Gap walls carry a deliberate opening in world space. Repeat their occupied
+// rails from the original muzzles; an offset fan can cut across the empty rail.
+const gapWalls=new Set(["tollGate","wardDoor","emberSheet","roofTiles","shelter","successor","newMandate"]);
+function veteranVolley(pattern,n,aim,shoot,region=1){
+  let count=0;
+  const rails=region>=6&&gapWalls.has(pattern)?[]:null;
+  volley(pattern,n,aim,(...shot)=>{
+    count++;shoot(...shot);
+    // The late aimed needle in New Mandate is separate from its wall.
+    if(rails&&shot[5]!=="shot_needle")rails.push(shot);
+  },region);
+  if(region<6||pattern==="bellRing"||(pattern==="restBeat"&&n%4===3))return;
+  const budget=region===8?20:18, extra=Math.max(0,budget-count);
+  if(rails?.length){
+    for(let i=0;i<extra;i++){
+      const [angle,speed,delay,x,y,kind]=rails[i%rails.length];
+      const row=1+Math.floor(i/rails.length);
+      shoot(angle,speed,delay+.19*row,x,y,kind);
+    }
+    return;
+  }
+  for(let i=0;i<extra;i++){
+    const wing=i%2?-1:1, band=Math.floor(i/2);
+    const angle=wing*(20+band*9)+(n%2?4:-4);
+    shoot(rad(angle),108+5*(band%3),.28+.08*band,wing*9,0,"shot_seed");
+  }
+}
+const openingScores={
+  S12:["tollGate","bellRing"], S17:["bellRing","tollGate"],
+  S21:["spoolWeb","talismanSpiral"], S24:["emberSheet","ghostWisps"],
+  S27:["offsetCopies","twinTide"], S30:["spool","swordQi"],
+  S32:["bellRing","roofTiles"], S34:["wire","swordQi"], S35:["talismanSpiral","lowGust"],
+  S37:["ghostWisps","trueWake"], S40:["sevenMouths","twinTide"], S43:["talismanSpiral","stamp"],
+  S45:["practiceCut","swordQi"], S46:["successor","ghostWisps"], S48:["successor","twinTide"]
+};
+function score(stage,meta){
+  const spec=meta.script||choreography[meta.id],opening=openingScores[stage.id];
+  return opening?[...opening,...spec.slice(2)]:spec;
+}
+function coreScore(stage,opening,desperation){
+  const menu=stage.regionId<3?["bellRing","hook","bellows","wire"]:["talismanSpiral","bellRing","twinTide","ghostWisps","swordQi"];
+  const available=menu.filter(pattern=>!opening.slice(0,2).includes(pattern));
+  return available[(stage.ordinal+(desperation?1:0))%available.length];
+}
+// A sword ray occupies the announced line for a short time. Hero travel is
+// tested continuously so crossing the whole narrow ray in one tick still counts.
+function specialShot(q,game,dt){
+  if(q.kind==="ghostWisp"){
+    if(q.life>5.9){
+      const desired=Math.atan2(game.hero.x-q.x,game.hero.y-q.y),current=Math.atan2(q.vx,q.vy);
+      const diff=Math.atan2(Math.sin(desired-current),Math.cos(desired-current));
+      const angle=current+Math.max(-.56*dt,Math.min(.56*dt,diff)),speed=Math.hypot(q.vx,q.vy);
+      q.vx=Math.sin(angle)*speed;q.vy=Math.cos(angle)*speed;q.rotation=-angle;
+    }
+    return false;
+  }
+  if(q.kind!=="swordQi")return false;
+  const dx=Math.sin(-q.rotation),dy=Math.cos(-q.rotation),h=game.hero,old=game.lastHero;
+  const side=(p)=>(p.x-q.x)*dy-(p.y-q.y)*dx;
+  const a=side(old),b=side(h),u=a===b?1:Math.max(0,Math.min(1,a/(a-b)));
+  const x=old.x+(h.x-old.x)*u-q.x,y=old.y+(h.y-old.y)*u-q.y;
+  if(Math.abs(x*dy-y*dx)<=q.r+4&&x*dx+y*dy>=0)game.hurt();
+  q.life-=dt;if(q.life<=0)q.dead=true;
+  return true;
+}
+function armorFactor(slot,shot){
+  if(!slot.armored||!shot)return 1;
+  if(shot.origin==="returning")return 2.2;
+  if(shot.kind==="bow"&&shot.pierce>=2)return 1.55;
+  if((shot.startX-slot.x)*slot.flank>30)return 1.45;
+  return .84;
 }
 // A broken tool releases a piece of the story into the flight path. Each row
 // describes what is physically in danger and the action that brings it home.
@@ -181,8 +285,8 @@ const pairs={
   S44:[cross("Keeper’s mark","守更人記號","Answer the first keeper’s mark","穿過記號，回應首位守更人"),hold("Bell stand","更鐘架","Hold the bell steady for the next keeper","扶穩更鐘，交給下一位守更人")],
   S47:[hold("Backing plate","青銅底板","Hold the backing plate steady","穩住青銅底板"),cut("Pendant clasp","玉墜扣","Cut the clasp around the jade chain","斬開扣住玉墜鏈的銅扣")]
 };
-const shelters=new Set("S04 S05 S08 S13 S14 S17 S19 S22 S26 S29 S32 S34 S37 S41 S43".split(" "));
-const handoffs=new Set("S03 S09 S12 S15 S18 S21 S24 S30 S33 S36 S39 S42 S45".split(" "));
+const shelters=new Set("S04 S05 S08 S12 S13 S14 S17 S18 S19 S22 S24 S26 S29 S32 S34 S36 S37 S41 S42 S43".split(" "));
+const handoffs=new Set("S03 S09 S15 S21 S30 S33 S39 S45".split(" "));
 // Cargo freed at each relay stays in the world until the rider sees it home.
 const parcels={
   S07:[["Gunwale rubbing","船舷拓印"],["Mooring silk","繫船青絲"]],
@@ -208,11 +312,11 @@ function parcel(stage,index){
   const [en,zh]=parcels[stage][index];
   return guide(en,zh,"Fly beside the "+en.toLowerCase()+" to its landing","護送"+zh+"前往接應處");
 }
-function brief(stage){
+function encounterBrief(stage){
   if(pairs[stage]){
     const [left,right]=pairs[stage];
-    return words("Choose which to reach first, the "+left.label.en.toLowerCase()+" or the "+right.label.en.toLowerCase()+". Fly with each freed object to its landing to quiet that side.",
-      "可先處理「"+left.label.zhHant+"」或「"+right.label.zhHant+"」。將兩邊的信物分別伴送到位，各自的火力便會止息。");
+    return words("Choose which to reach first, the "+left.label.en.toLowerCase()+" or the "+right.label.en.toLowerCase()+". Fly with each freed object to its landing to quiet that side, then disperse the seal at the center.",
+      "可先處理「"+left.label.zhHant+"」或「"+right.label.zhHant+"」。將兩邊的信物分別伴送到位，各自的火力便會止息，再擊散中央印記。");
   }
   if(stage==="S14")return words("Stay beside the beater on the quiet beat. Break its pin once the ward opens.","在空拍時守住鼓槌。封印鬆開後擊破槌銷。");
   if(stage==="S15")return words("The drum rim opens on the silent fourth beat. Cut it, cross the gap, and sever the rim knot to let the beast rest.","鼓緣會在第四拍的空拍時敞開。斬開鼓緣，穿過缺口，再斬斷繩結，讓鼓獸歇息。");
@@ -222,10 +326,19 @@ function brief(stage){
   }
   if(handoffs.has(stage)){
     const last=rescues[stage].at(-1);
-    return words("Break the binding, then "+last.cue.en[0].toLowerCase()+last.cue.en.slice(1)+". The guardian yields when its duty is done.",
-      "斬開束縛後，"+last.cue.zhHant+"。職責一了，守護者便會讓路。");
+    return words("Break the binding, then "+last.cue.en[0].toLowerCase()+last.cue.en.slice(1)+". Disperse the loose center seal to finish.",
+      "斬開束縛後，"+last.cue.zhHant+"。最後擊散中央鬆開的印記。");
   }
   return null;
 }
-global.SkiesBosses={choreography,registration,position,volley,rescues,pairs,encounter,brief,relayCue,parcel};
+function brief(stage){
+  const cue=encounterBrief(stage),n=Number(stage.slice(1));
+  if(n<15||n%3!==0)return cue;
+  const en="The gold notch marks a weak flank. Shoot from that side, pierce the plate, or catch it on a chakram’s return.";
+  const zh="金色缺口就是弱側。從該側射擊、以穿透箭破甲，或用迴旋輪回程擊中。";
+  if(!cue&&stage==="S48")return words("Cut the writing sleeve, escort seven passengers, then cross the seam or break the crown. "+en,"斬開書令袖，護送七位乘客，再穿過退榫或擊破玉冠。"+zh);
+  if(!cue&&stage==="S27")return words("Cut the copying die, then cross the blank field to open the center seal. "+en,"斬開抄錄印模，穿過空白證欄，便可解開中央印記。"+zh);
+  return words(cue?cue.en+" "+en:en,cue?cue.zhHant+zh:zh);
+}
+global.SkiesBosses={choreography,registration,position,volley:veteranVolley,score,coreScore,specialShot,armorFactor,rescues,pairs,encounter,brief,relayCue,parcel};
 })(typeof globalThis!=="undefined"?globalThis:this);

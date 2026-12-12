@@ -1,23 +1,21 @@
-# Jade Crown: Scarlet Skies · Build 19
+# Jade Crown: Scarlet Skies · Build 21
 
-**Version 1.0 (19)** for iPhone · English and Traditional Chinese.
+## Play on your Mac
 
-Extract this entire ZIP on your Mac. Open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode, select **JadeCrownScarletSkies** and select an iPhone or simulator. All game art, music and stages are included.
-
-### Build and archive
-
-From this extracted folder, run the following in Terminal. Xcode needs a configured signing account and an installed iPhone simulator runtime.
+Extract the entire ZIP, open Terminal in the extracted folder and run the launcher. It opens Build 21 in an iPhone simulator. Use a Mac with full Xcode and an installed iOS 17 or later iPhone simulator runtime.
 
 ```bash
-bash ./Run_Scarlet_Skies_Build_19_QA.sh --archive
+bash ./Run_Scarlet_Skies.sh
 ```
 
-The runner checks the project, builds both configurations, runs the native tests, creates the signed archive and verifies its contents. The last lines give the results folder and archive path. Use Xcode Organizer to validate and upload the archive.
+The simulator download includes the compiled app. The source download compiles the app the first time you run it. If you already play Scarlet Skies on a simulator, boot that simulator first to use its existing save, or pass its UDID with `--simulator`.
 
-### Where to look
+## Source project and device builds
 
-- **QA** contains the automated test results, the Build 18 comparison and instructions for reproducing the checks.
-- **App_Store** contains English and Traditional Chinese store copy, the privacy policy and gameplay screenshots. The guardian preview MP4 comes as a separate download.
-- **Project/README.md** describes the game, the campaign saves and replay modes.
+Open `Project/JadeCrownScarletSkies.xcodeproj` to build for a connected iPhone. For a full simulator test run use the following command from the extracted source folder.
 
-On an iPhone, try the first flight, a stuck guardian, pause and resume during a dense wave, headphones and phone speakers, and the offline S06-to-S07 transition followed by a relaunch. Check that scores from Daily Sortie leave your campaign checkpoint intact.
+```bash
+bash ./Run_Scarlet_Skies_Build_21_QA.sh
+```
+
+Add `--archive` on a Mac configured with the app's signing team to create and verify a signed device archive.

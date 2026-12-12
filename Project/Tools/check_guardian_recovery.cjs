@@ -3,11 +3,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const web = path.resolve(__dirname, '../Web');
-global.window = global;
-for (const file of ['data/content.js', 'gear.js', 'bosses.js', 'data/route-actions17.js', 'engine.js']) {
-  require(path.join(web, file));
-}
-SkiesEngine.configure(SKIES_DATA);
+require('./load_flight_engine.cjs')(web);
 const stalledStages = [8, 18, 19, 21, 23, 28, 32, 33, 35, 39, 41, 45, 46, 48];
 const seeds = [11, 22, 33];
 const seconds = 1 / 60;

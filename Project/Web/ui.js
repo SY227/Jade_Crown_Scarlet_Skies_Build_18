@@ -29,7 +29,7 @@
   let engineReady = false;
   const state = {
     screen:'boot', stage:1, region:1, journalRegion:1, storyMode:'play', storyPage:0, endPage:0,
-    introPage:0, replayOrigin:'journal', endingOrigin:'home', endingChoice:null, galleryPlate:null, modal:null, modalTrigger:null, note:'',
+    introPage:0, firstOpening:false, replayOrigin:'journal', endingOrigin:'home', endingChoice:null, galleryPlate:null, modal:null, modalTrigger:null, note:'',
     collection:'folks', gearFilter:'all', detail:null, result:null, collectionOrigin:'gallery',
     armoryOrigin:'home',lastHome:'home', flightError:false
   };
@@ -71,12 +71,14 @@
   }
   function safeInt(v) { return Number.isFinite(v) && v >= 0 && Number.isSafeInteger(Math.floor(v)) ? Math.floor(v) : 0; }
   function defaultProgress() {
-    return {version:1, introSeen:false, openingDiscovered:false, lastStage:1, touched:0, wins:{}, runEpoch:0, runClears:[], journey:records.merge(), armory:gear.cleanArmory(null)};
+    return {version:1, introSeen:false, openingPage:null, openingDiscovered:false, lastStage:1, touched:0, wins:{}, runEpoch:0, runClears:[], journey:records.merge(), armory:gear.cleanArmory(null)};
   }
   function cleanProgress(raw) {
     const out=defaultProgress();
     if (!raw || raw.version!==1 || typeof raw!=='object') return out;
     out.introSeen=raw.introSeen===true;
+    if(!out.introSeen && Number.isInteger(raw.openingPage) && raw.openingPage>=0 && raw.openingPage<=2)
+      out.openingPage=raw.openingPage;
     out.lastStage=validStage(raw.lastStage) ? raw.lastStage : 1;
     out.touched=records.timestamp(raw.touched);
     if (raw.wins && typeof raw.wins==='object') {
@@ -105,6 +107,7 @@
       introSeen:sameRun?(a.introSeen||b.introSeen):newest.introSeen,
       runClears:sameRun?[...new Set([...a.runClears,...b.runClears])].sort():[...newest.runClears]
     };
+    if(merged.introSeen)merged.openingPage=null;
     for (const k of new Set([...Object.keys(a.wins),...Object.keys(b.wins)])) {
       const x=a.wins[k]||{}, y=b.wins[k]||{};
       merged.wins[k]={clear:true, formations:!!(x.formations||y.formations), noHit:!!(x.noHit||y.noHit), score:Math.max(safeInt(x.score),safeInt(y.score))};
@@ -123,8 +126,8 @@
     return /zh-(Hant|TW|HK|MO)/i.test(l) || /^zh$/i.test(l) ? 'zh-Hant' : 'en';
   }
   // Older saves contain an effects preference but no independent terrain choice.
-  const defaults={version:1,locale:defaultLocale(),sound:true,musicVolume:100,effectsVolume:100,haptics:true,scrollTerrain:true,reducedMotion:motionDefault,reducedFlash:motionDefault,assist:false};
-  const settingFlags=['sound','haptics','scrollTerrain','reducedMotion','reducedFlash','assist'];
+  const defaults={version:1,locale:defaultLocale(),sound:true,musicVolume:100,effectsVolume:100,haptics:true,scrollTerrain:true,reducedMotion:motionDefault,reducedFlash:motionDefault,assist:false,immortal:false};
+  const settingFlags=['sound','haptics','scrollTerrain','reducedMotion','reducedFlash','assist','immortal'];
   const volumeKeys=['musicVolume','effectsVolume'];
   function readSettings() {
     const raw=read(SETTINGS_KEY)||{};
@@ -136,6 +139,7 @@
         if (Number.isFinite(raw[k])) value[k]=Math.max(0,Math.min(100,Math.round(raw[k])));
       }
     }
+    if(value.immortal)value.assist=false;
     return value;
   }
   let settings=readSettings();
@@ -200,7 +204,7 @@
     if (announcer) {announcer.textContent='';requestAnimationFrame(()=>{announcer.textContent=msg;});}
   }
 
-  const scoredMenus = new Set(['home','routes','journal','gallery','armory','help','collection','privacy','settings','challenges','challengeResult']);
+  const scoredMenus = new Set(['ending','home','archive','routes','journal','gallery','armory','help','collection','privacy','settings','challenges','challengeResult']);
   let menuActivated = false, nativeActive = true;
   function syncMenuMusic() {
     const audible = menuActivated && nativeActive && !document.hidden && settings.sound && settings.musicVolume > 0;
@@ -229,6 +233,8 @@
     app.setAttribute('aria-label',word('title'));
   }
   function changeSettings(update,rerender) {
+    if(update.immortal===true)update={...update,assist:false};
+    else if(update.assist===true)update={...update,immortal:false};
     if (update.sound === true && menuActivated) window.SkiesFlightSound?.unlock();
     settings={...readSettings(),...settings,...update,version:1};
     write(SETTINGS_KEY,settings);applySettings();
@@ -275,13 +281,39 @@
   function pageBlock(inside,klass='') {return '<section class="page '+klass+'">'+inside+'</section>';}
   function heading(k,desc,sub) {return '<div class="heading">'+(sub?'<span class="eyebrow">'+h(sub)+'</span>':'')+'<h1 tabindex="-1">'+h(k)+'</h1>'+(desc?'<p class="copy">'+h(desc)+'</p>':'')+'</div>';}
   function statusNote() {return state.note?'<p class="status" role="status">'+h(state.note)+'</p>':'';}
+  function titlePainting(current) {
+    const dawn=journeyComplete(), eastern=current.region===1&&!dawn;
+    const alt=dawn?tw('The first ferry crosses the water in the morning light.','晨光裡，頭班渡船駛過水面。'):
+      eastern?tw('A-Ling rides her jade sword above the eastern ferry landing.','阿翎御劍掠過東渡碼頭。'):bil(current.region_title);
+    const file=dawn?storyAsset('epilogue'):eastern?'assets/brand/title-portrait.jpg':imageUrl('regions',rkey(current.region));
+    const source=eastern?'<source media="(min-aspect-ratio: 11/10)" srcset="assets/brand/title-landscape.jpg">':'';
+    const air='<div class="title-air" aria-hidden="true"><i class="title-mist"></i><i class="title-petal"></i><i class="title-petal"></i><i class="title-petal"></i></div>';
+    // Keep the painted lantern and sword aligned with the responsive cover crop.
+    const light=(kind,box,x,y,rx,ry,gx,gy)=>{
+      const id='lantern-'+kind;
+      return '<svg aria-hidden="true" class="title-light '+kind+'" viewBox="0 0 '+box+'" preserveAspectRatio="xMidYMid slice">'+
+        '<defs><radialGradient id="'+id+'-fade"><stop offset=".7" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>'+
+        '<mask id="'+id+'"><ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="url(#'+id+'-fade)"/></mask></defs>'+
+        '<g mask="url(#'+id+')"><image class="lantern-sway" style="transform-origin:'+x+'px '+(y-ry*.7)+'px" href="assets/brand/title-'+kind+'.jpg" width="'+box.split(' ')[0]+'" height="'+box.split(' ')[1]+'"/></g>'+
+        '<g transform="translate('+gx+' '+gy+')"><path class="sword-glint" fill="#fff5c2" d="M0 -7 L1.3 -1.2 7 0 1.3 1.2 0 7 -1.3 1.2 -7 0 -1.3 -1.2Z"/></g></svg>';
+    };
+    return '<picture class="tide-painting">'+source+pic(file,'tide-hero',alt)+'</picture>'+air+
+      (eastern?light('portrait','286 620',24,166,27,78,245,255)+light('landscape','680 383',38,113,36,77,609,216):'');
+  }
+  function archiveView(){
+    const entry=(action,label,img)=>'<button type="button" class="archive-entry" data-action="'+action+'">'+
+      pic(img,'archive-plate')+'<span>'+h(label)+'</span></button>';
+    return pageBlock(heading(word('archive'))+'<div class="archive-shelf">'+
+      entry('gallery',word('gallery'),storyAsset('prologue-1'))+
+      entry('spirit-guide',tw('Spirit Guide','精怪圖鑑'),imageUrl('bosses','B01'))+
+      '</div>'+textButton('watch-opening',word('prologue')),'archive-page');
+  }
   function homeView() {
     const current=stage(nextContinue()), returning=hasCheckpoint();
-    const checkpoint=journeyComplete()?tw('Epilogue · East Crossing','終章 · 東渡'):
-      current.stage_id+' · '+bil(current.title);
-    const painting='<picture class="tide-painting"><source media="(min-aspect-ratio: 11/10)" srcset="assets/brand/title-landscape.jpg">'+
-      pic('assets/brand/title-portrait.jpg','tide-hero',tw('A-Ling rides her jade sword above the eastern ferry landing.','阿翎御劍掠過東渡碼頭。'))+'</picture>';
-    const shelf=[['routes','atlas'],['armory','armory'],['how-to','howTo'],['journal','chronicle'],['watch-opening','prologue']];
+    const dawn=journeyComplete(), inOpening=!progress.introSeen&&progress.openingPage!==null;
+    const checkpoint=dawn?tw('Epilogue · East Crossing','終章 · 東渡'):inOpening?
+      word('prologue')+' · '+(progress.openingPage+1)+' / 3':current.stage_id+' · '+bil(current.title);
+    const shelf=[['routes','atlas'],['armory','armory'],['how-to','howTo'],['journal','chronicle'],['archive','archive']];
     const compactLabels={routes:tw('Map','行程圖'),journal:tw('Journal','行旅錄')};
     const links=shelf.map(([action,label])=>{
       const name=word(label), compact=compactLabels[action];
@@ -291,45 +323,56 @@
     }).join('');
     const primaryId=returning?'title-continue':'title-beginning';
     const secondary=returning
-      ?'<button type="button" class="harbor-start" id="title-beginning" data-action="new-run">'+h(word('newRun'))+'<i aria-hidden="true">↺</i></button>'
-      :'<button type="button" class="harbor-start" id="title-continue" data-action="resume-unavailable" disabled><span>'+h(word('continue'))+'</span><small>'+h(word('noCheckpoint'))+'</small></button>';
-    return '<section class="tide-title harbor-title"'+(returning?' data-returning="true"':'')+'>'+painting+
+      ?'<button type="button" class="harbor-start" id="title-beginning" data-action="new-run">'+h(word('newRun'))+'<i aria-hidden="true">↺</i></button>':'';
+    const logline=dawn?tw('Nine aboard the first ferry. Xiaoman holds the ledger open.','頭班渡船，船上九人。小滿把渡簿攤開。'):
+      returning?tw('Seven knocks from an empty ferry. The seal on the order is yours.','一艘「空船」傳來七下叩響。判定船上無人的，卻是妳的印。'):
+      tw('Seven knocks from an empty ferry. Catch the child’s falling ferry ticket.','「空船」上傳來七下叩響。快接住孩子掉落的渡籤。');
+    return '<section class="tide-title harbor-title" data-title-region="'+(dawn?'dawn':rkey(current.region))+'"'+(returning?' data-returning="true"':'')+'>'+titlePainting(current)+
       '<div class="tide-night"></div><div class="tide-cover harbor-cover"><h1 tabindex="-1" aria-label="'+h(word('title'))+
       '"><span class="tide-series">'+h(word('series'))+'</span><span class="tide-name">'+h(word('gameName'))+'</span></h1>'+
-      '<p class="tide-logline">'+h(returning?tw('Seven knocks from an empty ferry. The seal on the order is yours.','一艘「空船」傳來七下叩響。判定船上無人的，卻是妳的印。'):tw('Seven knocks from an empty ferry. Catch the child’s falling ferry ticket.','「空船」上傳來七下叩響。快接住孩子掉落的渡籤。'))+'</p>'+
+      '<p class="tide-logline">'+h(logline)+'</p>'+
       '<div class="harbor-actions"><button type="button" class="way-forward harbor-continue" id="'+primaryId+'" data-action="continue"><span><strong>'+h(word(returning?'continue':'newRun'))+
-      '</strong><small>'+h(returning?checkpoint:tw('S01 · Drag to steer your sword','S01 · 拖曳操控飛劍'))+'</small></span><i aria-hidden="true"></i></button>'+
-      secondary+
-      '<div class="harbor-secondary"><button type="button" data-action="gallery">'+h(word('gallery'))+'</button>'+
-      '<button type="button" data-action="spirit-guide">'+h(tw('Spirit Guide','精怪圖鑑'))+'</button></div></div></div>'+
+      '</strong><small>'+h(returning?checkpoint:word('openingStage'))+'</small></span><i aria-hidden="true"></i></button>'+
+      secondary+(win(48)?.clear?chapterButton('count-again',tw('Count again · Guardian circuit','再數一回 · 八境連戰'),'secondary'):'')+'</div></div>'+
       '<nav class="harbor-tabs" aria-label="'+h(word('nav'))+'">'+links+'</nav></section>';
   }
   function introBody(){
     const n=state.introPage+1;
-    const replayReturn=state.replayOrigin==='result'?tw('Back to flight results','返回航程結算'):state.replayOrigin==='home'?word('backMenu'):state.replayOrigin==='gallery'?word('backGallery'):word('returnJournal');
-    const lead=[tw('The court called this ferry empty. A-Ling remembers those knocks. Last time, she flew on.','公堂說船上無人。上回聽見這叩船聲，阿翎沒有回頭。'),
-      tw('Six smooth bamboo tickets. A seventh bears tiny tooth marks. The order bears A-Ling’s seal.','小滿數出六枚光滑的竹渡籤。第七枚留著小小的牙印。判令上，蓋著阿翎的印。'),
+    const replayReturn=state.replayOrigin==='archive'?word('backArchive'):state.replayOrigin==='result'?tw('Back to flight results','返回航程結算'):state.replayOrigin==='home'?word('backMenu'):state.replayOrigin==='gallery'?word('backGallery'):word('returnJournal');
+    const lead=[tw('Seven knocks travel up the speaking tube. The water in the courtroom bowl trembles. A-Ling knows that call. Last time, she flew on.','七聲叩舷沿著聲筒傳來，公堂水盂漾起漣漪。阿翎聽得出那是求救聲。上回，她沒有回頭。'),
+      tw('Xiaoman sets down six smooth fares. The seventh bears the teeth marks Xiaoshi made at eight. Beside the word “empty” on the old order sits A-Ling’s seal.','小滿放下六枚平滑的渡籤。第七枚上，是小石八歲那年留下的牙印。舊令寫著「無人」，旁邊蓋的卻是阿翎的驛印。'),
       tw('The bitten ticket falls. A-Ling jumps. Her jade sword catches her boots.','那枚帶牙印的渡籤掉了。阿翎躍出船欄，玉劍穩穩接住她的雙腳。')];
     return '<section class="folio-layout prologue10" data-beat="'+n+'">'+shot(storyAsset('prologue-'+n),word('beatArt'+n))+
       '<div class="folio-leaf"><p class="section-kicker">'+h(word('prologue'))+'<span></span>'+h(word('opening'))+'</p><h1 tabindex="-1">'+h(word('beat'+n))+'</h1><p class="folio-voice">'+h(lead[n-1])+'</p>'+
       '<div class="folio-actions"><div class="folio-running"><span aria-label="'+h(n+' / 3')+'">'+[1,2,3].map(i=>'<i class="'+(n===i?'here':'')+'"></i>').join('')+'</span><b>'+n+' / 3</b></div>'+
-      primary('advance',n===3?replayReturn:n===1?word('followSound'):word('readSeal'))+
-      '<div class="folio-small">'+(n>1?textButton('previous',word('previous')):'')+(n<3?textButton('skip-opening',replayReturn):'')+'</div></div></div></section>';
+      primary('advance',n===3?(state.firstOpening?word('flight'):replayReturn):n===1?word('followSound'):word('readSeal'))+
+      '<div class="folio-small">'+(n>1?textButton('previous',word('previous')):'')+(n<3?textButton('skip-opening',state.firstOpening?word('skip'):replayReturn):'')+'</div></div></div></section>';
   }
   function warmOpening(frame){
     if(frame>=1&&frame<=3){const img=new Image();img.src=storyAsset('prologue-'+frame);}
   }
-  function openIntro(){
-    move('intro',{introPage:0,replayOrigin:state.screen});
-    playCue('knocks');warmOpening(2);
+  function openIntro(firstOpening=false){
+    const page=firstOpening?(progress.openingPage??0):0;
+    if(firstOpening && progress.openingPage===null)saveProgress(p=>{p.openingPage=0;});
+    move('intro',{introPage:page,firstOpening,replayOrigin:firstOpening?'home':state.screen});
+    if(page===0)playCue('knocks');
+    warmOpening(page+2);
   }
   function leaveOpening(){
-    move(state.replayOrigin);
+    if(state.firstOpening){
+      window.SkiesFlight?.stopCue?.();
+      startFlight(1);
+    }else move(state.replayOrigin);
+  }
+  function setOpeningPage(page){
+    state.introPage=page;
+    if(state.firstOpening)saveProgress(p=>{if(!p.introSeen)p.openingPage=page;});
+    playCue('storyLeaf');paint();app.querySelector('.folio-leaf h1')?.focus({preventScroll:true});
+    warmOpening(page+2);
   }
   function advanceOpening(){
     if(state.introPage===2){leaveOpening();return;}
-    state.introPage++;playCue('storyLeaf');paint();app.querySelector('.folio-leaf h1')?.focus({preventScroll:true});
-    warmOpening(state.introPage+2);
+    setOpeningPage(state.introPage+1);
   }
   function regionPicker(n,action='region') {
     return '<div class="regions-nav" role="group" aria-label="'+h(word('regionChoose'))+'">'+regionData.map(r=>'<button type="button" data-action="'+action+'" data-region="'+r.id+'" aria-label="'+h(word('region')+' '+r.id+' · '+bil(r))+'" aria-current="'+String(r.id===n)+'">'+String(r.id).padStart(2,'0')+'</button>').join('')+'</div>';
@@ -350,6 +393,26 @@
     if(record.formations)labels.push(tw('Formation breaker','破陣達人'));
     return labels.map(label=>'<span class="ribbon">'+h(label)+'</span>').join('');
   }
+  function completedCircuit(run, result) {
+    return run?.kind==='circuit' && run.region===0 && run.leg===7 && result?.cleared===true;
+  }
+  async function openLeaderboard(button, share) {
+    const run=state.challengeRun, receipt=state.challengeScore;
+    if(!native?.leaderboard || (share && !completedCircuit(run,receipt)))return;
+    button.disabled=true;
+    const screen=state.screen;
+    let status;
+    try {
+      status=await native.leaderboard(share?run.immortal:settings.immortal,share?run.score+receipt.score:null);
+    } catch (_) {status='unavailable';}
+    if(state.screen!==screen || (share && state.challengeScore!==receipt))return;
+    button.disabled=false;
+    if(status==='shown')return;
+    state.note=status==='posted'?tw('Circuit score shared on Game Center.','八境連戰成績已發佈至 Game Center。'):
+      tw('Game Center is unavailable. Your score is saved on this device.','暫時無法使用 Game Center。成績已儲存於此裝置。');
+    paint(true);
+    announce(state.note);
+  }
   function dispatchView() {
     const day=dispatch.localDate(), routes=dispatch.dailyRoutes(progress.wins,day);
     if(state.dispatchDay!==day || !routes.includes(state.dispatchStage))state.dispatchStage=routes[routes.length-1];
@@ -363,37 +426,62 @@
       routeChoice+(score?'<p>'+h(tw('Best today','今日最高分'))+' <b>'+h(score.score.toLocaleString(settings.locale))+'</b></p>'+challengeMedals(score):'')+
       '<div class="buttonbar">'+chapterButton('dispatch-launch',tw('Fly daily sortie','開始每日試飛'),'primary')+'</div></section>';
     const unlocked=progress.wins.S48?.clear===true;
-    const best=dispatchLog.circuit;
-    const rush='<section class="dispatch-panel"><h2>'+h(tw('Guardian circuit','八境守關試煉'))+'</h2><p>'+h(unlocked?
-      tw('Face the eight regional guardians in order. Your hull resets between duels. A defeat ends the circuit.','依序迎戰八境守關者。每戰開始時恢復體力，一旦落敗便結束此次試煉。'):
-      tw('Clear S48 to face all eight regional guardians in order.','通關 S48 後，即可依序挑戰八境守關者。'))+'</p>'+
-      (unlocked?'<p>'+h(tw('Personal best','最佳紀錄'))+' · '+best.cleared+'/8 · '+h(best.score.toLocaleString(settings.locale))+'</p>'+chapterButton('circuit-launch',tw('Start guardian circuit','開始八境試煉'),'primary'):'')+'</section>';
-    return pageBlock(heading(tw('Flight challenges','飛行挑戰'),tw('Scores stay on this device. Your campaign checkpoint and inventory stay separate.','成績儲存於此裝置，與主線存檔及裝備分開記錄。'))+statusNote()+daily+rush,'dispatch-page');
+    const clearedRegions=dispatch.circuit.map((n,i)=>win(n)?.clear?i+1:null).filter(Boolean);
+    if(!clearedRegions.includes(state.rushRegion))state.rushRegion=clearedRegions[clearedRegions.length-1];
+    const recordLine=run=>{
+      const best=dispatch.circuitBest(dispatchLog,run);
+      return '<p>'+h(tw('Personal best','最佳紀錄'))+' · '+best.cleared+'/'+run.length+' · '+h(best.score.toLocaleString(settings.locale))+'</p>';
+    };
+    const regionSelect=clearedRegions.map(r=>'<option value="'+r+'"'+(r===state.rushRegion?' selected':'')+'>'+h(bil(region(r)))+'</option>').join('');
+    const rush='<section class="dispatch-panel"><h2>'+h(tw('Guardian circuit','八境守關試煉'))+'</h2>'+
+      immortalSetting()+'<h3>'+h(tw('Regional boss rush','地區連戰'))+'</h3>'+
+      (state.rushRegion?'<label for="rush-region">'+h(tw('Region','地區'))+'</label><select id="rush-region">'+regionSelect+'</select>'+
+        '<p>'+h(tw('Defeat the chapter guardian and the finale back to back. Carry your remaining hull into the second duel.','接連挑戰章中與章末守關者，首戰剩餘的體力會帶入第二戰。'))+'</p>'+
+        recordLine(dispatch.circuitLeg(0,0,state.rushRegion,settings.immortal))+chapterButton('rush-launch',tw('Start regional rush','開始地區連戰'),'primary'):
+        '<p>'+h(tw('Clear a regional finale to unlock its two-guardian rush.','通過一區的最終關卡後，即可解鎖該區雙守關者連戰。'))+'</p>')+
+      '<h3>'+h(tw('Eight-guardian circuit','八境連戰'))+'</h3><p>'+h(unlocked?
+        tw('Face all eight finales in order. Hull resets between duels. One defeat ends the run.','依序挑戰八境最後的守關者。每戰恢復體力，一旦落敗便結束此次試煉。'):
+        tw('Clear S48 to face all eight regional guardians in order.','通關 S48 後，即可依序挑戰八境守關者。'))+'</p>'+
+      (unlocked?recordLine(dispatch.circuitLeg(0,0,0,settings.immortal))+chapterButton('circuit-launch',tw('Start guardian circuit','開始八境試煉'),'primary'):'')+'</section>';
+    const boards=native?.leaderboard?chapterButton('view-board',tw('View Game Center leaderboard','查看 Game Center 排行榜'),'secondary'):'';
+    return pageBlock(heading(tw('Flight challenges','飛行挑戰'),tw('Scores are saved on this device. Your campaign checkpoint and inventory stay separate.','成績儲存於此裝置，與主線存檔及裝備分開記錄。'))+statusNote()+daily+rush+boards,'dispatch-page');
+  }
+  function flightRiskReceipt(risk){
+    if(!risk)return '';
+    return '<p class="risk-receipt">'+[
+      tw('Grazes','擦彈')+' '+safeInt(risk.grazes)+' ('+tw('Phoenix','鳳鳴')+' +'+safeInt(risk.grazeCharge)+')',
+      tw('Point-blank kills','貼身擊破')+' '+safeInt(risk.pointBlankKills)+' (+'+safeInt(risk.pointBlankScore)+')',
+      tw('Longest formation chain','最長連陣')+' '+safeInt(risk.bestChain)+' (+'+safeInt(risk.chainScore)+')'
+    ].map(h).join(' · ')+'</p>';
   }
   function challengeResultView() {
     const run=state.challengeRun, result=state.challengeScore;
     if(!run||!result)return dispatchView();
-    const daily=run.kind==='daily', best=daily?dispatchLog.days[run.day]?.[keyFor(run.stage)]:dispatchLog.circuit;
+    const daily=run.kind==='daily', best=daily?dispatchLog.days[run.day]?.[keyFor(run.stage)]:dispatch.circuitBest(dispatchLog,run);
     const cleared=result.cleared===true;
     const total=(run.score||0)+safeInt(result.score);
-    const headline=daily?tw('Daily sortie','每日試飛'):tw('Guardian circuit','八境守關試煉');
-    const label=daily?run.day:tw('Duel','第')+' '+(run.leg+1)+' / 8';
-    const retry=chapterButton(daily?'dispatch-retry':'circuit-launch',daily?word('retry'):tw('Restart circuit','重新挑戰八境'),'secondary');
-    const next=!daily&&cleared&&run.leg<7?chapterButton('circuit-next',tw('Face next guardian','迎戰下一名守關者'),'primary'):'';
-    const outcome=cleared?(daily?word('stageClear'):run.leg===7?tw('Eight guardians cleared','八境試煉通過'):tw('Guardian cleared','守關試煉通過')):
+    const headline=daily?tw('Daily sortie','每日試飛'):run.region?tw('Regional boss rush','地區連戰'):tw('Guardian circuit','八境守關試煉');
+    const label=daily?run.day:[run.immortal?tw('Immortal Cultivator','登仙境'):tw('Normal','普通'),tw('Duel','對決')+' '+(run.leg+1)+' / '+run.length].join(' · ');
+    const retry=chapterButton(daily?'dispatch-retry':'circuit-retry',daily?word('retry'):tw('Restart challenge','重新挑戰'),'secondary');
+    const next=!daily&&cleared&&run.leg+1<run.length?chapterButton('circuit-next',tw('Face next guardian','迎戰下一名守關者'),'primary'):'';
+    const share=native?.leaderboard&&completedCircuit(run,result)?
+      chapterButton('share-circuit',tw('Share circuit score on Game Center','將連戰成績發佈至 Game Center'),'secondary'):'';
+    const outcome=cleared?(daily?word('stageClear'):run.leg+1===run.length?(run.region?tw('Regional rush cleared','地區連戰通過'):tw('Eight guardians cleared','八境試煉通過')):tw('Guardian cleared','守關試煉通過')):
       result.failureReason==='guardianEscaped'?tw('The guardian withdrew','守關者已撤離'):word('stageFailed');
+    const response=cleared?null:window.SkiesFlightStory.line(keyFor(run.stage),'defeat');
+    const reminder=response?'<p>'+h(dict.orders[run.stage-1][isZh()?1:0])+'</p>'+storyLine(response.speaker,bil(response)):'';
     return pageBlock(heading(headline,label+' · '+keyFor(run.stage)+' · '+bil(stage(run.stage).title))+
-      '<section class="dispatch-panel"><h2>'+h(outcome)+'</h2><p class="run-summary">'+h(word('score'))+' <strong>'+h(total.toLocaleString(settings.locale))+'</strong></p>'+
-      '<p>'+h(daily?tw('Best today','今日最高分'):tw('Personal best','最佳紀錄'))+' · '+(daily?'':best.cleared+'/8 · ')+h((best?.score||0).toLocaleString(settings.locale))+'</p>'+
-      (daily?challengeMedals({noHit:cleared&&result.marks?.noHit,formations:cleared&&result.marks?.formations}):'')+
-      '<div class="buttonbar">'+next+retry+chapterButton('challenges',tw('Flight challenges','飛行挑戰'),'pale')+'</div></section>','dispatch-page');
+      '<section class="dispatch-panel"><h2>'+h(outcome)+'</h2>'+reminder+'<p class="run-summary">'+h(word('score'))+' <strong>'+h(total.toLocaleString(settings.locale))+'</strong></p>'+
+      '<p>'+h(daily?tw('Best today','今日最高分'):tw('Personal best','最佳紀錄'))+' · '+(daily?'':best.cleared+'/'+run.length+' · ')+h((best?.score||0).toLocaleString(settings.locale))+'</p>'+
+      flightRiskReceipt(result.risk)+(daily?challengeMedals({noHit:cleared&&result.marks?.noHit,formations:cleared&&result.marks?.formations}):'')+
+      statusNote()+'<div class="buttonbar">'+next+share+retry+chapterButton('challenges',tw('Flight challenges','飛行挑戰'),'pale')+'</div></section>','dispatch-page');
   }
   function finishChallenge(run,result) {
     const combined=dispatch.merge(dispatchLog,read(dispatch.key));
     dispatchLog=dispatch.finish(combined,run,result);
     write(dispatch.key,dispatchLog);
     // Keep only the run receipt. Renderer snapshots also contain sprites and shots.
-    const receipt={cleared:result.cleared===true,score:safeInt(result.score),marks:result.marks,failureReason:result.failureReason};
+    const receipt={risk:result.risk,cleared:result.cleared===true,hp:result.hp,score:safeInt(result.score),marks:result.marks,failureReason:result.failureReason};
     move('challengeResult',{challengeRun:run,challengeScore:receipt});
   }
   function routeView() {
@@ -405,14 +493,16 @@
     }).join('')+'</div>');
   }
   function dialogueHTML(lines) {return (lines||[]).map(l=>'<blockquote><b>'+h(nameOf(l.speaker))+'</b>'+h(bil(l))+'</blockquote>').join('');}
+  function hasOpeningCards(n){return n%6===1||n%3===0;}
   function storyView(){
     const s=stage(state.stage),replay=state.storyMode==='replay',p=state.storyPage;
-    const brief= !replay || p===1;
+    const openingCard=!replay&&hasOpeningCards(s.id)&&p===0;
+    const brief=replay?p===1:!openingCard;
     const art=replay&&p===2?bridgeImage(s.id):stageScene(s);
-    const label=replay?word(p===0?'brief':p===1?'objective':'after'):tw('Arrival','抵達');
+    const label=replay?word(p===0?'brief':p===1?'objective':'after'):openingCard?tw('Story so far','前情'):tw('Arrival','抵達');
     const cue=s.id>1?stage(s.id-1).bridge.first_frame:s.opening_shot;
     const body=brief?bil(cue):p===0?bil(s.opening):bil(s.consequence);
-    const incident=s.line||s.dialogue?.[0];
+    const incident=!replay&&hasOpeningCards(s.id)&&p===1?s.dialogue?.[1]:s.line||s.dialogue?.[0];
     const talk=incident&&(brief||p===0)?storyLine(incident.speaker,bil(incident)):'';
     const sign=firstSign(s.stage_id);
     const objective=brief?'<div class="mission-objective"><b>'+h(word('objective'))+'</b><p>'+h(dict.orders[s.id-1][isZh()?1:0])+'</p>'+
@@ -422,11 +512,13 @@
     const crewNote=brief&&crew?'<div class="guardian-aftermath route-crew">'+pic(crew.art,'guardian-mini')+'<div><b>'+h(bil(crew.name))+'</b><p>'+h(bil(crew.reason))+'</p></div></div>':'';
     const where=bil(routeArtwork?.location)||bil(s.region_title);
     const visual=routeArtwork?where+' · '+bil(routeArtwork.landmark):where;
-    const main=replay?primary(p===2?'journal':'advance',word(p===2?'done':'next')):primary('start-stage',word('flight'));
+    const main=replay?primary(p===2?'journal':'advance',word(p===2?'done':'next')):
+      openingCard?primary('advance',tw('Read the flight order','讀取飛行指令')):primary('start-stage',word('flight'));
+    const pager=replay?'<div class="folio-small">'+(p>0?textButton('previous',word('previous')):'')+'<span class="page-count">'+(p+1)+' / 3</span></div>':
+      hasOpeningCards(s.id)?'<div class="folio-small">'+(openingCard?textButton('start-stage',tw('Skip to flight','略過並起飛')):textButton('previous',word('previous')))+'<span class="page-count">'+(p+1)+' / 2</span></div>':'';
     return '<section class="folio-layout route-arrival">'+shot(art,replay&&p===2?bil(s.bridge.last_frame):visual,where)+
       '<div class="folio-leaf story-paper-new"><p class="section-kicker">'+h(s.stage_id)+'<span></span>'+h(label)+'</p><h1 tabindex="-1">'+h(bil(s.title))+
-      '</h1><p class="folio-voice">'+h(body)+'</p>'+objective+statusNote()+'<div class="folio-actions">'+main+
-      (replay?'<div class="folio-small">'+(p>0?textButton('previous',word('previous')):'')+'<span class="page-count">'+(p+1)+' / 3</span></div>':'')+'</div>'+crewNote+talk+(brief?guardianBeat(s,true):'')+'</div></section>';
+      '</h1><p class="folio-voice">'+h(body)+'</p>'+talk+objective+statusNote()+'<div class="folio-actions">'+main+pager+'</div>'+crewNote+(brief?guardianBeat(s,true):'')+'</div></section>';
   }
   function selectStage(n) {
     if (!validStage(n))return;
@@ -443,6 +535,7 @@
   function startFlight(n,challenge=null) {
     if(!validStage(n))return;
     if(!challenge&&serialLocked(n)){selectStage(n);return;}
+    SkiesStaging.discardPage();
     destroyFlight();const token=++generation,runEpoch=progress.runEpoch;
     const recovered=new Set();
     state.stage=n;state.region=stage(n).region;state.screen='flight';state.result=null;state.note='';state.modal=null;
@@ -469,6 +562,7 @@
         stageId:keyFor(n),stageNumber:n,locale:settings.locale,language:settings.locale,sound:settings.sound,haptics:settings.haptics,
         scrollTerrain:settings.scrollTerrain,reducedMotion:settings.reducedMotion,reducedFlash:settings.reducedFlash,assist:challenge?false:settings.assist,
         seed:challenge?.seed,guardianOnly:challenge?.kind==='circuit',
+        immortal:challenge?challenge.immortal===true:settings.immortal,startHull:challenge?.hull,
         loadout:challenge?null:{slots:{...progress.armory.slots},practice:progress.armory.practice},
         onGearPickup:id=>{
           if(challenge)return false;
@@ -498,7 +592,7 @@
           if(token!==generation||state.screen!=='flight')return;
           if(!handle||handle.error||!handle.getSnapshot()?.hero){mountFailed();return;}
           if(challenge)return;
-          saveProgress(p=>{if(p.runEpoch!==runEpoch)return;p.lastStage=n;if(n===1){p.introSeen=true;p.openingDiscovered=true;}});
+          saveProgress(p=>{if(p.runEpoch!==runEpoch)return;p.lastStage=n;if(n===1){p.introSeen=true;p.openingPage=null;p.openingDiscovered=true;}});
         },mountFailed);
         // The controls and simulation are available as soon as decoding completes.
         // A long load may show the destination; a warm retry has no minimum wait.
@@ -516,7 +610,7 @@
   function finishRun(n,res,runEpoch,recovered) {
     const cleared=res.cleared===true||res.result==='clear'||res.mode==='clear';
     const m=res.marks||{};
-    const summary={stage:n,clear:cleared,score:safeInt(res.score),reachedGuardian:!!res.boss,earned:[...recovered],learned:null,
+    const summary={risk:res.risk,stage:n,clear:cleared,score:safeInt(res.score),reachedGuardian:!!res.boss,earned:[...recovered],learned:null,
       formations:cleared&&m.formations===true,noHit:cleared&&m.noHit===true};
     const routeResults=Array.isArray(res.routeResults)?res.routeResults:[];
     summary.routeResults=routeResults;
@@ -544,7 +638,14 @@
       p.lastStage=seen?(stages.find(s=>!p.runClears.includes(s.stage_id))||stages[stages.length-1]).id:Math.min(n+1,stages.length);
     });
     move('result',{stage:n,result:summary,region:stage(n).region});
-    if(cleared)playCue(n%6===0?rkey(stage(n).region):'storyBamboo');
+    const painting=app.querySelector('.crossed10');
+    if(!settings.reducedMotion)painting?.classList.add('result-arrival');
+    const origin=stage(n).region, destination=stage(n+1)?.region;
+    if(cleared && destination && destination!==origin){
+      const landmark=id=>({name:bil(region(id)),art:imageUrl('regions',rkey(id))});
+      if(!settings.reducedMotion)SkiesStaging.regionCrossing(painting?.querySelector('.story-shot'),landmark(origin),landmark(destination));
+      playCue(rkey(destination));
+    } else if(cleared)playCue(n===48?rkey(origin):'storyBamboo');
   }
   function resultView(){
     const s=stage(state.stage),r=state.result||{clear:false,score:0},w=win(s.id)||{},next=stage(s.bridge.to_stage);
@@ -553,9 +654,12 @@
     const assistRetry=!r.clear&&!settings.assist?'<div class="assist-retry">'+textButton('retry-assist',tw('Retry with Assist','開啟輔助並重試'))+
       '<small>'+h(tw('Fewer incoming shots. You can turn Assist off in Settings.','敵方彈幕較少，可隨時至設定關閉輔助。'))+'</small></div>':'';
     const totals='<details class="sortie-receipt"><summary>'+h(word('score'))+' <strong>'+h(r.score.toLocaleString(settings.locale))+'</strong><span>'+h(word('marks'))+'</span></summary><div><p>'+h(word('best'))+' '+h(safeInt(w.score).toLocaleString(settings.locale))+'</p>'+
-      fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
-    const route=campaign.stages[s.id-1];
-    const output=r.guardianEscaped?tw('The guardian withdrew. On your next flight, follow the gold marker when its defense holds.','守關者已撤離。下次遇到久攻不下的局面，請跟著金色標記行動。'):r.clear?crossing(s.id):(r.reachedGuardian?(bil(r.counter||window.SkiesBosses?.brief?.(route.id)||route.guardianCounter)):bil(route.flightObjective));
+      flightRiskReceipt(r.risk)+fields.map(([k,l])=>'<span>'+String(r[k]?'◆':'◇')+' '+h(word(l))+'</span>').join('')+'</div></details>';
+    const output=r.clear?crossing(s.id):dict.orders[s.id-1][isZh()?1:0];
+    const response=r.clear?null:window.SkiesFlightStory.line(s.stage_id,'defeat');
+    const counter=r.guardianEscaped?tw('The guardian withdrew. On your next flight, follow the gold marker when its defense holds.','守關者已撤離。下次遇到久攻不下的局面，請跟著金色標記行動。'):
+      !r.clear&&r.reachedGuardian?bil(r.counter||window.SkiesBosses?.brief?.(s.stage_id)):'';
+    const advice=r.guardianEscaped?'<p class="guardian-withdrawal">'+h(counter)+'</p>':counter?'<details class="guardian-beat"><summary>'+h(tw('Guardian hint','守關提示'))+'</summary><p>'+h(counter)+'</p></details>':'';
     const learned=r.learned?gear.practices[r.learned]:null;
     const rewardItems=(r.earned||[]).map(id=>bil(gearByID.get(id))).filter(Boolean);
     const kept=(rewardItems.length?'<p class="discipline-line" data-result-gear><b>'+h(word('addedArmory'))+'</b> · '+h(rewardItems.join(isZh()?'、':', '))+'</p>':'')+
@@ -569,21 +673,78 @@
       return '<li><span>'+h(bil(sign.label))+'</span><b>'+h(outcome)+'</b></li>';
     }).join('');
     const log=signs?'<details class="sign-log"><summary>'+h(tw('Flight signs','沿途航標'))+' · '+r.routeResults.filter(v=>v.success).length+'/'+r.routeResults.length+'</summary><ul>'+signs+'</ul></details>':'';
-    const briefing=r.clear&&next?textButton('next-briefing',tw('Read briefing','閱讀任務簡報')):'';
     return '<section class="folio-layout crossed10">'+shot(r.clear?bridgeImage(s.id):stageScene(s),r.clear?bil(s.bridge.last_frame):bil(s.title),r.clear?bil(s.bridge.last_frame):bil(s.region_title))+
       '<div class="folio-leaf"><p class="section-kicker">'+h(s.stage_id)+'<span></span>'+h(word(r.clear?'stageClear':'stageFailed'))+'</p><h1 tabindex="-1">'+h(bil(s.title))+
-      '</h1><p class="folio-voice">'+h(output)+'</p>'+kept+onward+'<div class="folio-actions">'+
-      (r.clear?primary('next-stage',label):primary('retry',word('retry')))+'<div class="folio-small">'+briefing+(s.id===1?textButton('watch-opening',word('prologue')):'')+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
-      (r.clear?textButton('retry',word('flyAgain')):'')+'</div>'+assistRetry+'</div>'+(r.clear?guardianBeat(s,false):'')+log+totals+'</div></section>';
+      '</h1><p class="folio-voice">'+h(output)+'</p>'+(response?storyLine(response.speaker,bil(response)):'')+kept+onward+'<div class="folio-actions">'+
+      (r.clear?primary('next-stage',label):primary('retry',word('retry')))+'<div class="folio-small">'+(s.id===1?textButton('watch-opening',word('prologue')):'')+textButton('armory',word('armory'))+textButton('routes',word('exitFlight'))+
+      (r.clear?textButton('retry',word('flyAgain')):'')+'</div>'+assistRetry+'</div>'+(r.clear?guardianBeat(s,false):advice)+log+totals+'</div></section>';
+  }
+  function creditsView(){
+    const replay=['gallery','journal'].includes(state.endingOrigin);
+    const closeLabel=replay?word(state.endingOrigin==='gallery'?'backGallery':'returnJournal'):word('finish');
+    const choice=state.endingChoice;
+    const hint=choice&&Object.keys(progress.journey.endingsAt).length===1?records.alternateHint[choice]:null;
+    const cast=Object.values(dict.cast).map(([en,zh])=>'<li><span lang="en">'+h(en)+'</span> <span lang="zh-Hant">'+h(zh)+'</span></li>').join('');
+    const cue=window.SCARLET_BATTLE_SCORE.menu;
+    return '<section class="ferry-credits">'+pic('assets/scenes/dawn_ferry.webp','credits-dawn',tw('The first ferry at dawn','晨光裡的頭班渡船'))+
+      '<div class="credits-leaf"><h1 tabindex="-1">'+h(tw('Credits','製作名錄'))+'</h1>'+
+      '<div class="credits-roll" tabindex="0" role="region" aria-label="'+h(tw('Scroll credits','捲動製作名錄'))+'"><div class="credits-ink">'+
+      '<h2><span lang="en">Jade Crown</span><span lang="zh-Hant">火鳳</span></h2><p><span lang="en">Scarlet Skies</span> · <span lang="zh-Hant">突破天際</span></p>'+
+      '<h3><span lang="en">A game by</span> · <span lang="zh-Hant">遊戲製作</span></h3><p>FoxForge Studio</p>'+
+      '<h3><span lang="en">The crew</span> · <span lang="zh-Hant">同行諸人</span></h3><ul>'+cast+'</ul>'+
+      '<h3><span lang="en">Ferry theme</span> · <span lang="zh-Hant">渡口主題曲</span></h3><p><span lang="en">'+h(cue.title)+'</span><br><span lang="zh-Hant">'+h(cue.zhHant)+'</span></p>'+
+      '<p class="credits-farewell"><span lang="en">Thank you for making the crossing.</span><br><span lang="zh-Hant">多謝你渡過這一程。</span></p></div></div>'+
+      chapterButton('credits-motion',tw('Pause credits','暫停捲動'),'way-text credits-motion')+
+      (hint?'<p class="ending-rumor">'+h(bil(hint))+'</p>':'')+'<div class="folio-actions">'+primary(replay?'return-ending':'home',closeLabel)+
+      '<div class="folio-small">'+(win(48)?.clear?textButton('count-again',tw('Count again · Guardian circuit','再數一回 · 八境連戰')):'')+
+      textButton('previous',word('previous'))+'</div></div></div></section>';
+  }
+  function startCreditRoll(){
+    const roll=app.querySelector('.credits-roll'), toggle=app.querySelector('[data-action="credits-motion"]');
+    if(!roll||!toggle)return;
+    let paused=true, frame=0, position=0, last=0;
+    function updatePause(stop){
+      paused=stop;
+      toggle.textContent=paused?tw('Roll credits','繼續捲動'):tw('Pause credits','暫停捲動');
+      cancelAnimationFrame(frame);
+      if(!paused){
+        if(roll.scrollTop+roll.clientHeight>=roll.scrollHeight-1)roll.scrollTop=0;
+        position=roll.scrollTop;
+        last=performance.now()+1000;
+        frame=requestAnimationFrame(tick);
+      }
+    }
+    function tick(now){
+      if(!roll.isConnected||paused)return;
+      if(now>last){
+        position+=Math.min(now-last,100)*0.024;
+        roll.scrollTop=position;last=now;
+        if(roll.scrollTop+roll.clientHeight>=roll.scrollHeight-1){updatePause(true);return;}
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    toggle.addEventListener('click',()=>updatePause(!paused));
+    for(const event of ['pointerdown','wheel','keydown','focus'])roll.addEventListener(event,()=>updatePause(true),{passive:true});
+    updatePause(settings.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function endingPage(page){
+    if(state.screen!=='ending')return;
+    move('ending',{endPage:Math.max(0,Math.min(page,records.epilogue.length))});
   }
   function endingView(){
-    const i=state.endPage, ending=records.endings[state.endingChoice];
-    const replay=state.endingOrigin==='gallery'||state.endingOrigin==='journal';
-    return '<section class="folio-layout epilogue10">'+shot(i?storyAsset('epilogue'):ending?.plate||bridgeImage(48),!i&&ending?bil(ending.title):word('ending'))+
-      '<div class="folio-leaf"><p class="section-kicker">'+h(word('wrap'))+'</p><h1 tabindex="-1">'+h(word('ending'))+'</h1><p class="folio-voice">'+h(i||!ending?word(i?'end2':'end1'):bil(ending.witness))+'</p>'+
-      (!i&&ending?'<div class="ending-keepsake">'+pic(ending.art,'keepsake-art')+'<b>'+h(bil(ending.title))+'</b></div>':'')+
-      (i?storyLine('xiaoman',word('endQuote')):'')+'<div class="folio-actions">'+primary(i?(replay?'return-ending':'home'):'advance',i&&replay?word(state.endingOrigin==='gallery'?'backGallery':'returnJournal'):word(i?'finish':'next'))+
-      '<div class="folio-small">'+(i?textButton('previous',word('previous')):'')+'<span class="page-count">'+(i+1)+' / 2</span></div></div></div></section>';
+    const i=state.endPage, cards=records.epilogue;
+    if(i===cards.length)return creditsView();
+    const card=cards[i], ending=records.endings[state.endingChoice], first=i===0, last=i===cards.length-1;
+    const title=card.title?bil(card.title):word('ending');
+    const voice=first?(ending?bil(ending.witness):word('end1')):last?word('end2'):bil(card.voice);
+    const art=first&&ending?ending.plate:card.plate==='dawn'?'assets/scenes/dawn_ferry.webp':storyAsset(card.plate);
+    const names=card.passengers?'<ul class="passenger-roll">'+card.passengers.map(([name,gesture])=>
+      '<li><b>'+h(bil(name))+'</b>'+h((isZh()?'':' ')+bil(gesture))+'</li>').join('')+'</ul>':'';
+    return '<section class="folio-layout epilogue21">'+shot(art,title)+
+      '<div class="folio-leaf"><p class="section-kicker">'+h(word('wrap'))+'<span></span>'+(i+1)+' / '+cards.length+'</p><h1 tabindex="-1">'+h(title)+'</h1><p class="folio-voice">'+h(voice)+'</p>'+names+
+      (first&&ending?'<div class="ending-keepsake">'+pic(ending.art,'keepsake-art')+'<b>'+h(bil(ending.title))+'</b></div>':'')+
+      (last?storyLine('xiaoman',word('endQuote')):'')+'<div class="folio-actions">'+primary('advance',last?tw('Credits','製作名錄'):word('next'))+
+      '<div class="folio-small">'+(i?textButton('previous',word('previous')):'')+(!last?textButton('skip-epilogue',tw('Skip to credits','跳至製作名錄')):'')+'</div></div></div></section>';
   }
   function openEnding(choice,origin){
     const earned=progress.journey.endingsAt;
@@ -595,7 +756,11 @@
       '<div class="journal-invitation"><span class="eyebrow">'+h(word('prologue'))+'</span><h2>'+h(word('beat1'))+'</h2>'+
       button('watch-opening','replayOpening','secondary')+'</div></article>';
     const entries=done.map(s=>'<button class="list-entry" data-action="replay-stage" data-stage="'+s.id+'"><span><small>'+s.stage_id+'</small><strong>'+h(bil(s.title))+'</strong></span><span aria-hidden="true">›</span></button>').join('');
-    return pageBlock(heading(word('journal'),word('archiveHint'))+replay+(win(stages.length)?button('watch-ending','replayEnding','secondary'):'')+
+    const earned=Object.keys(progress.journey.endingsAt);
+    const finale=earned.length>1?'<div class="buttonbar">'+earned.map(key=>
+      chapterButton('watch-ending',bil(records.endings[key].title),'secondary','data-key="'+h(key)+'"')).join('')+'</div>':
+      win(stages.length)?button('watch-ending','replayEnding','secondary'):'';
+    return pageBlock(heading(word('journal'),word('archiveHint'))+replay+finale+
       regionPicker(n,'journal-region')+regionBanner(n)+(entries?'<div class="list-panel">'+entries+'</div>':'<p class="empty">'+h(word('noEntries'))+'</p>'),'journal-page');
 
   }
@@ -649,6 +814,8 @@
         if(scene)attrs.push([tw('On this route','在這條航線上'),bil(scene.reason)]);
         attrs.push([word('folklore'),localMetadata(item,'folklore')]);
       }
+      const passage=window.SkiesEncounterCast?.passage(item.base||item.id);
+      if(passage)attrs.push([tw('Harbour register','港口簿記'),tw(...passage)]);
       const first=item.stage||((item.scheduledStages||[])[0]);
       if(first&&state.collection==='enemies'){
         if(item.stage)attrs.push([tw('Lead patrol','當關巡隊'),item.stage]);
@@ -661,9 +828,9 @@
   function collectionView() {
     const entries=catalogEntries(),active=entries.find(x=>x.id===state.detail);
     const categories=['folks','enemies','bosses','gear','props'],slots=['all','weapon','modifier','companion','relic'];
-    const guide=state.collectionOrigin==='home';
+    const guide=state.collectionOrigin==='archive';
     const note=['enemies','bosses'].includes(state.collection)?tw('Clear routes to discover more spirits and read their tells.','沿航線通關，即可查閱更多精怪與牠們的出招動作。'):word('collectionHint');
-    return pageBlock(heading(guide?tw('Spirit Guide','精怪圖鑑'):word('collection'),note)+categoryChips(categories,state.collection,'category')+
+    return pageBlock((guide?textButton('archive',word('backArchive')):'')+heading(guide?tw('Spirit Guide','精怪圖鑑'):word('collection'),note)+categoryChips(categories,state.collection,'category')+
       (state.collection==='gear'?categoryChips(slots,state.gearFilter,'slot'):'')+
       (active?catalogDetail(active):'')+'<div class="catalog">'+entries.map(it=>'<button data-action="item" data-key="'+h(it.id)+'" aria-label="'+h(bil(it))+'">'+pic(catalogArt(it,false),'art catalog-image')+'<b>'+h(bil(it))+'</b></button>').join('')+'</div>');
   }
@@ -692,11 +859,19 @@
       if(owned&&!selected)control=chapterButton('fit-gear',word('prepareGear'),'secondary','data-key="'+active.id+'"');
       else if(selected && active.id!=='G01')control=chapterButton('unfit-gear',word('removeGear'),'secondary','data-key="'+active.id+'"');
       shelf=catalogDetail(active,control);
+      if(active.slot==='weapon'){
+        const label=tw('Firing pattern','射擊軌跡');
+        shelf+='<figure class="armory-range"><figcaption>'+h(label)+'</figcaption><canvas width="300" height="146" data-weapon="'+h(active.id)+'" role="img" aria-label="'+h(label+' · '+bil(active))+'"></canvas></figure>';
+      }
     }else{
       // Put what the player can use first; retain the original catalogue order inside each group.
       const order=it=>a.slots[it.slot]===it.id?0:a.owned.includes(it.id)?1:2;
-      shelf='<div class="catalog">'+[...entries].sort((x,y)=>order(x)-order(y)).map(it=>'<button data-action="item" data-key="'+h(it.id)+'" class="armory-item">'+
-        pic(catalogArt(it,false),'art catalog-image')+'<b>'+h(bil(it))+'</b><small>'+h(status(it))+'</small></button>').join('')+'</div>';
+      shelf='<div class="catalog">'+[...entries].sort((x,y)=>order(x)-order(y)).map(it=>{
+        const quick=a.owned.includes(it.id)&&a.slots[it.slot]!==it.id;
+        return '<div class="armory-entry"><button data-action="item" data-key="'+h(it.id)+'" class="armory-item">'+
+          pic(catalogArt(it,false),'art catalog-image')+'<b>'+h(bil(it))+'</b><small>'+h(status(it))+'</small></button>'+
+          (quick?'<button class="armory-quick-fit" data-action="quick-fit" data-key="'+h(it.id)+'" aria-label="'+h(word('prepareGear')+' · '+bil(it))+'">'+h(word('prepareGear'))+'</button>':'')+'</div>';
+      }).join('')+'</div>';
     }
     return pageBlock(heading(word('armory'),word('armoryHint'))+prep+categoryChips(slots,state.gearFilter,'slot')+shelf,'armory-page');
   }
@@ -725,7 +900,7 @@
         (selected.after?'<figure class="gallery-plate">'+pic(selected.after,'gallery-original',selected.aftermath)+
           '<figcaption>'+h(selected.aftermath)+'</figcaption></figure>':'')+end,'gallery-page');
     }
-    return pageBlock(heading(word('gallery'),word('galleryHint'))+
+    return pageBlock(textButton('archive',word('backArchive'))+heading(word('gallery'),word('galleryHint'))+
       '<div class="gallery-tools">'+button('collection','collection','secondary')+
       (win(stages.length)?button('watch-ending','replayEnding','secondary'):'')+'</div>'+
       '<div class="gallery-grid">'+paintings.map(art=>'<button type="button" class="gallery-print" data-action="open-art" data-key="'+
@@ -753,6 +928,9 @@
   function optionLine(label,desc,action,val,pressed) {
     return '<div class="info-row"><div><b>'+h(label)+'</b>'+(desc?'<p>'+h(desc)+'</p>':'')+'</div><button class="onoff" data-action="'+h(action)+'" '+(typeof pressed==='boolean'?'aria-pressed="'+pressed+'"':'')+' aria-label="'+h(label+' · '+val)+'">'+h(val)+'</button></div>';
   }
+  function immortalSetting() {
+    return optionLine(tw('Immortal Cultivator','登仙境'),tw('Hard mode for campaign and guardian challenges. One hull point and shorter gaps between volleys.','主線與守關試煉的困難模式。體力只有一點，敵方彈幕間隔更短。'),'setting-immortal',word(settings.immortal?'on':'off'),settings.immortal);
+  }
   function volumeLine(key,label) {
     const id='mix-'+key, value=settings[key];
     return '<div class="info-row volume-row"><label for="'+id+'">'+h(label)+'</label>'+
@@ -769,22 +947,22 @@
     return pageBlock(heading(word('settings'))+'<div class="settings-body"><section class="group"><h2>'+h(word('options'))+'</h2>'+
       optionLine(word('language'),'', 'language',isZh()?'繁體中文':'English')+toggle('sound','sound','music')+
       volumeLine('musicVolume',tw('Music volume','配樂音量'))+volumeLine('effectsVolume',tw('Effects volume','音效音量'))+
-      (insideNative?toggle('haptics','haptics','hapticsHint'):'')+toggle('scrollTerrain','terrain','terrainHint')+toggle('reducedMotion','motion','motionHint')+toggle('reducedFlash','flash','flashHint')+toggle('assist','assist','assistHint')+
+      (insideNative?toggle('haptics','haptics','hapticsHint'):'')+toggle('scrollTerrain','terrain','terrainHint')+toggle('reducedMotion','motion','motionHint')+toggle('reducedFlash','flash','flashHint')+toggle('assist','assist','assistHint')+immortalSetting()+
       '</section><section class="group"><h2>'+h(word('record'))+'</h2><p class="faint small">'+h(word(storageWarning?'sessionOnly':'saved'))+'</p><div class="buttonbar">'+button('new-run','newRun','secondary')+'</div><p class="small faint">'+h(word('newRunHint'))+'</p></section>'+
       '<div class="buttonbar"><a class="btn secondary" data-policy href="privacy.html#'+settings.locale+'">'+h(tw('Privacy policy','隱私權政策'))+'</a>'+button('back-settings','goBack','secondary')+'</div></div>');
   }
-  function hasCheckpoint(){return progress.introSeen||winCount()>0||progress.runEpoch>0;}
+  function hasCheckpoint(){return progress.openingPage!==null||progress.introSeen||winCount()>0||progress.runEpoch>0;}
   function startFromBeginning(){
-    if(!hasCheckpoint()){startFlight(1);return;}
+    if(!hasCheckpoint()){openIntro(true);return;}
     state.modal='restart';state.modalTrigger='new-run';paint(true);
   }
   function confirmRestart(){
     saveProgress(p=>{
       p.runEpoch=Math.max(Date.now(),p.touched+1,p.runEpoch+1);
-      p.lastStage=1;p.introSeen=false;p.runClears=[];
+      p.lastStage=1;p.introSeen=false;p.openingPage=null;p.runClears=[];
     });
     state.result=null;state.stage=1;state.region=1;
-    startFlight(1);
+    openIntro(true);
   }
   function closeModal(){
     const trigger=state.modalTrigger;
@@ -795,14 +973,24 @@
     if(state.modal==='restart')return '<div class="dialog-back"><section class="dialog-box restart-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="restart-explain"><h2 id="dialog-title">'+h(word('restartTitle'))+'</h2><p id="restart-explain">'+h(word('restartExplain'))+'</p><div class="btnrow">'+button('cancel-modal','cancel','pale')+button('confirm-restart','newRun','primary')+'</div></section></div>';
     return '';
   }
-  const screens={home:homeView,challenges:dispatchView,challengeResult:challengeResultView,intro:introBody,routes:routeView,brief:storyView,result:resultView,ending:endingView,journal:journalView,collection:collectionView,gallery:galleryView,armory:armoryView,help:howToView,privacy:privacyView,settings:settingsView};
+  const screens={home:homeView,archive:archiveView,challenges:dispatchView,challengeResult:challengeResultView,intro:introBody,routes:routeView,brief:storyView,result:resultView,ending:endingView,journal:journalView,collection:collectionView,gallery:galleryView,armory:armoryView,help:howToView,privacy:privacyView,settings:settingsView};
   function paint(retainScroll=false) {
     if(state.screen==='flight')return;
     const savedY=retainScroll ? (window.scrollY||0) : 0;
     const current=document.activeElement;
     const focusKeys=retainScroll && current && current.matches('button[data-action]')?
       ['action','stage','region','key'].map(key=>[key,current.dataset[key]]).filter(([,value])=>value!==undefined):null;
+    const pagePart=state.screen==='intro'?state.introPage:state.screen==='ending'?state.endPage:
+      state.screen==='brief'?[state.stage,state.storyMode,state.storyPage].join('-'):'';
+    const folioPage=state.screen+'/'+pagePart;
+    if(!retainScroll && app.dataset.screen!=='flight' && app.dataset.screen!=='boot' && app.dataset.folioPage!==folioPage){
+      SkiesStaging.turnPage(app,settings.reducedMotion);
+    } else if(!retainScroll)SkiesStaging.discardPage();
+    app.dataset.folioPage=folioPage;
     app.dataset.screen=state.screen;app.innerHTML=chrome()+(screens[state.screen]?screens[state.screen]():'')+modalView();
+    if(state.screen==='ending'&&state.endPage===records.epilogue.length)startCreditRoll();
+    const rangeCanvas=state.screen==='armory'&&app.querySelector('.armory-range canvas');
+    if(rangeCanvas&&prepareEngine())SkiesArmoryRange.mount(rangeCanvas,settings.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches);
     if(state.note&&state.screen==='brief'){const paper=app.querySelector('.story-paper-new');if(paper){const e=document.createElement('p');e.className='status warning';e.textContent=state.note;paper.prepend(e);}}
     window.scrollTo(0,savedY);
     if(state.modal){
@@ -815,12 +1003,15 @@
   function advance() {
     if(state.screen==='intro'){advanceOpening();return;}
     if(state.screen==='brief'){
-      if(state.storyMode==='play'){startFlight(state.stage);return;}
+      if(state.storyMode==='play'){
+        if(hasOpeningCards(state.stage)&&state.storyPage===0){state.storyPage=1;paint();app.querySelector('h1')?.focus({preventScroll:true});}
+        else startFlight(state.stage);
+        return;
+      }
       const end=2;
       if(state.storyPage<end){state.storyPage++;paint();}
-      else if(state.storyMode==='play')startFlight(state.stage);
       else move('journal');
-    } else if(state.screen==='ending'){state.endPage=1;paint();}
+    } else if(state.screen==='ending'){endingPage(state.endPage+1);}
   }
   function back() {
     if(state.modal){closeModal();return;}
@@ -830,16 +1021,14 @@
       case 'flight':if(flight&&flight.pause)flight.pause();break;
       case 'privacy':move('settings');break;
       case 'settings':move(state.lastHome&&screens[state.lastHome]?state.lastHome:'home');break;
-      case 'brief':if(state.storyPage>0&&(state.stage!==1||state.storyMode==='replay')){state.storyPage--;paint();}else move(state.storyMode==='replay'?'journal':'routes',{region:stage(state.stage).region});break;
-      case 'ending':if(state.endPage){state.endPage=0;paint();}else move(state.endingOrigin);break;
-      case 'gallery':if(state.galleryPlate){state.galleryPlate=null;paint();}else move('home');break;
+      case 'brief':if(state.storyPage>0){state.storyPage--;paint();}else move(state.storyMode==='replay'?'journal':'routes',{region:stage(state.stage).region});break;
+      case 'ending':if(state.endPage)endingPage(state.endPage-1);else move(state.endingOrigin);break;
+      case 'gallery':if(state.galleryPlate){state.galleryPlate=null;paint();}else move('archive');break;
       case 'collection':if(state.detail){state.detail=null;paint();}else move(state.collectionOrigin);break;
       case 'armory':if(state.detail){state.detail=null;paint();}else move(state.armoryOrigin==='result'&&state.result?'result':'home');break;
       case 'intro':
-        if(state.introPage>0){
-          state.introPage--;paint();
-          app.querySelector('.folio-leaf h1')?.focus({preventScroll:true});
-        }else move(state.replayOrigin);
+        if(state.introPage>0)setOpeningPage(state.introPage-1);
+        else move(state.replayOrigin);
         break;
       default:move('home');
     }
@@ -877,12 +1066,14 @@
       case 'privacy-back':move('settings');break;
       case 'continue':
         if(journeyComplete())openEnding(null,'home');
-        else if(!hasCheckpoint()||(!progress.introSeen&&winCount()===0))startFlight(1);
+        else if(!progress.introSeen&&winCount()===0)openIntro(true);
         else selectStage(nextContinue());
         break;
       case 'new-run':startFromBeginning();break;
       case 'confirm-restart':if(state.modal==='restart')confirmRestart();break;
       case 'routes':move('routes',{region:state.screen==='result'?stage(state.stage).region:stage(nextContinue()).region});break;
+      case 'view-board':if(state.screen==='challenges')void openLeaderboard(element,false);break;
+      case 'share-circuit':if(state.screen==='challengeResult')void openLeaderboard(element,true);break;
       case 'challenges':move('challenges');break;
       case 'dispatch-launch':
       case 'dispatch-retry':{
@@ -893,15 +1084,25 @@
         if(day!==today||!dispatch.dailyRoutes(progress.wins,today).includes(stageNumber)){move('challenges');break;}
         startFlight(stageNumber,dispatch.daily(today,stageNumber));break;
       }
-      case 'circuit-launch':{
-        if(!['challenges','challengeResult'].includes(state.screen)||!win(48)?.clear)break;
-        const run=dispatch.circuitLeg();startFlight(run.stage,run);break;
+      case 'count-again':case 'circuit-launch':case 'rush-launch':case 'circuit-retry':{
+        const retry=action==='circuit-retry';
+        if(action==='count-again'){
+          if(!['ending','home'].includes(state.screen))break;
+        }else if(retry?(state.screen!=='challengeResult'||state.challengeRun?.kind!=='circuit'):state.screen!=='challenges')break;
+        const region=retry?state.challengeRun.region:action==='rush-launch'?state.rushRegion:0;
+        if(!Number.isInteger(region)||!win(region?region*6:48)?.clear)break;
+        const immortal=retry?state.challengeRun.immortal:settings.immortal;
+        const run=dispatch.circuitLeg(0,0,region,immortal);
+        if(run)startFlight(run.stage,run);
+        break;
       }
       case 'circuit-next':{
-        const previous=state.challengeRun;
-        if(state.screen!=='challengeResult'||previous?.kind!=='circuit'||!state.challengeScore?.cleared||previous.leg>=7)break;
-        const run=dispatch.circuitLeg(previous.leg+1,previous.score+state.challengeScore.score);
-        startFlight(run.stage,run);break;
+        const previous=state.challengeRun, receipt=state.challengeScore;
+        if(state.screen!=='challengeResult'||previous?.kind!=='circuit'||!receipt?.cleared)break;
+        const hull=previous.region?receipt.hp:3;
+        const run=dispatch.circuitLeg(previous.leg+1,previous.score+receipt.score,previous.region,previous.immortal,hull);
+        if(run)startFlight(run.stage,run);
+        break;
       }
       case 'region':if(r>=1&&r<=regionCount)move('routes',{region:r});break;
       case 'select-stage':selectStage(n);break;
@@ -911,6 +1112,7 @@
         }
         break;
       case 'start-stage':case 'retry':startFlight(state.stage);break;
+      case 'skip-epilogue':endingPage(records.epilogue.length);break;
       case 'skip-opening':leaveOpening();break;
       case 'watch-opening':openIntro();break;
       case 'advance':advance();break;
@@ -919,25 +1121,28 @@
         if(state.screen!=='result'||!state.result?.clear)break;
         const target=stage(state.stage).bridge.to_stage;
         if(!validStage(target)){openEnding(state.result.ending,'result');break;}
-        if(action==='next-briefing')selectStage(target);else startFlight(target);break;
+        selectStage(target);break;
       }
       case 'journal':move('journal',{journalRegion:Math.min(regionCount,stage(nextContinue()).region)});break;
       case 'journal-region':if(r>=1&&r<=regionCount)move('journal',{journalRegion:r});break;
       case 'replay-stage':if(validStage(n)&&win(n))move('brief',{stage:n,storyMode:'replay',storyPage:0});break;
       case 'watch-ending':if(win(stages.length))openEnding(k,state.screen);break;
+      case 'archive':move('archive');break;
       case 'gallery':move('gallery',{galleryPlate:null});break;
       case 'open-art':if(state.screen==='gallery'){state.galleryPlate=k;paint();app.querySelector('h1')?.focus({preventScroll:true});}break;
       case 'close-art':{const key=state.galleryPlate;state.galleryPlate=null;paint();app.querySelector('[data-action="open-art"][data-key="'+key+'"]')?.focus();break;}
       case 'how-to':move('help');break;
       case 'armory':move('armory',{armoryOrigin:state.screen,collection:'gear',gearFilter:'all',detail:null});break;
       case 'inspect-fitted':if(state.screen==='armory'&&progress.armory.owned.includes(k))move('armory',{gearFilter:'all',detail:k});break;
-      case 'fit-gear':case 'unfit-gear':{
-        if(state.screen!=='armory'||state.detail!==k||!gearByID.has(k))break;
+      case 'quick-fit':case 'fit-gear':case 'unfit-gear':{
+        if(state.screen!=='armory'||(action!=='quick-fit'&&state.detail!==k)||!progress.armory.owned.includes(k)||!gearByID.has(k))break;
         const slot=gearByID.get(k).slot,remove=action==='unfit-gear';
         saveProgress(p=>{
           if(!remove || p.armory.slots[slot]===k)gear.fit(p.armory,slot,remove?(slot==='weapon'?'G01':null):k);
         });
-        paint(true);announce(word('loadoutSaved'));break;
+        paint(true);
+        if(action==='quick-fit')app.querySelector('[data-action="item"][data-key="'+k+'"]')?.focus({preventScroll:true});
+        announce(word('loadoutSaved'));break;
       }
       case 'fit-practice':
         if(state.screen==='armory'&&state.gearFilter==='practices'){
@@ -962,9 +1167,12 @@
     }
   });
   app.addEventListener('change',event=>{
-    if(state.screen!=='challenges'||event.target.id!=='dispatch-route')return;
-    state.dispatchStage=Number(event.target.value);paint(true);
-    app.querySelector('#dispatch-route')?.focus({preventScroll:true});
+    if(state.screen!=='challenges')return;
+    if(event.target.id==='dispatch-route')state.dispatchStage=Number(event.target.value);
+    else if(event.target.id==='rush-region')state.rushRegion=Number(event.target.value);
+    else return;
+    const id=event.target.id;
+    paint(true);document.getElementById(id)?.focus({preventScroll:true});
   });
   window.addEventListener('storage',e=>{
     if(e.key===dispatch.key){
@@ -985,7 +1193,7 @@
       if(newJourney&&['flight','intro','result','brief'].includes(state.screen))move('home');
       const missingRun=merged.runEpoch>stored.runEpoch||merged.runClears.some(k=>!stored.runClears.includes(k));
       const missingJourney=JSON.stringify(merged.journey)!==JSON.stringify(stored.journey);
-      if(missing || missingRun || missingJourney || JSON.stringify(merged.armory)!==JSON.stringify(stored.armory) || (merged.introSeen&&!stored.introSeen) || (merged.openingDiscovered&&!stored.openingDiscovered))write(PROGRESS_KEY,merged);
+      if(missing || missingRun || missingJourney || merged.openingPage!==stored.openingPage || JSON.stringify(merged.armory)!==JSON.stringify(stored.armory) || (merged.introSeen&&!stored.introSeen) || (merged.openingDiscovered&&!stored.openingDiscovered))write(PROGRESS_KEY,merged);
       if(state.screen!=='flight')paint(true);
     }
     if(e.key===SETTINGS_KEY){settings=readSettings();applySettings();if(flight&&flight.setLocale)flight.setLocale(settings.locale);if(flight&&flight.setSettings)flight.setSettings(settings);if(state.screen!=='flight')paint(true);}

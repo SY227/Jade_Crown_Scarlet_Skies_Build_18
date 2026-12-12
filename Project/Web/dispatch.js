@@ -1,4 +1,4 @@
-/* Offline daily routes and the eight regional guardian rematches. */
+/* Offline daily routes and regional guardian rematches. */
 (function (global) {
   'use strict';
 
@@ -32,8 +32,24 @@
     return {kind:'daily', day, stage, seed:seed('scarlet/daily/' + day + '/' + stage)};
   }
 
-  function circuitLeg(leg = 0, score = 0) {
-    return {kind:'circuit', stage:circuit[leg], leg, score, seed:seed('scarlet/circuit/' + leg)};
+  // Each regional rush pairs its chapter guardian with its finale. The original
+  // eight-finale circuit keeps its seeds and personal best on existing saves.
+  function circuitLeg(leg = 0, score = 0, region = 0, immortal = false, hull = 3) {
+    if (!Number.isInteger(region) || region < 0 || region > circuit.length) return null;
+    const stages = region ? [circuit[region-1]-3, circuit[region-1]] : circuit;
+    if (!Number.isInteger(leg) || leg < 0 || leg >= stages.length) return null;
+    const seedKey = region ? 'scarlet/rush/' + region + '/' + leg : 'scarlet/circuit/' + leg;
+    return {kind:'circuit', stage:stages[leg], leg, length:stages.length, score:integer(score), region,
+      immortal:immortal === true, hull:immortal ? 1 : Math.max(1,Math.min(3,integer(hull))), seed:seed(seedKey)};
+  }
+
+  function circuitKey(run) {
+    return (run.region || 'full') + (run.immortal ? '/immortal' : '/normal');
+  }
+
+  function circuitBest(log, run) {
+    if (!run.region && !run.immortal) return better(log?.circuit, null);
+    return better(log?.rushes?.[circuitKey(run)], null, run.length);
   }
 
   function row(a, b) {
@@ -41,9 +57,9 @@
       noHit:a?.noHit === true || b?.noHit === true, formations:a?.formations === true || b?.formations === true};
   }
 
-  function better(a, b) {
-    const first = {cleared:Math.min(8,integer(a?.cleared)),score:integer(a?.score)};
-    const next = {cleared:Math.min(8,integer(b?.cleared)),score:integer(b?.score)};
+  function better(a, b, length = circuit.length) {
+    const first = {cleared:Math.min(length,integer(a?.cleared)),score:integer(a?.score)};
+    const next = {cleared:Math.min(length,integer(b?.cleared)),score:integer(b?.score)};
     return next.cleared > first.cleared || (next.cleared === first.cleared && next.score > first.score) ? next : first;
   }
 
@@ -62,7 +78,16 @@
       }
       if (Object.keys(stages).length) days[d] = stages;
     }
-    return {version:1,days,circuit:better(inputs[0]?.circuit,inputs[1]?.circuit)};
+    const rushes = {};
+    for (let region = 0; region <= circuit.length; region++) {
+      for (const immortal of [false,true]) {
+        if (!region && !immortal) continue;
+        const id = circuitKey({region,immortal});
+        const [first,second] = inputs.map(input => input.rushes?.[id]);
+        if (first || second) rushes[id] = better(first,second,region ? 2 : circuit.length);
+      }
+    }
+    return {version:1,days,circuit:better(inputs[0]?.circuit,inputs[1]?.circuit),rushes};
   }
 
   function finish(log, run, result) {
@@ -73,10 +98,12 @@
         noHit:result.cleared === true && result.marks?.noHit === true,
         formations:result.cleared === true && result.marks?.formations === true}};
     } else {
-      extra.circuit = {cleared:run.leg + (result.cleared ? 1 : 0),score:run.score + score};
+      const best = {cleared:run.leg + (result.cleared ? 1 : 0),score:run.score + score};
+      if (run.region || run.immortal) extra.rushes = {[circuitKey(run)]:best};
+      else extra.circuit = best;
     }
     return merge(log, extra);
   }
 
-  global.ScarletDispatch = Object.freeze({key,circuit,stageKey,localDate,dailyRoutes,daily,circuitLeg,merge,finish});
+  global.ScarletDispatch = Object.freeze({key,circuit,stageKey,localDate,dailyRoutes,daily,circuitLeg,circuitBest,merge,finish});
 })(window);

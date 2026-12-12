@@ -32,13 +32,15 @@ def run(action):
     game.wait("SkiesFlight.active?.root?.dataset.ready==='true'",25)
     assert not game.state()['failedAssets']
     game.js("(()=>{"+pilot+";return true})()")
-    e=game.js("""(()=>{const g=SkiesFlight.active.game;let s=g.snapshot(),from=s.hero,to=s.hero;
-    const start={stage:s.stageId,seed:s.seed,assist:s.assist,weapon:s.slots.weapon};
+    # Begin the deterministic replay on tick zero. Asset decode and the actual
+    # UI click can otherwise advance a variable number of unattended frames.
+    e=game.js("""(()=>{const g=SkiesFlight.active.game;g.retry();let s=g.snapshot(),from=s.hero,to=s.hero;
+    const start={stage:s.stageId,seed:s.seed,assist:s.assist,immortal:s.immortal,hull:s.hp,weapon:s.slots.weapon};
     for(let i=0;i<25000&&s.mode==='playing';i++){
       if(i%6===0){from={...s.hero};to=SkiesReviewPilot.choose(s,'expert');}
       const a=(i%6+1)/6;s=g.step(1/60,{x:from.x+(to.x-from.x)*a,y:from.y+(to.y-from.y)*a});
     }
-    return {...start,result:s.mode,score:s.score,marks:s.marks};})()""")
+    return {...start,result:s.mode,remainingHull:s.hp,score:s.score,marks:s.marks};})()""")
     assert not e['assist'] and e['weapon']=='G01', e
     screen('challengeResult')
     return e
@@ -51,6 +53,9 @@ def snapshot():
 before=snapshot()
 replay_before=game.js("SkiesNative.load('skies.replay.v1')")
 menu()
+assert game.js('window.__boardRequests.length')==0
+control('view-board')
+assert game.js('window.__boardRequests')==[{'immortal':False,'score':None}]
 assert not game.js("!!document.querySelector('[data-action=circuit-launch]')")
 control('dispatch-launch')
 game.wait("SkiesFlight.active?.root?.dataset.ready==='true'",25)
@@ -82,15 +87,43 @@ legs=[]
 for leg in range(8):
     outcome=run('circuit-launch' if leg==0 else 'circuit-next')
     assert outcome['stage']==f'S{6*(leg+1):02}' and outcome['result']=='clear', outcome
+    assert game.js("!!document.querySelector('[data-action=share-circuit]')") == (leg==7)
     legs.append(outcome)
     assert before==snapshot()
 assert not game.js("!!document.querySelector('[data-action=circuit-next]')")
 record=game.js("JSON.parse(SkiesNative.load('skies.replay.v1')).circuit")
 assert record=={'cleared':8,'score':sum(x['score'] for x in legs)},record
+assert game.js('window.__boardRequests.length')==0
+game.js("(window.__boardResponse='unavailable', true)")
+control('share-circuit')
+screen('challengeResult')
+assert game.js('window.__boardRequests')==[{'immortal':False,'score':record['score']}]
+assert game.js("!!document.querySelector('[role=status]')")
+game.js("(window.__boardResponse='posted', true)")
+control('share-circuit')
+assert game.js('window.__boardRequests.length')==2
+assert before==snapshot()
 reload()
 assert game.js("JSON.parse(SkiesNative.load('skies.replay.v1')).circuit")==record
 assert before==snapshot()
+menu()
+control('setting-immortal')
+reload()
+menu()
+assert game.js("document.querySelector('[data-action=setting-immortal]').getAttribute('aria-pressed')")== 'true'
+game.js("""(()=>{const select=document.getElementById('rush-region');select.value='1';
+    select.dispatchEvent(new Event('change',{bubbles:true}));return true})()""")
+rush=[run('rush-launch'),run('circuit-next')]
+assert [(r['stage'],r['hull'],r['immortal'],r['result']) for r in rush]==[
+    ('S03',1,True,'clear'),('S06',1,True,'clear')],rush
+assert game.js("JSON.parse(SkiesNative.load('skies.replay.v1')).rushes['1/immortal'].cleared===2")
+assert not game.js("!!document.querySelector('[data-action=share-circuit]')")
+assert not game.js("!!document.querySelector('[data-action=circuit-next]')")
+control('challenges')
+fixed=run('dispatch-launch')
+assert (fixed['hull'],fixed['immortal'])==(3,False),fixed
+assert before==snapshot()
 errors.extend(game.js('window.__jsFaults'))
 assert not errors and not game.missing,(errors,game.missing)
-out.write_text(json.dumps({'passed':True,'locale':locale,'host':'WebKitGTK; shipping JS bootstrap with a substituted Swift message receiver; fixed-tick automated steering.','daily':daily,'sameSeedOnRetry':True,'abandonReturnsToChallengesWithoutAward':True,'campaignSaveByteIdentical':True,'circuitLegs':legs,'bestSurvivedRelaunch':record,'missingAssets':game.missing,'jsErrors':errors,'sourceSHA256':{name:hashlib.sha256((web/name).read_bytes()).hexdigest() for name in ('dispatch.js','ui.js','engine.js','flight.js','guardian-motion.js','spirit-motion.js')}},indent=2)+'\n')
+out.write_text(json.dumps({'passed':True,'locale':locale,'host':'WebKitGTK; shipping JS bootstrap with a substituted Swift message receiver; fixed-tick automated steering.','daily':daily,'sameSeedOnRetry':True,'abandonReturnsToChallengesWithoutAward':True,'campaignSaveByteIdentical':True,'circuitLegs':legs,'immortalRegionalRush':rush,'bestSurvivedRelaunch':record,'missingAssets':game.missing,'jsErrors':errors,'sourceSHA256':{name:hashlib.sha256((web/name).read_bytes()).hexdigest() for name in ('dispatch.js','ui.js','engine.js','flight.js','guardian-motion.js','spirit-motion.js')}},indent=2)+'\n')
 print('Daily and all eight guardian duels passed in',locale)

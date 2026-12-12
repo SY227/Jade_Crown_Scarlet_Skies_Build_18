@@ -1,4 +1,4 @@
-"""Verify the shipping player controls, optional prologue and checkpoint bridge using real WebKit."""
+"""Verify the shipping player controls, first-run prologue and checkpoint bridge using real WebKit."""
 import json
 from pathlib import Path
 import sys
@@ -54,9 +54,21 @@ def hand():
 
 screen("home")
 assert game.js("document.documentElement.lang")==locale
+assert not game.js("!!document.querySelector('#title-continue')")
 game.click("continue")
+screen("intro")
+assert game.js("document.querySelector('.prologue10').dataset.beat")=="1"
+game.click("advance")
+reload()
+screen("home")
+game.click("continue")
+screen("intro")
+assert game.js("document.querySelector('.prologue10').dataset.beat")=="2"
+game.click("advance")
+assert game.js("document.querySelector('.prologue10').dataset.beat")=="3"
+game.click("advance")
 verify_flight(1)
-checks["primaryDirectToS01"]=True
+checks["firstRunPrologueAndResume"]=True
 checks["flightReadyFromTitleTapSeconds"]=round(time.monotonic()-boot_time,2)
 goal="document.querySelector('.sf-goaltext').textContent"
 checks["initialGoal"]=game.js(goal)
@@ -77,6 +89,7 @@ game.wait(f"SkiesFlight.active.getSnapshot().t>{t}")
 checks["pauseResume"]=True
 reload()
 screen("home")
+game.click("archive")
 game.click("watch-opening")
 pages=[]
 for i in (1,2,3):
@@ -84,14 +97,50 @@ for i in (1,2,3):
     game.wait("document.querySelector('.prologue10')?.dataset.beat==="+json.dumps(str(i)))
     pages.append(game.js("document.querySelector('.prologue10 h1,.prologue10 h2')?.textContent||document.querySelector('.prologue10').innerText.split('\\n')[0]"))
     game.click("advance")
-screen("home")
-checks["optionalPrologue"]=pages
-for action,target in [("settings","settings"),("routes","routes"),("armory","armory"),("gallery","gallery")]:
+screen("archive")
+checks["replayedPrologue"]=pages
+for action,target in [("gallery","gallery"),("spirit-guide","collection")]:
+    game.click(action)
+    screen(target)
+    game.click("archive")
+    screen("archive")
+game.click("home")
+for action,target in [("settings","settings"),("routes","routes"),("armory","armory"),("archive","archive")]:
     game.click(action)
     screen(target)
     game.click("home")
     screen("home")
-checks["homeNavigation"]=["settings","routes","armory","gallery"]
+checks["homeNavigation"]=["settings","routes","armory","archive"]
+
+reload({"skies.progress.v1":json.dumps({"version":1,"introSeen":True,"armory":{"owned":["G01","G02"]}}),
+        "skies.settings.v1":json.dumps(prefs)})
+game.click("armory")
+weapons=game.js("SKIES_DATA.gear.items.filter(it=>it.slot==='weapon').map(it=>it.id)")
+for weapon in weapons:
+    game.js("document.querySelector('[data-action=item][data-key="+weapon+"]').click()")
+    assert game.js("document.querySelector('canvas[data-weapon]').dataset.weapon")==weapon
+    assert game.js("""(()=>{const c=document.querySelector('canvas[data-weapon]');
+        return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0);})()""")
+    game.click("close-item")
+game.click("quick-fit")
+assert game.js("!!document.querySelector('[data-action=inspect-fitted][data-key=G02]')")
+checks["weaponPreviews"]=weapons
+checks["quickEquip"]="G02"
+
+title_paintings=[]
+for region in range(1,10):
+    stage=min(48,6*(region-1)+1)
+    clears=48 if region==9 else stage-1
+    wins={f"S{k:02}":{"clear":True,"score":k*100} for k in range(1,clears+1)}
+    progress={"version":1,"introSeen":True,"lastStage":stage,"wins":wins}
+    reload({"skies.progress.v1":json.dumps(progress),"skies.settings.v1":json.dumps(prefs)})
+    expected="dawn" if region==9 else f"R{region:02}"
+    assert game.js("document.querySelector('.harbor-title').dataset.titleRegion")==expected
+    game.wait("document.querySelector('.tide-hero')?.naturalWidth>0")
+    title_paintings.append(game.js("document.querySelector('.tide-hero').currentSrc"))
+    assert game.js("!!document.querySelector('[data-action=count-again]')")==(region==9)
+assert len(set(title_paintings))==9
+checks["regionAndDawnPaintings"]=title_paintings
 for n in (7,48):
     progress={"version":1,"introSeen":True,"lastStage":n,"wins":{f"S{k:02}":{"clear":True,"score":k*100} for k in range(1,n)}}
     seed={"skies.progress.v1":json.dumps(progress),"skies.settings.v1":json.dumps(prefs)}

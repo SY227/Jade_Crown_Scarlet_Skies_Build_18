@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const words = {
-    atlas:['Campaign map','航路圖'], armory:['Armory','兵器譜'], howTo:['How to play','玩法'], chronicle:['Chronicle','行旅簿'], gallery:['Gallery','畫廊'],
+    archive:['Archive','典藏'], backArchive:['Back to archive','返回典藏'], atlas:['Campaign map','航路圖'], armory:['Armory','兵器譜'], howTo:['How to play','玩法'], chronicle:['Chronicle','行旅簿'], gallery:['Gallery','畫廊'],
     restartTitle:['Start a new journey?','從頭展開旅程？'], restartExplain:['Your checkpoint returns to Seven Knocks. Your armory, practices, gallery, chronicle and best scores are kept.','進度將回到第一關「七聲叩舷」。兵器譜、心法、畫廊、行旅簿與最高分都會保留。'],
     backMenu:['Back to menu','返回主畫面'], backGallery:['Back to gallery','返回畫廊'], landingArt:['The eastern ferry landing','東渡碼頭'], galleryHint:['Revisit the paintings from the crossings you have reached.','重溫旅途中收錄的畫卷。'],
     armoryHint:['Catch equipment to keep it. Prepare one item per slot and one learned practice for your next flight.','飛過裝具即可收下。每個欄位可備一件裝具，再選一門已習得的心法隨身出發。'],
@@ -9,7 +9,7 @@
     practices:['Practices','心法'], noPractice:['None prepared','未選心法'], preparePractice:['Practice this','備用此心法'], restPractice:['Set aside','暫停修持'],
     clearToLearn:['Learn on clearing','通關習得'], findIn:['Find from','取得起始關卡'], prepareGear:['Equip for flight','出發時裝備'], removeGear:['Set aside','卸下裝具'],loadoutSaved:['Loadout saved','出發裝備已儲存'],
     steerTitle:['Guide the sword','御劍而行'], steerTip:['Drag anywhere on the field to steer. Your sword fires on its own. Lift and touch again to change your grip.','在戰場上任意滑動即可御劍，飛劍會自動攻擊。放開再按下，即可調整握姿。'],
-    goalTitle:['Follow the flight objective','留意航程目標'], goalTip:['Each HP pip absorbs one hit. Catch the ferry ticket by flying over it. Clearing a whole formation charges Phoenix Release. A Power Seal strengthens your shots.','每格命力可承受一次攻擊。飛過渡籤即可接住它。擊破整隊敵人可為鳳鳴破蓄力；拾取劍芒印可增強劍擊。'],
+    goalTitle:['Follow the flight objective','留意航程目標'], goalTip:['Each HP pip absorbs one hit. Catch the ferry ticket by flying over it. Clear a whole formation or graze five passing bullets for one Phoenix charge. Consecutive full formations earn up to ×4 until a wingmate escapes. Finish spirits at close range for 50% more points. A Power Seal strengthens your shots.','每格命力可承受一次攻擊。飛過渡籤即可接住它。全滅編隊或擦過五顆敵彈可得一格鳳鳴蓄力。連續全滅編隊可得最高四倍編隊分，放走隊員即中斷。貼身擊破妖靈多得五成分數。拾取劍芒印可增強劍擊。'],
     equipTitle:['Catch an upgrade','接住裝具'], equipTip:['Steer through a pickup to equip it. It stays in your Armory even if the flight ends early. Sword rank and charge start fresh each flight.','御劍穿過掉落的裝具即可穿戴。即使中途結束航程，裝具也會留在兵器譜。每次起飛都會重新累積劍階與蓄力。'],
     readTitle:['Read enemy tells','看清敵人的動向'], readTip:['Watch the spirit lean before it moves. A gold brush of flame at its hand or tool points where the next shot will travel. A red paper ward marks a breakable tool. Enter between the two tied pennants to help.','看精怪先往哪邊傾身。牠手邊或器物上的金色焰尖，就是下一發的方向。紅紙符表示器物可以擊破；飛進兩面小旗之間就能幫忙。'],
     noCheckpoint:['No checkpoint yet','尚無航程紀錄'], 
@@ -33,7 +33,7 @@
     firstRecord:['Seven people rode the ferry that night. A-Ling counted none. Above the South Gate roofs, she catches the smallest passenger’s ticket.','那晚船上有七個人，阿翎卻一個也沒記。如今在南門的屋脊上，她接住了最年幼那名乘客的渡籤。'],
      openingStage:['Seven knocks at the hearing','公堂七叩'], startOpening:['Watch the opening','重看序章'], introSkipLabel:['Skip the opening and take flight','略過序章，立即御劍'],
     objective:['Flight objective','飛行目標'], inFlightCue:['Flight cue','飛行提示'], hearSay:['At the landing','渡口對話'], brief:['Before takeoff','出發前'], story:['Story','劇情'], replay:['Replay story','重看劇情'], replayOpening:['Replay opening','重看序章'], dialogue:['Dialogue','對白'], replayEnding:['Replay ending','重看結局'], archiveHint:['Cleared stages are recorded here.','過關後，沿途故事會記在這裡。'], noEntries:['Your first entry waits at South Gate.','第一頁將從南門啟筆。'],
-    after:['After the flight','飛行之後'], onward:['Departure','接續旅程'], lastFrame:['At the end of this route','此程末景'], bridge:['Beyond the crossing','轉入下段'], nextStage:['Fly on','繼續飛行'], stageClear:['Route cleared','此程已通'], stageFailed:['Flight ended','飛行中止'], ending:['The first ferry','頭班渡船'], shore:['Return to the landing','回到渡口'], endQuote:['Count us too.','咱倆也算。'], end1:['The seven passengers return to the eastern landing. Tao Xiaoshi brushes a thumb over the same two dents he bit into a fare when he was eight.','當年的七位乘客回到東渡。陶小石摸著舊渡籤，認出八歲那年親口咬下的兩道牙印。'], end2:['A-Ling stows her sword under a seat. Xiaoman takes the pole. Seven passengers, one ferry keeper and one new hand with the ledger. A-Ling writes nine, then looks up and counts again.','阿翎將劍收在座下，小滿執篙。七位乘客，加上渡娘和剛接簿的船工。阿翎落筆寫下「九」，抬起頭，又數了一遍。'],
+    after:['After the flight','飛行之後'], onward:['Departure','接續旅程'], lastFrame:['At the end of this route','此程末景'], bridge:['Beyond the crossing','轉入下段'], nextStage:['Fly on','繼續飛行'], stageClear:['Route cleared','此程已通'], stageFailed:['Flight ended','飛行中止'], ending:['The first ferry','頭班渡船'], shore:['Return to the landing','回到渡口'], endQuote:['Count us too.','也算上我們。'], end1:['The seven passengers return to the eastern landing. Tao Xiaoshi brushes a thumb over the same two dents he bit into a fare when he was eight.','當年的七位乘客回到東渡。陶小石摸著舊渡籤，認出八歲那年親口咬下的兩道牙印。'], end2:['A-Ling stows her sword under a seat. Xiaoman takes the pole. Seven passengers, one ferry keeper and one new hand with the ledger. A-Ling writes nine, then looks up and counts again.','阿翎將劍收在座下，小滿執篙。七位乘客，加上渡娘和剛接簿的船工。阿翎落筆寫下「九」，抬起頭，又數了一遍。'],
     seven:['Seven?','七位？'], finish:['Close the ledger','合上渡簿'], discipline:['Cultivation','修習'], score:['Score','本次得分'], best:['Best','最高分'], marks:['Sortie marks','飛行印記'], markClear:['Finish','通關'], markForm:['Formation mastery','編隊全清'], markNoHit:['No hit','無傷'], resultRead:['Read the outcome','查看後續'], retry:['Retry','重試'], done:['Done','完成'], exitFlight:['Return to route','返回行程'], clearedCount:['stages cleared','關已通過'], journalShort:['Read cleared chapters','重溫已過篇章'], fieldShort:['People, spirits and equipment','人物、妖靈與裝具'], routeHint:['Eight regions, from the palace roofs to the first ferry.','八段行程，從宮驛屋脊一路回到頭班渡船。'], collectionHint:['Read the shapes and signs you will meet in flight.','辨認沿途人物、守靈與裝具的形跡。'], props:['Objects','器物'], folks:['Characters','人物'], enemies:['Spirits','妖靈'], bosses:['Guardians','首領'], gear:['Equipment','裝具'], all:['All','全部'], weapon:['Weapons','武器'], modifier:['Modifiers','配件'], companion:['Companions','隨行'], relic:['Relics','護物'], appears:['First appears','首次出現'], folklore:['Folklore','民間傳說'], tell:['Attack tell','出招預兆'], counter:['Counter','應對'], benefit:['Effect','效果'], tradeoff:['Handling','取捨'], statusReady:['Available','可用'],
     options:['Display and sound','顯示與音效'], sound:['Sound','聲音'], haptics:['Haptics','觸覺回饋'], hapticsHint:['Feel a brief tap when equipping an item, breaking a seal or taking a hit.','取得裝具、破解封印或中擊時，以輕震提示。'], music:['Music and sound effects','配樂與音效'], terrain:['Scrolling scenery','場景捲動'], terrainHint:['Move the terrain beneath your sword during flight. Turn off for a stationary view.','御劍時，沿途景物會在腳下移動。關閉後，地景將保持靜止。'], motion:['Reduce effects motion','減少特效動態'], motionHint:['Soften camera sway, character motion and effects.','減少鏡頭晃動、角色擺動與動態特效。'], flash:['Reduce flashes','減少閃光'], flashHint:['Soften bright combat flashes.','減弱戰鬥中的明亮閃光。'], assist:['Flight assist','飛行輔助'], assistHint:['Use the gentler flight setting.','使用較溫和的飛行輔助設定。'], on:['On','開'], off:['Off','關'], record:['Progress','進度'], saved:['This device saves your cleared stages and best scores.','過關紀錄和最高分會保存在這台裝置上。'], sessionOnly:['This browser could not write to local storage. Progress is available for this session.','瀏覽器無法寫入本機儲存。此次開啟期間仍會保留進度。'], continueStage:['Continue at','繼續自'], cancel:['Cancel','取消'], waiting:['Loading…','載入中…'], failLoad:['The game could not load its local files.','無法載入遊戲的本機檔案。'], reload:['Reload','重新載入'], flightError:['The flight could not start. Retry this stage or return to the route.','這一關未能啟動。請重試，或返回行程圖。'], credit:['FoxForge Studio','FoxForge Studio'], routeLocked:['This route is still closed.','這段路尚未開放。'], clearFirst:['First clear','請先通過'], locked:['Locked','未開放'], nav:['Navigation','導覽'], languageButton:['Switch to Traditional Chinese','切換至英文'], toGuide:['Field guide','圖鑑'], learned:['Practice learned','修習有成'], wrap:['Campaign complete','全程通關'], prior:['Earlier flight','往日飛行'], pauseReading:['Pause opening','暫停序章'], resumeReading:['Resume opening','繼續序章'], navigation:['Journey','旅程']
   };
@@ -99,55 +99,6 @@
     ['Seven tickets sit beneath seven seams. The last slit opens above the bitten one. Only A-Ling can give up the place reserved for her.', '七枚渡籤墊在七道縫下。最後一道縫正對著有牙印的那枚。那個為阿翎留的位置，只有她自己能放手。'],
     ['A-Ling lets her place in heaven burn. Seven pieces of jade fall into seven waiting hands. At dawn she has a boat to catch.', '阿翎任那張象徵飛昇的名條燒成灰。七片玉落進七雙等著的手。天就要亮了，她還要趕一班渡船。']
   ];
-  const orders = [
-    ["Catch the ferry ticket over the South Gate roofs.", "在南門屋脊上接住墜落的渡籤。"],
-    ["Break the xiezhi clerk’s collar seal and follow the dispatch.", "打開獬豸書吏的頸印，追上那份公文。"],
-    ["Break the kiln tools and free the seven names before they harden.", "擊破窯具，趕在泥片燒硬前搶回七個名字。"],
-    ["Duck under the cord and catch the page that says where the bell went.", "鑽過繩下，接住寫著鐘舌去向的單子。"],
-    ["Follow the sagging rope to free the post holding up the shelter.", "趁繩索鬆垂時沿繩飛，解開撐著避難所的木樁。"],
-    ["Break both clamps, fly to the post, then cut the knot to free the guardian.", "打開兩道鐵扣，飛到木樁交接，再斬斷繩結，讓守靈鬆手。"],
-    ["Fly beneath the hull to match the seven tickets to the cuts in the wood.", "飛到船舷下，將七枚渡籤與木頭上的刻痕逐一比對。"],
-    ["Follow the third ripple to the mooring stone. Break the seal beside it.", "循第三道水紋找到繫纜石，擊破旁邊的封印。"],
-    ["Cut the alarm clamp when one wire wing relaxes. The other can still strike.", "趁一側鋼絲翅鬆開時打掉警鈴鐵扣，小心另一翼仍會揮落。"],
-    ["Pass under both pans and watch how one crossing earns two debts.", "從兩個秤盤下依次飛過，看看一次渡河怎會留下兩筆欠帳。"],
-    ["Follow the paired bills beyond the last rope loop to find who owes the toll.", "穿過最後一圈纜繩，循著成對的帳單找出欠債的是誰。"],
-    ["Wait for the scales to tip, then break the yoke on the turtle’s back.", "等秤盤傾斜，趁隙擊碎龜背上的重軛。"],
-    ["Follow the ringing buoys along the salt steps and find the one out of time.", "沿著鹽灘石階聽浮標鳴響，找出錯拍的那一盞。"],
-    ["Fly through the gap on Ren’s silent beat. Watch the ripple lead you to the tower.", "趁蓮空下的那拍穿過缺口，跟著水紋找到舊鼓樓。"],
-    ["Aim at the torn drum rim during the rest. Keep clear of the second drum.", "鼓點一停，瞄準裂開的鼓框；另一面鼓仍在震響。"],
-    ["Break the clamp on the folded sail to read the writing underneath.", "擊破壓著摺邊的扣環，讓船帆展開，讀出背面的字。"],
-    ["Stay beside the bell through one full breath while the western ropes hold.", "守在鐘座旁整整一息，留意西岸的繫纜能否撐住。"],
-    ["Fly along the harbor lights and break the seam where the black tide thins.", "沿著港燈飛，在黑潮最薄處擊破水牆的縫。"],
-    ["Stay in the warm wake and trace the rescue sling across the bridge.", "沿著暖流貼橋飛，追尋救生索的去向。"],
-    ["Follow the red sling across the bridge and dodge the snowbell child’s second shot.", "沿橋追著紅吊帶，避開雪鈴童的第二發。"],
-    ["Wait for the bridge web to slacken, then cut the knot beneath the red spool.", "等橋網鬆開，再斬斷紅線軸下方的承重結。"],
-    ["Follow the old sleeve into the flue as warm air blows out.", "暖氣一吐，跟著那截舊衣袖飛進風道。"],
-    ["Slip beneath the falling ash and follow the thread through the frost.", "從灰雨下方穿過，沿著霜層裡露出的線頭飛。"],
-    ["Cut the ember-lit sleeve seam to uncover one print before the curtain falls.", "趕在雪幕落下前，劃開餘燼照亮的袖縫，取出那枚腳印。"],
-    ["Track the solid heel print and break the seal above the thawing ice.", "盯住真腳印，擊破融冰上方的封印。"],
-    ["Follow the ink on the shoe receipt to the press that copied the witness statement.", "循領鞋單上的墨跡，找到複製證詞的印台。"],
-    ["Break the seal copying witness statements. Keep the shelter’s meal stamps running.", "打掉複製證詞的假印，留下印飯票的那一方。"],
-    ["Read the three dates in order to find who ate from the seven bowls.", "按先後穿過三張記有日期的布帳，找出那七碗飯是誰吃的。"],
-    ["Break the jammed seal so the landing can hear the speaking tube.", "擊破卡住筒口的封印，讓渡口的人也能聽見說話聲。"],
-    ["Strike the brass spool before the painted mouth can speak for A-Ling.", "在畫上的嘴替阿翎開口前，擊中底下的黃銅線軸。"],
-    ["Carry A-Ling’s statement above the flooded stair and past the eaves lion cub.", "帶著阿翎的供詞，越過水淹的石階，從簷頭小獅身旁穿過。"],
-    ["Follow the three roof joints to find where each salvaged beam belongs.", "沿著三處榫接飛，查出每根拆下的屋樑原屬哪家。"],
-    ["When the rafters part, break the brace bearing the wrong address.", "待椽木張開，擊破那根寫錯門牌的支架。"],
-    ["Follow the spare rider’s lane to read the name inside the folded register.", "循候補劍使的航道飛，讀出名冊摺頁裡藏著的名字。"],
-    ["Follow the kite’s tail sideways through the slowest gap beneath the ridge.", "順著風箏尾巴橫切，穿過山脊下風勢最弱的空隙。"],
-    ["Aim beneath the sweeping fan and open the low road without lifting the roofs.", "瞄準大扇下的風縫，打開山腳小路，護住京城的瓦頂。"],
-    ["Ride the blue line past the two-flag sandal runner to the low gauge.", "循藍線越過手持雙旗的化草履，飛到低處的水尺。"],
-    ["Follow the true waterline past the basket sparrow’s two firing lines.", "循著真正的水線，避開背簍雀的兩道瞄準線。"],
-    ["Open the gauge on the unbroken trail as the reflected face slides past.", "趁鏡裡的臉掠過，循那道連續的水痕打開水尺。"],
-    ["Open the seals ahead of each crew as the seven gate handles change hands.", "沿七處閘站接力飛行，搶在交班前打開前方封印。"],
-    ["Hold the upper lane through a whole tide and keep the second step dry.", "守在上方航道走完一輪潮汐，別讓水漫上第二級石階。"],
-    ["Open the returning fork and follow the streams to the guardian’s common throat.", "打開回流的岔口，循水路逼近七首共用的咽喉。"],
-    ["Clear the seals so each keeper can sign the winter watch sheet.", "掃開各站的封印，護送守閘人簽好冬季班表。"],
-    ["Carry the watch bell past each station until the last crew answers.", "帶著交班鈴逐站飛過，等最後一班守閘人應聲。"],
-    ["Bank beside Ji Heng’s blade and strike the seal on his practice sword.", "從季衡劍側切入，擊中練習劍的封印。"],
-    ["Follow the sleeve still writing and open a path to the Crown.", "追上那隻仍在寫字的空袖，打開通往玉冠的路。"],
-    ["Clear the six hanging seals so Wen Du can lift the Crown’s backing plate.", "依次清掉六枚懸印，掩護溫渡掀開玉冠底板。"],
-    ["Break the writing sleeve’s seal. Fly through its petals into the open seam, or keep striking the core.", "擊破執筆袖上的封印，穿過花瓣飛入裂縫，或持續攻擊核心。"]
-  ];
+  const orders = (window.SKIES_DATA?.stages||[]).map(stage=>[stage.flight_objective.en,stage.flight_objective.zh_hant]);
   window.SkiesLocales = {words,cast,roles,props,crossings,orders};
 }());

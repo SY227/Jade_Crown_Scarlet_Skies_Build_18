@@ -1,15 +1,20 @@
 """Walk the two localized campaigns in the shipping WebKit view. Accelerate only simulation time."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent/"support"))
 from webkit_driver import Game
 
-web = Path(sys.argv[1]).resolve()
-locale = sys.argv[2]
-out = Path(sys.argv[3])
-game = Game(web,locale,False,True,{'version':1,'locale':locale,'sound':False,'assist':False,'reducedMotion':True},store_owned=False)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('web', type=Path)
+parser.add_argument('locale', choices=['en', 'zh-Hant'])
+parser.add_argument('out', type=Path)
+parser.add_argument('--assist', action='store_true', help='Play with the standard flight assist setting enabled.')
+args = parser.parse_args()
+web, locale, out = args.web.resolve(), args.locale, args.out
+game = Game(web,locale,False,True,{'version':1,'locale':locale,'sound':False,'assist':args.assist,'reducedMotion':True},store_owned=False)
 pilot = (Path(__file__).resolve().parent/'support/flight_policy.js').read_text()
 def click(action):
     if not game.js("(()=>{const e=document.querySelector('[data-action="+action+"]');if(!e||e.disabled)return false;e.click();return true})()"):
@@ -32,7 +37,7 @@ def web_digest():
         digest.update(hashlib.sha256(f.read_bytes()).digest())
         count+=1
     return {"files":count,"digest":digest.hexdigest()}
-report={'locale':locale,'initialSHA256':hashes(),'initialWeb':web_digest(),'stageReports':[], 'scope':'Shipping gameplay in WebKitGTK. Menus and saves use the shipping Swift JS bootstrap with an offline host. No paid entitlement. Normal-speed touches are checked in separate receipts. Accelerated steering at the public fixed simulation ticks, no forced wins. Real device timings require iOS.'}
+report={'locale':locale,'assist':args.assist,'initialSHA256':hashes(),'initialWeb':web_digest(),'stageReports':[], 'scope':'Shipping gameplay in WebKitGTK. Menus and saves use the shipping Swift JS bootstrap with an offline host. No paid entitlement. Normal-speed touches are checked in separate receipts. Accelerated steering at the public fixed simulation ticks, no forced wins. Real device timings require iOS.'}
 transport=[]
 errors=[]
 def snapshotMessages():
@@ -43,6 +48,8 @@ def persist():
 screen('home')
 inject_pilot()
 click('continue')
+screen('intro')
+click('skip-opening')
 screen('flight')
 for n in range(1,49):
     attempts=[]
@@ -75,8 +82,10 @@ for n in range(1,49):
             s=engine.step(1/60,{x:from.x+(to.x-from.x)*k,y:from.y+(to.y-from.y)*k});
           }
           return {outcome:s.mode,stage:s.stageId,seconds:+s.t.toFixed(2),opening,closing:{...s.slots},seed:s.seed,
+            assist:engine.assist,immortal:engine.immortal,
             route:s.routeResults.map(r=>({id:r.id,success:r.success,reward:r.reward})),ending:s.objective?.resolution||null};
         })()'''.replace('POLICY',json.dumps(policy)).replace('BREAKCORE','true' if locale=='zh-Hant' else 'false'))
+        assert result['assist'] is args.assist and not result['immortal'], (n,result)
         attempts.append(result)
         screen('result')
         if result['outcome']=='clear':break
@@ -95,25 +104,42 @@ for n in range(1,49):
         click('continue');screen('brief');click('start-stage')
     else:
         click('next-stage')
-        if n==6:
-            screen('flight')
-            game.wait("SkiesFlight.active?.stageId==='S07'")
-            report['stage6To7DirectFreeFlight']=True
+        if n<48:
+            screen('brief')
+            assert game.js('!!document.querySelector(".spoken-line p")'), n
+            if (n+1)%6==1 or (n+1)%3==0:
+                assert game.js('document.querySelector(".folio-voice").textContent')==game.js(
+                    'SKIES_DATA.stages['+str(n)+'].opening['+json.dumps('en' if locale=='en' else 'zh_hant')+']')
+                click('advance')
+            click('start-stage')
+            if n==6:
+                screen('flight')
+                game.wait("SkiesFlight.active?.stageId==='S07'")
+                report['stage6To7StoryThenFlight']=True
     if n%6==0:print(locale,n,'cleared',flush=True)
 screen('ending')
 report['finale']=game.js('document.querySelector(".ending-keepsake b")?.textContent')
 assert report['finale']==('A place left empty' if locale=='en' else '最後一道令'), report['finale']
-click('advance');click('home');screen('home')
+passengers=[]
+for card in range(2,7):
+    click('advance');screen('ending')
+    passengers.extend(game.js('[...document.querySelectorAll(".passenger-roll b")].map(n=>n.textContent)'))
+assert passengers==(['Gao Chun','He Suyun','Qiu Shun','Lin Que','Shen Guan','Lu Yin','Tao Xiaoshi'] if locale=='en' else ['高春','何素雲','邱順','林雀','沈觀','陸茵','陶小石']), passengers
+assert game.js('document.querySelector(".spoken-line p").textContent')==('Count us too.' if locale=='en' else '也算上我們。')
+click('advance')
+assert game.js('!!document.querySelector(".ending-rumor") && document.querySelector(".credits-roll").textContent.includes("FoxForge Studio")')
+report['epiloguePassengers']=passengers
+click('home');screen('home')
 snapshotMessages();game.seed=game.js('window.__hostSaves');game.load()
 st=save()
-click('gallery');screen('gallery')
+click('archive');click('gallery');screen('gallery')
 endingKeys=list(st['journey']['endingsAt'])
 assert len(endingKeys)==1, endingKeys
 key=endingKeys[0]
 assert game.js('(()=>{const b=[...document.querySelectorAll("[data-action=open-art]")].find(x=>x.dataset.key==='+json.dumps(key)+');if(!b)return false;b.click();return true})()')
 report['earnedGalleryArt']=game.js('document.querySelector(".gallery-original").getAttribute("src")')
 click('watch-ending');screen('ending');assert game.js('document.querySelector(".ending-keepsake b").textContent')==report['finale']
-click('advance');click('return-ending');screen('gallery');click('home');click('continue');screen('ending')
+click('skip-epilogue');click('return-ending');screen('gallery');click('home');click('continue');screen('ending')
 snapshotMessages()
 assert game.js('document.querySelector(".ending-keepsake b")?.textContent')==report['finale']
 report.update({'cleared':len(st['runClears']),'gearOwned':len(st['armory']['owned']),'endingKeptAfterRelaunch':True,
