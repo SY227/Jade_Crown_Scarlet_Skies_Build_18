@@ -1,0 +1,208 @@
+{
+  "baselineCommit": "ee004604d44c4cf31e347d10bb02bbd1b58f9f5e",
+  "method": "Each rewritten WebP retains the original VP8 color stream, canvas and every non-alpha RIFF chunk. Only the lossless ALPH bitstream was re-encoded. Both full-resolution RGBA decodes and all 42 registered poses resized to their in-flight logical dimensions were compared byte for byte.",
+  "scope": "Guardian atlas asset bytes; App Store Connect measures the signed, thinned download.",
+  "guardianAtlases": 48,
+  "repackedAtlases": 29,
+  "identicalPosesVerified": 1218,
+  "maxChannelDelta": 0,
+  "originalAtlasBytes": 89056896,
+  "releaseAtlasBytes": 83451532,
+  "savedBytes": 5605364,
+  "atlases": [
+    {
+      "guardian": "B01",
+      "originalBytes": 1920564,
+      "releaseBytes": 1730172,
+      "rgbaSHA256": "47b399ed41ac15f4eb9b10e502c361b121591ee573424b95ad2b50a0e37bdc7c"
+    },
+    {
+      "guardian": "B02",
+      "originalBytes": 2438736,
+      "releaseBytes": 2198806,
+      "rgbaSHA256": "6e393195faad7dadd8c2e3c23a8089fbc4171363eaa32fe07c2d0c6905826a08"
+    },
+    {
+      "guardian": "B03",
+      "originalBytes": 2211440,
+      "releaseBytes": 2030554,
+      "rgbaSHA256": "a500e013a1eb9fb83c48866b806adccbb497a6fc16f0e5cb1442572458793891"
+    },
+    {
+      "guardian": "B04",
+      "originalBytes": 2299052,
+      "releaseBytes": 2039144,
+      "rgbaSHA256": "bfe41245c6353a608748bab0d6d5b2b84ffbf045d31f52624128f643f43113ca"
+    },
+    {
+      "guardian": "B05",
+      "originalBytes": 2341670,
+      "releaseBytes": 2186888,
+      "rgbaSHA256": "5f840111ebdf32c5dbff587c3707df5f6963b284b804ca658964fc749e6f90cb"
+    },
+    {
+      "guardian": "B06",
+      "originalBytes": 2173796,
+      "releaseBytes": 1966962,
+      "rgbaSHA256": "c55466bc6bb2df8d9cff37bd46f5a8e36c9a5f1fef2af216bb6d770405e11edb"
+    },
+    {
+      "guardian": "B08",
+      "originalBytes": 2292694,
+      "releaseBytes": 2089738,
+      "rgbaSHA256": "78c450676818fe0f0c1e97fa9810b159c94a7e68727728a0bb8b6906771ecbca"
+    },
+    {
+      "guardian": "B09",
+      "originalBytes": 1729686,
+      "releaseBytes": 1510978,
+      "rgbaSHA256": "06e0bdae43b4d204eb0618a532d9e9deb0cd3937e66fb58343e5c250d16acf6f"
+    },
+    {
+      "guardian": "B10",
+      "originalBytes": 1972992,
+      "releaseBytes": 1723566,
+      "rgbaSHA256": "46a67d10ce9e4b46dc40256ba1be868414b44a7e79e472f16b6e42d007b77e05"
+    },
+    {
+      "guardian": "B11",
+      "originalBytes": 2092900,
+      "releaseBytes": 1903862,
+      "rgbaSHA256": "a2f451edc97f3505f72aea649e943e93a597418da9a474b6e922c61d1e5a9a1a"
+    },
+    {
+      "guardian": "B13",
+      "originalBytes": 2305960,
+      "releaseBytes": 2069788,
+      "rgbaSHA256": "b7428efbf234238a23f1d8c0dcee5c961ca328b8a894a51ba80c4b0c5930300c"
+    },
+    {
+      "guardian": "B15",
+      "originalBytes": 2154830,
+      "releaseBytes": 1993476,
+      "rgbaSHA256": "fa31d301db77541db5cc282c2bbaa1df1bdff9d3c5e3e1e81724a04749144748"
+    },
+    {
+      "guardian": "B16",
+      "originalBytes": 2102390,
+      "releaseBytes": 1931474,
+      "rgbaSHA256": "1aec663d2fc3048b997b877365454538c2fd1180c507207953c59723cb53622a"
+    },
+    {
+      "guardian": "B18",
+      "originalBytes": 1736772,
+      "releaseBytes": 1571662,
+      "rgbaSHA256": "cb3f9e7c768d077ca7f14541c4558942fee250f2f42f5e4024ce5f89e18cfa11"
+    },
+    {
+      "guardian": "B19",
+      "originalBytes": 1796572,
+      "releaseBytes": 1624228,
+      "rgbaSHA256": "8bc9c38fcfea622543413d8a7c9e04d91df6407ee01e177f1dedaac921db6a58"
+    },
+    {
+      "guardian": "B20",
+      "originalBytes": 1748064,
+      "releaseBytes": 1525218,
+      "rgbaSHA256": "0833fcda3d09a7785ebe7e3d228c017c80a9e10fb17595ca645dbf1b006cca6d"
+    },
+    {
+      "guardian": "B22",
+      "originalBytes": 1742504,
+      "releaseBytes": 1517062,
+      "rgbaSHA256": "f4e900285af8b4d94f5a2580e7bef812906fd535a52b3a39d94eac980a28b31a"
+    },
+    {
+      "guardian": "B23",
+      "originalBytes": 2025366,
+      "releaseBytes": 1872996,
+      "rgbaSHA256": "5bea01300a9bea5e5e019e5d87a7a6c8a71e174958f0bdddee4d3b834ba8d672"
+    },
+    {
+      "guardian": "B24",
+      "originalBytes": 1873430,
+      "releaseBytes": 1695262,
+      "rgbaSHA256": "f2abad2cd24ba82c4dd7ca79cec1cf1691e97ec10b647a3475034fbec106e6b5"
+    },
+    {
+      "guardian": "B26",
+      "originalBytes": 1701152,
+      "releaseBytes": 1528852,
+      "rgbaSHA256": "0988bdce443341b393de3385b5a82b4a170170c44bc3982a08c229881adf4616"
+    },
+    {
+      "guardian": "B29",
+      "originalBytes": 1997974,
+      "releaseBytes": 1780990,
+      "rgbaSHA256": "4f9686ffddc131d777cf9fbaf7b3b54afc7ec0d23399dd86bcfc6bc6749f13bd"
+    },
+    {
+      "guardian": "B30",
+      "originalBytes": 1691382,
+      "releaseBytes": 1520586,
+      "rgbaSHA256": "e3802fee5a542b3edb12279fe4bd85f78de358919047a84fd438eeb2808c03b7"
+    },
+    {
+      "guardian": "B31",
+      "originalBytes": 1581872,
+      "releaseBytes": 1373372,
+      "rgbaSHA256": "2ec08f552eba84746f02da0283badd0f116126eb020c4877c23a23389587df44"
+    },
+    {
+      "guardian": "B33",
+      "originalBytes": 1730500,
+      "releaseBytes": 1562722,
+      "rgbaSHA256": "f3d3d8a03db6b3018cc032f809bac397323c36510c264f4211b62c23d3711ae6"
+    },
+    {
+      "guardian": "B34",
+      "originalBytes": 1821114,
+      "releaseBytes": 1599112,
+      "rgbaSHA256": "40e410d3291598a2e3ad1103f6a214ca73a55a0092eaea91073549f0d06bae0d"
+    },
+    {
+      "guardian": "B35",
+      "originalBytes": 2205966,
+      "releaseBytes": 2047046,
+      "rgbaSHA256": "85dccebbbf01bd2b4b2a4ed46452607c30684b5ed6a14e2e7f7c7ffd536b6ddf"
+    },
+    {
+      "guardian": "B36",
+      "originalBytes": 2047162,
+      "releaseBytes": 1875240,
+      "rgbaSHA256": "79c877a871fbe24ef934596ea4921032c9d371dc63bb9501b2bc097020b0b614"
+    },
+    {
+      "guardian": "B39",
+      "originalBytes": 1856110,
+      "releaseBytes": 1684354,
+      "rgbaSHA256": "7e580b90f406dbc75e75a6a821159fa8db13723aa366d1aa4191dd145d25d0c3"
+    },
+    {
+      "guardian": "B40",
+      "originalBytes": 1932624,
+      "releaseBytes": 1765800,
+      "rgbaSHA256": "6b37e752ec2062404637ab92199c97825505c03e6503158284a3c052b03dc7e1"
+    }
+  ],
+  "losslessAlphaEncoding": {
+    "encoder": "libwebp 1.6.0",
+    "method": 6,
+    "quality": 100,
+    "filter": "none",
+    "stream": "Opaque lossless RGB with the original alpha in the green channel, stored as the compressed ALPH payload."
+  },
+  "webkitDecode": {
+    "groups": [
+      "presentation",
+      "scenery",
+      "spirits",
+      "guardians-first",
+      "guardians-last"
+    ],
+    "requests": 625,
+    "missing": [],
+    "external": [],
+    "jsFaults": []
+  }
+}

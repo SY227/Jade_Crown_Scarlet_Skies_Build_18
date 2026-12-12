@@ -1,18 +1,22 @@
 # Jade Crown: Scarlet Skies · 火鳳：突破天際
 
-Version 1.0, Build 21. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
+Version 1.0, Build 22. This is an offline, bilingual iOS sword-flight shooter. A-Ling hears seven knocks from a ferry her own seal declared empty. Across eight regions and 48 stages, she recovers the evidence, confronts the guardians who enforce the order, and helps the passengers get home.
 
 ## Open the project
 
-Extract the Build 21 source ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
+Extract the Build 22 source ZIP and open `Project/JadeCrownScarletSkies.xcodeproj` in Xcode. Select the JadeCrownScarletSkies scheme and an iPhone simulator or your connected iPhone. The game loads its resources from the included Web directory.
 
 From the extracted folder, this command runs the project checks, builds Debug and Release, runs XCTest and the UI tests, and creates a signed iPhone archive using the account configured in Xcode.
 
 ```bash
-bash ./Run_Scarlet_Skies_Build_21_QA.sh --archive
+bash ./Run_Scarlet_Skies_Build_22_QA.sh --archive
 ```
 
 The runner prints the location of its logs, result bundle and archive. Apple upload and review submission are separate steps in Xcode and App Store Connect.
+
+## Build 22 release polish
+
+Normal campaign flights introduce staggered fire through Regions 4 and 5 and give the player more time to read the first volleys in Region 6. After two consecutive Region 6 defeats, the result screen offers a Normal retry or Flight Assist. The Armory preview continues animating when a player switches weapons during a display refresh. Every flight objective now uses the same localised order in its HUD and fallback data.
 
 ## Build 21 story and presentation
 

@@ -11,7 +11,9 @@ for(const [i,s] of SKIES_DATA.stages.entries()){
   assert.equal(route.id,s.stage_id);
   assert.deepEqual(SkiesLocales.orders[i],[s.flight_objective.en,s.flight_objective.zh_hant]);
   assert.deepEqual(s.flight_objective,{en:route.flightObjective.en,zh_hant:route.flightObjective.zhHant});
-  assert.doesNotMatch(s.flight_objective.en,/\bindependent\b|\bemitter\b|scripted resolution/i);
+  assert.deepEqual(route.objectiveSpec.flightObjective,s.flight_objective,route.id+' stores a stale flight order');
+  assert.doesNotMatch(s.flight_objective.en,/\bindependent(?:ly)?\b|\bemitter\b|scripted resolution|held clear scene|separate owners/i);
+  assert.doesNotMatch(s.flight_objective.zh_hant,/腳本收束|過關演出|無須額外手勢/);
 }
 for(const beat of ['arrival','seal','defeat']){
   const lines=SKIES_DATA.stages.map(s=>SkiesFlightStory.line(s.stage_id,beat));

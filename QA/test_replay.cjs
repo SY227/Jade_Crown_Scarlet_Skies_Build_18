@@ -18,6 +18,20 @@ assert(d.dailyRoutes({S48:{clear:true}},day).every(x=>x===1||x===48));
 const run=d.daily(day,1);
 assert.equal(run.seed,d.daily(day,1).seed);
 assert.notEqual(run.seed,d.daily('2026-12-12',1).seed);
+// Daily scores survive an update. Replay the first and last old R6 routes
+// with the same day, aim, gear and player input that set the Build 21 scores.
+for(const [stage,expected] of [[31,4714],[36,6518]]){
+  const spec=d.daily(day,stage);
+  const g=SkiesEngine.create({stageId:d.stageKey(stage),seed:spec.seed,dailySortie:true});
+  let s=g.snapshot(),from=s.hero,to=s.hero;
+  for(let frame=0;s.mode==='playing'&&frame<440*60;frame++){
+    if(frame%6===0){from={...s.hero};to=pilot.choose(s,'expert');}
+    const t=(frame%6+1)/6;
+    s=g.step(1/60,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t});
+  }
+  assert.equal(s.mode,'clear');
+  assert.equal(s.score,expected,'S'+stage+' daily record changed');
+}
 const w=d.finish(null,run,{cleared:true,score:500,marks:{formations:true}});
 const w2=d.finish(null,run,{cleared:true,score:700,marks:{noHit:true}});
 assert.deepEqual(d.merge(w,w2),d.merge(w2,w));

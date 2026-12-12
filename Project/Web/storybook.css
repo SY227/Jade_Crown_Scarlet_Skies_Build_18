@@ -210,6 +210,11 @@ html.reduce-motion .launch-handoff{transition:none}
 
 .assist-retry {display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #bf996346;margin-top:8px;}
 .assist-retry button {min-height:44px;}
+.assist-offer {width:100%;border-inline-start:3px solid #bf9963;padding:4px 12px;}
+.assist-offer h2 {font-size:1.1rem;margin:0;}
+.assist-offer p {color:var(--folio-muted);font:.88rem/1.4 var(--sans);margin:5px 0 9px;}
+.assist-offer button {min-height:44px;}
+
 .assist-retry small {color:var(--folio-muted);font:.82rem/1.4 var(--sans);}
 
 /* Names from the ferry ledger, then the crew's credits on the water. */

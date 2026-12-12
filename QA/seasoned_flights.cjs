@@ -80,14 +80,19 @@ const weaponSummary = [12,24,36,48].map(stage => {
 });
 const report = {seed, policy, scope:'Standard difficulty. One independent run per stage. The pilot steers from current visible actors, markers and projectile geometry at 10 Hz and the engine steps at 60 Hz. Health, enemies and time use ordinary play rules; a run still playing at 440 seconds is reported as timeLimit. Projectile counts are distinct hostile shots observed at a frame boundary, including those outside the screen. Per-region rates are weighted by elapsed simulated seconds, including warning and rest windows. Nonprojectile hazards are excluded. Guardian phase begins at the boss event. The weapon comparisons launch actual isolated regional finales; the approach is excluded and no gear is forced after launch. These measurements describe this pilot rather than physical-device performance or human difficulty.', regions, weaponSummary, routes, duels, lateDuels};
 if (process.argv.includes('--verify')) {
-  const late = regions.slice(5);
-  for (const r of late) {
-    assert.ok(r.route.shotsPerSecond >= 4 && r.route.shotsPerSecond <= 8,
+  const [r4,r5,r6,r7,r8] = regions.slice(3);
+  assert.ok(r4.guardian.shotsPerSecond < r5.guardian.shotsPerSecond &&
+    r5.guardian.shotsPerSecond < r6.guardian.shotsPerSecond &&
+    r6.guardian.shotsPerSecond <= 2.2*r5.guardian.shotsPerSecond, 'R4–R6 guardian pressure should rise gradually');
+  for (const r of [r6,r7,r8]) {
+    const routeMin = r===r6 ? 3 : 4;
+    const guardianMin = r===r6 ? 8 : 10;
+    assert.ok(r.route.shotsPerSecond >= routeMin && r.route.shotsPerSecond <= 8,
       'R'+r.region+' route target: '+r.route.shotsPerSecond);
-    assert.ok(r.guardian.shotsPerSecond >= 10 && r.guardian.shotsPerSecond <= 15,
+    assert.ok(r.guardian.shotsPerSecond >= guardianMin && r.guardian.shotsPerSecond <= 15,
       'R'+r.region+' guardian target: '+r.guardian.shotsPerSecond);
   }
-  assert.ok(late[2].route.shotsPerSecond > late[1].route.shotsPerSecond);
+  assert.ok(r8.route.shotsPerSecond > r7.route.shotsPerSecond);
   assert.ok(routes.every(r => r.outcome !== 'timeLimit'));
   assert.ok(lateDuels.length === 6 && lateDuels.every(r => r.outcome === 'clear'));
   assert.ok(routes.some(r => r.events.routeShortcut) && routes.some(r => r.events.graze));

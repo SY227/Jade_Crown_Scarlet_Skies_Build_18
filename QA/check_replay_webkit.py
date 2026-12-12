@@ -35,7 +35,8 @@ def run(action):
     # Begin the deterministic replay on tick zero. Asset decode and the actual
     # UI click can otherwise advance a variable number of unattended frames.
     e=game.js("""(()=>{const g=SkiesFlight.active.game;g.retry();let s=g.snapshot(),from=s.hero,to=s.hero;
-    const start={stage:s.stageId,seed:s.seed,assist:s.assist,immortal:s.immortal,hull:s.hp,weapon:s.slots.weapon};
+    const start={stage:s.stageId,seed:s.seed,assist:s.assist,immortal:s.immortal,hull:s.hp,weapon:s.slots.weapon,
+      dailySortie:g.opts.dailySortie===true,campaignTempo:!!g.campaignTempo};
     for(let i=0;i<25000&&s.mode==='playing';i++){
       if(i%6===0){from={...s.hero};to=SkiesReviewPilot.choose(s,'expert');}
       const a=(i%6+1)/6;s=g.step(1/60,{x:from.x+(to.x-from.x)*a,y:from.y+(to.y-from.y)*a});
@@ -83,6 +84,15 @@ game.seed['skies.progress.v1']=json.dumps(embedded,sort_keys=True)
 game.load()
 menu()
 before=snapshot()
+# Full progress offers one route in every region each day. Launch the actual
+# R6 daily from its menu to cover the renderer-to-engine handoff and retry.
+selected=game.js("""(()=>{const field=document.getElementById('dispatch-route');
+    const option=[...field.options].find(o=>+o.value>=31 && +o.value<=36);
+    field.value=option.value;field.dispatchEvent(new Event('change',{bubbles:true}));return +option.value;})()""")
+r6_daily=run('dispatch-launch')
+assert r6_daily['stage']==f'S{selected:02}' and r6_daily['dailySortie'] and not r6_daily['campaignTempo']
+assert run('dispatch-retry')==r6_daily and before==snapshot()
+control('challenges')
 legs=[]
 for leg in range(8):
     outcome=run('circuit-launch' if leg==0 else 'circuit-next')
@@ -125,5 +135,5 @@ assert (fixed['hull'],fixed['immortal'])==(3,False),fixed
 assert before==snapshot()
 errors.extend(game.js('window.__jsFaults'))
 assert not errors and not game.missing,(errors,game.missing)
-out.write_text(json.dumps({'passed':True,'locale':locale,'host':'WebKitGTK; shipping JS bootstrap with a substituted Swift message receiver; fixed-tick automated steering.','daily':daily,'sameSeedOnRetry':True,'abandonReturnsToChallengesWithoutAward':True,'campaignSaveByteIdentical':True,'circuitLegs':legs,'immortalRegionalRush':rush,'bestSurvivedRelaunch':record,'missingAssets':game.missing,'jsErrors':errors,'sourceSHA256':{name:hashlib.sha256((web/name).read_bytes()).hexdigest() for name in ('dispatch.js','ui.js','engine.js','flight.js','guardian-motion.js','spirit-motion.js')}},indent=2)+'\n')
+out.write_text(json.dumps({'passed':True,'locale':locale,'host':'WebKitGTK; shipping JS bootstrap with a substituted Swift message receiver; fixed-tick automated steering.','daily':daily,'region6Daily':r6_daily,'sameSeedOnRetry':True,'abandonReturnsToChallengesWithoutAward':True,'campaignSaveByteIdentical':True,'circuitLegs':legs,'immortalRegionalRush':rush,'bestSurvivedRelaunch':record,'missingAssets':game.missing,'jsErrors':errors,'sourceSHA256':{name:hashlib.sha256((web/name).read_bytes()).hexdigest() for name in ('dispatch.js','ui.js','engine.js','flight.js','guardian-motion.js','spirit-motion.js')}},indent=2)+'\n')
 print('Daily and all eight guardian duels passed in',locale)

@@ -1,6 +1,12 @@
-# Build 21 story and presentation verification
+# Build 22 release checks
 
-Run `bash ./Run_Scarlet_Skies_Build_21_QA.sh` from the source package on a Mac with Xcode and an iPhone simulator. To play the release from the source or prebuilt package, run `bash ./Run_Scarlet_Skies.sh`. The GitHub simulator workflow launches the copy it extracts from the finished download.
+Run `bash ./Run_Scarlet_Skies_Build_22_QA.sh` from the source package on a Mac with Xcode and an iPhone simulator. To play the release from the source or prebuilt package, run `bash ./Run_Scarlet_Skies.sh`. The GitHub simulator workflow launches the copy it extracts from the finished download.
+
+The workflow also compiles the Release app for arm64 iPhoneOS. It checks the device family, SDK, bundle identifier, version, executable architecture, privacy manifest and every offline game resource. Distribution signing, physical iPhone play and App Store Connect checks are listed in [the submission handoff](../App_Store/Submission.md).
+
+For the reported Armory error, `node QA/test_armory_range.cjs` checks a display callback timestamp that predates mounting, later redraws, and removal of the preview. `QA/fuzz.py` exercises rapid changes in the live Armory. The matched-pilot [difficulty measurements](results/Build22_difficulty_ramp.json) cover the Region 5–6 transition, and the [art measurements](results/Build22_atlas_size.json) document the lossless sheet repack.
+
+## Campaign, story and rendering
 
 The bilingual story checks validate every stage's order, arrival line, seal-break line and defeat response. The desktop WebKit checks below cover a resumed first flight, story between stages, region transitions, both S48 endings, older saves and the credits-to-circuit handoff.
 
@@ -10,6 +16,7 @@ node QA/test_story.cjs
 for locale in en zh-Hant; do
   /usr/bin/python3 -B QA/player_flow.py Project/Web "/tmp/Player_${locale}.json" "$locale"
   /usr/bin/python3 -B QA/check_story_webkit.py "$locale"
+  /usr/bin/python3 -B QA/check_region_assist_webkit.py Project/Web "/tmp/R6Assist_${locale}.json" "$locale"
   /usr/bin/python3 -B QA/check_staging_webkit.py Project/Web "/tmp/Staging_${locale}.json" "$locale"
   /usr/bin/python3 -B QA/check_epilogue_webkit.py Project/Web "/tmp/Ending_${locale}.json" "$locale"
   /usr/bin/python3 -B QA/walk_campaign.py Project/Web "$locale" "/tmp/AssistedCampaign_${locale}.json" --assist
@@ -43,7 +50,7 @@ node QA/seasoned_flights.cjs Project/Web /tmp/Scarlet-Skies-veteran.json 11 vete
 
 The test catalogue covers the regional mechanics, armor and phase changes, safe openings, graze and chain rules, chakram returns, every stage's set piece, difficulty selection, and rush progression. The flight comparison counts distinct hostile projectiles over elapsed simulation time. The projectile count excludes persistent area hazards.
 
-Use `python3 Project/Tools/check_project.py` to verify the Xcode project and bundled resources. The root Build 21 runner also builds both iPhone simulator configurations and runs XCTest on macOS. A distribution archive uses `--archive` on a Mac configured for the signing team and Game Center.
+Use `python3 Project/Tools/check_project.py` to verify the Xcode project and bundled resources. The root Build 22 runner also builds both iPhone simulator configurations and runs XCTest on macOS. A distribution archive uses `--archive` on a Mac configured for the signing team and Game Center.
 
 ## Historical Build 19 desktop acceptance checks
 

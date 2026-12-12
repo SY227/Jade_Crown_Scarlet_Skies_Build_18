@@ -369,6 +369,54 @@ final class CampaignTests: XCTestCase {
     }
 
     @MainActor
+    func testArmoryWeaponPreviewsSurviveRapidSwitching() async throws {
+        let suite = "ScarletRangeTests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let save = GameSave(defaults: defaults)
+        XCTAssertTrue(save.save(#"{"version":1,"locale":"en","sound":false,"reducedMotion":false}"#, for: "skies.settings.v1"))
+        let host = GameHost(save: save, websiteDataStore: .nonPersistent())
+        try await presentJourney(host)
+        defer { host.webView.removeFromSuperview() }
+        try await waitForDocument(host)
+        let result = try await bridgeCall("""
+        const button = (action, id) => document.querySelector('[data-action="'+action+'"]'+(id?'[data-key="'+id+'"]':''));
+        const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+        const errors = [];
+        const record = e => errors.push(String(e.message));
+        window.addEventListener('error', record);
+        try {
+          button('armory').click();
+          const weapons = SKIES_DATA.gear.items.filter(item => item.slot==='weapon').map(item => item.id);
+          if (weapons.length !== 8) return 'Expected eight weapon patterns';
+          let preview = null;
+          for (let index=0; index<24; index++) {
+            if (preview) button('close-item').click();
+            const id = weapons[index % weapons.length];
+            button('item', id).click();
+            preview = document.querySelector('.armory-range canvas');
+            if (preview?.dataset.weapon !== id) return 'Missing weapon preview for '+id;
+            await delay(16);
+          }
+          const ctx = preview.getContext('2d');
+          const pixels = ctx.getImageData(0, 0, preview.width, preview.height).data;
+          if (!pixels.some((value,index) => index%4===3 && value>0)) return 'Empty weapon preview';
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const first = preview.toDataURL(), deadline = performance.now()+6000;
+            while (preview.toDataURL() === first) {
+              if (performance.now() >= deadline) return 'The final weapon preview stopped animating';
+              await delay(30);
+            }
+          }
+          button('home').click();
+          await delay(32);
+          return errors.join(', ') || 'pass';
+        } finally { window.removeEventListener('error', record); }
+        """, in: host)
+        XCTAssertEqual(result as? String, "pass")
+    }
+
+    @MainActor
     func testEarnedModifierSurvivesNativeRelaunchAndChangesFlight() async throws {
         let suite = "ScarletCarryTests." + UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
